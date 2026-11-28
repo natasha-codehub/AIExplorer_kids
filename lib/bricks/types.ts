@@ -63,6 +63,9 @@ export type Brick = {
   caseFile: {
     sparkLine: string;
     picture: "phones" | "school";
+    // Optional short video (60 seconds or less). Put the file in public/videos/
+    // and set src to "/videos/<name>.mp4". Leave out to show the picture.
+    video?: { src: string; poster?: string; captions?: string; minutes?: number };
     paragraphs: string[];
     question: string;
     guessTitle: string;
