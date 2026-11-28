@@ -25,6 +25,20 @@ Rules from the spec that the code follows:
 - The typed line, family names and voice never leave the device.
 - Logs only: mission started, finished, time per screen, test-step answer, anonymous device id, week, and source.
 
+## Learning for every kind of kid
+
+- **See it:** the story picture, a coloured table, DIFF numbers that count up row by row, and green or coral feedback.
+- **Hear it:** "Listen to the case", a speaker button on every Spark bubble and on the wrong-guess card, and soft sound effects for taps, counting, right, wrong and finishing. Kids can turn sound off with the speaker in the top corner (remembered on that phone).
+- **Do it:** rate shows with stars, get the family to rate, count, pick the closest match, then drag the "Now fix it" slider until the picker stops making the bad guess. Continue only appears once it is fixed.
+
+## Add a short video to a case file (optional)
+
+1. Keep it 60 seconds or less, MP4 (H.264), 720p or smaller, ideally under 8 MB so it loads on phone data.
+2. Put it in `public/videos/`, for example `public/videos/case-01.mp4`. A poster image and an English captions file (`.vtt`) are recommended.
+3. In the case file's content (for example `lib/bricks/cartoon-picker.ts`), add inside `caseFile`:
+   `video: { src: "/videos/case-01.mp4", poster: "/videos/case-01.jpg", captions: "/videos/case-01.vtt" },`
+4. The video then replaces the story picture. It never plays by itself; the kid taps play.
+
 ## Deploy to Vercel
 
 1. Push this folder to a GitHub repo.
