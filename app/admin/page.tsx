@@ -43,7 +43,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <div className="note yellow">
           {events === undefined
             ? "Could not read the event store. Check the Redis variables."
-            : "No event store yet. Add Upstash for Redis from the Vercel Marketplace (it sets KV_REST_API_URL and KV_REST_API_TOKEN), then redeploy."}
+            : "No event store yet. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel (see README), then redeploy."}
         </div>
         <p className="muted">
           Events are still saved in Vercel → Logs{status.webhook ? " and sent to your Google Sheet" : ""}.
@@ -62,7 +62,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <a className="btn light small" href={`/api/export?key=${encodeURIComponent(key!)}`}>Download CSV</a>
       </div>
       <p className="muted">
-        {s.total} events. Store: Redis ✓ {status.webhook ? "· Google Sheet ✓" : ""}
+        {s.total} events. Saved in: {[status.supabase && "Supabase", status.redis && "Redis", status.mixpanel && "Mixpanel", status.webhook && "Google Sheet"].filter(Boolean).join(" · ")}
       </p>
 
       <div className={`card ${pass ? "" : ""}`} style={{ borderColor: pass ? "var(--green)" : "var(--line)" }}>
@@ -79,6 +79,26 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <div className="card"><p className="muted">Week 2 started</p><div className="kpi">{s.w2Started}</div></div>
         <div className="card"><p className="muted">Week 2 finished</p><div className="kpi">{s.w2Finished}</div></div>
         <div className="card"><p className="muted">Friends from shared links</p><div className="kpi">{s.friendDevices}</div></div>
+      </div>
+
+      <div className="card">
+        <h2>Families</h2>
+        {s.perFamily.length === 0 ? (
+          <p className="muted">No family codes yet. Send each family a link ending in &amp;f=fam01, &amp;f=fam02 and so on.</p>
+        ) : (
+          <table>
+            <thead><tr><th>Family</th><th>Week 1</th><th>Week 2</th><th>First mission</th><th>Started</th><th>Finished</th><th>Avg min</th><th>Test step right first try</th><th>Last seen</th></tr></thead>
+            <tbody>
+              {s.perFamily.map((f) => (
+                <tr key={f.fam}>
+                  <td><b>{f.fam}</b></td><td>{f.w1 ? "✓" : "-"}</td><td>{f.w2 ? "✓" : "-"}</td><td>{name(f.firstMission)}</td>
+                  <td>{f.started}</td><td>{f.finished}</td><td>{f.minutes ?? "-"}</td><td>{f.failRight} of {f.failTotal}</td>
+                  <td>{f.last ? new Date(f.last).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) : "-"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
 
       <div className="card">
