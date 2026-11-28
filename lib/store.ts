@@ -43,11 +43,16 @@ export type StoredEvent = {
 /* ---------- Supabase (Postgres) ---------- */
 
 function supabaseConfig() {
-  const url = process.env.SUPABASE_URL;
+  // Forgiving clean-up: trims spaces and quotes, adds https:// if missing,
+  // and drops a trailing /rest/v1 or slash.
+  const clean = (v?: string) => (v ?? "").trim().replace(/^["']|["']$/g, "").trim();
+  let url = clean(process.env.SUPABASE_URL);
   // Either the new secret key (sb_secret_...) or the legacy service_role key.
-  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const key = clean(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY);
   if (!url || !key) return null;
-  return { url: url.replace(/\/$/, "").replace(/\/rest\/v1$/, ""), key };
+  if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
+  url = url.replace(/\/+$/, "").replace(/\/rest\/v1$/, "").replace(/\/+$/, "");
+  return { url, key };
 }
 
 // New sb_ keys go on the apikey header only. Legacy JWT keys also go on Authorization.
