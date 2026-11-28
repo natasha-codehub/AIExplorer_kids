@@ -39,8 +39,8 @@ The phone remembers the code, so everything that child does is grouped under `fa
 ### 2. Supabase (database)
 1. Go to supabase.com, sign up free, click **New project** (pick the Mumbai region if offered).
 2. Open **SQL Editor > New query**, paste everything from `supabase/schema.sql`, click **Run**.
-3. Open **Project Settings > API**. Copy the **Project URL** and the **service_role** key (keep this one secret).
-4. In Vercel: **Project > Settings > Environment Variables**, add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Redeploy.
+3. Your **Project URL** is `https://<project-ref>.supabase.co` (the ref is the code in your dashboard link). Open **Settings > API Keys > Secret keys** and copy the secret key (`sb_secret_...`). Keep it private.
+4. In Vercel: **Project > Settings > Environment Variables**, add `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. Redeploy.
 5. To look at the data: **Table Editor > events**, or the two ready-made views `family_summary` and `choices`. `/admin` and the CSV download also read from Supabase.
 
 ### 3. Mixpanel (analytics)
