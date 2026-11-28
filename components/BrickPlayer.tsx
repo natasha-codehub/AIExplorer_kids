@@ -1,23 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { getBrick } from "@/lib/bricks";
 import type { Row } from "@/lib/bricks/types";
 import type { Vec } from "@/lib/picker";
 import { log } from "@/lib/log";
-import Story from "./Story";
-import Build from "./Build";
-import Fail from "./Fail";
-import Done from "./Done";
+import { markDone } from "@/lib/progress";
+import CaseFile from "./CaseFile";
+import Prototype from "./Prototype";
+import TestIt from "./TestIt";
+import Teach from "./Teach";
+import Complete from "./Complete";
 
 export type BuildResult = {
   me: Vec;
   rows: Row[]; // family members or past days
   matchIndex: number;
-  answer: { name: string; emoji: string } | null;
 };
 
+// Screen numbers stay 2-5 so the test log keeps the spec's names:
+// 2 story (case file), 3 build (prototype), 4 fail (test it), 5 done (teach Spark).
 const SCREEN_NAMES: Record<number, string> = { 2: "story", 3: "build", 4: "fail", 5: "done" };
 
 export default function BrickPlayer({ id }: { id: string }) {
@@ -25,6 +27,7 @@ export default function BrickPlayer({ id }: { id: string }) {
   const [screen, setScreen] = useState(2);
   const [result, setResult] = useState<BuildResult | null>(null);
   const [failFirst, setFailFirst] = useState<{ answer: string; correct: boolean } | null>(null);
+  const [finished, setFinished] = useState<{ line: string; minutes: number } | null>(null);
   const brickStart = useRef(0);
   const screenStart = useRef(0);
   const startedLogged = useRef(false);
@@ -34,15 +37,7 @@ export default function BrickPlayer({ id }: { id: string }) {
     startedLogged.current = true;
     brickStart.current = Date.now();
     screenStart.current = Date.now();
-    let shelfMs: number | undefined;
-    try {
-      const s = sessionStorage.getItem("kidsai_shelf_ms");
-      if (s) shelfMs = Number(s);
-      sessionStorage.removeItem("kidsai_shelf_ms");
-    } catch {
-      /* ignore */
-    }
-    log({ event: "brick_started", brickId: id, shelfMs });
+    log({ event: "brick_started", brickId: id });
   }, [id]);
 
   function next() {
@@ -53,9 +48,8 @@ export default function BrickPlayer({ id }: { id: string }) {
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
-  function finish() {
-    const ms = Date.now() - screenStart.current;
-    log({ event: "screen_time", brickId: id, screen: 5, screenName: "done", ms });
+  function finish(line: string) {
+    log({ event: "screen_time", brickId: id, screen: 5, screenName: "done", ms: Date.now() - screenStart.current });
     const totalMs = Date.now() - brickStart.current;
     log({
       event: "brick_finished",
@@ -64,26 +58,18 @@ export default function BrickPlayer({ id }: { id: string }) {
       failFirstAnswer: failFirst?.answer ?? "none",
       failFirstCorrect: failFirst?.correct ?? false,
     });
-    return totalMs;
+    markDone(id);
+    setFinished({ line, minutes: Math.max(1, Math.round(totalMs / 60000)) });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
 
-  return (
-    <div>
-      <div className="topbar">
-        <Link href="/" className="btn ghost small" aria-label="Back to shelf" style={{ padding: "4px 8px" }}>
-          ←
-        </Link>
-        <div className="dots" aria-hidden>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <div key={n} className={`dot ${n <= screen ? "on" : ""}`} />
-          ))}
-        </div>
-        <span className="steplabel">Step {screen} of 5</span>
-      </div>
+  if (finished) return <Complete brick={brick} line={finished.line} minutes={finished.minutes} />;
 
-      {screen === 2 && <Story brick={brick} onDone={next} />}
+  return (
+    <>
+      {screen === 2 && <CaseFile brick={brick} onDone={next} />}
       {screen === 3 && (
-        <Build
+        <Prototype
           brick={brick}
           onDone={(r) => {
             setResult(r);
@@ -92,7 +78,7 @@ export default function BrickPlayer({ id }: { id: string }) {
         />
       )}
       {screen === 4 && result && (
-        <Fail
+        <TestIt
           brick={brick}
           result={result}
           onFirstAnswer={(answer, correct) => {
@@ -102,7 +88,7 @@ export default function BrickPlayer({ id }: { id: string }) {
           onDone={next}
         />
       )}
-      {screen === 5 && <Done brick={brick} onFinish={finish} />}
-    </div>
+      {screen === 5 && <Teach brick={brick} onFinish={finish} />}
+    </>
   );
 }
