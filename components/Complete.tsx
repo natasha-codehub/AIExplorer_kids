@@ -35,8 +35,8 @@ export default function Complete({ brick, line, minutes }: { brick: Brick; line:
   return (
     <div className="screen" style={{ gap: 12 }}>
       <div style={{ position: "relative", display: "flex", justifyContent: "center", paddingTop: 4 }}>
-        <div className="float" style={{ position: "absolute", left: "26%", top: 10 }}><Doodle kind="sparkle" accent="#B8A6F2" size={20} /></div>
-        <div className="float" style={{ position: "absolute", right: "26%", top: 30, animationDelay: ".6s" }}><Doodle kind="star" accent="#FF8B75" size={18} /></div>
+        <div className="float" style={{ position: "absolute", left: "26%", top: 10 }}><Doodle kind="sparkle" accent="#8B5CF6" size={20} /></div>
+        <div className="float" style={{ position: "absolute", right: "26%", top: 30, animationDelay: ".6s" }}><Doodle kind="star" accent="#FFBF00" size={18} /></div>
         <div className="float"><Spark stage={1} mood="love" size={96} /></div>
       </div>
       <div className="center">
@@ -47,14 +47,14 @@ export default function Complete({ brick, line, minutes }: { brick: Brick; line:
       <div className="card pop" style={{ borderRadius: 22, padding: 16, display: "flex", flexDirection: "column", gap: 8 }}>
         <div className="row" style={{ justifyContent: "space-between" }}>
           <span className="label muted">{brick.mapKind} {brick.caseNo} · SOLVED</span>
-          <Doodle kind="flag" accent="#FF8B75" size={22} />
+          <Doodle kind="flag" accent="#FFBF00" size={22} />
         </div>
         <span className="serif" style={{ fontWeight: 600, fontSize: 21 }}>{brick.teach.cardTitle}</span>
         <span className="serif" style={{ fontStyle: "italic", fontSize: 16, lineHeight: 1.4 }}>&ldquo;{line}&rdquo;</span>
         <div className="row" style={{ gap: 6, flexWrap: "wrap" }}>
-          <span className="tag" style={{ background: "#E3DBFF" }}>Example</span>
-          <span className="tag" style={{ background: "#CDEFE2" }}>Pattern</span>
-          <span className="tag" style={{ background: "#FFD9CF" }}>Guess</span>
+          <span className="tag" style={{ background: "#EDE6FF" }}>Example</span>
+          <span className="tag" style={{ background: "#FFF2CC" }}>Pattern</span>
+          <span className="tag" style={{ background: "#EDE6FF" }}>Guess</span>
         </div>
       </div>
 

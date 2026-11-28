@@ -64,7 +64,7 @@ export default function TestIt({
           { r: newcomer, c: ncCmp },
           { r: matchRow, c: matchCmp },
         ].map(({ r, c }) => (
-          <div key={r.id} className="row" style={{ gap: 10, background: r.id === newcomer.id ? "#FFEDE8" : "#FAF7F0", borderRadius: 12, padding: "8px 10px" }}>
+          <div key={r.id} className="row" style={{ gap: 10, background: r.id === newcomer.id ? "#FFEDE8" : "#FAFAF8", borderRadius: 12, padding: "8px 10px" }}>
             <Avatar initial={r.initial} color={r.color} />
             <span style={{ flex: 1, fontSize: 15 }}>
               <b>{r.label}</b>
@@ -73,7 +73,7 @@ export default function TestIt({
               </span>
             </span>
             <span className="muted" style={{ fontSize: 13 }}>DIFF</span>
-            <span style={{ minWidth: 34, textAlign: "center", fontWeight: 800, background: "#F3EEE2", borderRadius: 8, padding: "3px 8px" }}>{c.total}</span>
+            <span style={{ minWidth: 34, textAlign: "center", fontWeight: 800, background: "#F2F2EF", borderRadius: 8, padding: "3px 8px" }}>{c.total}</span>
           </div>
         ))}
         <span style={{ fontSize: 15, lineHeight: 1.4 }}>

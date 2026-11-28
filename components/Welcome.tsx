@@ -7,10 +7,10 @@ import { deviceId, rememberSource, rememberWeek } from "@/lib/log";
 import { hasWelcomed, markWelcomed } from "@/lib/progress";
 
 const MOVES: { icon: DoodleKind; title: string; sub: string; bg: string }[] = [
-  { icon: "magnifier", title: "Open the case file", sub: "A short story from your own life", bg: "#E3DBFF" },
-  { icon: "telescope", title: "Build a prototype", sub: "Make the AI idea yourself", bg: "#CDEFE2" },
-  { icon: "compass", title: "Test it", sub: "Find where it goes wrong", bg: "#FFD9CF" },
-  { icon: "sparkle", title: "Teach Spark", sub: "Say what you found out", bg: "#FFF0C2" },
+  { icon: "magnifier", title: "Open the case file", sub: "A short story from your own life", bg: "#FFF2CC" },
+  { icon: "telescope", title: "Build a prototype", sub: "Make the AI idea yourself", bg: "#EDE6FF" },
+  { icon: "compass", title: "Test it", sub: "Find where it goes wrong", bg: "#FFF2CC" },
+  { icon: "sparkle", title: "Teach Spark", sub: "Say what you found out", bg: "#EDE6FF" },
 ];
 
 const WORLDS: [string, string, boolean][] = [
@@ -47,7 +47,7 @@ export default function Welcome({ weekParam, from }: { weekParam: string | null;
       <div className="row" style={{ justifyContent: "space-between" }}>
         <div className="row" style={{ gap: 6 }} aria-label={`Step ${step + 1} of 4`}>
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} style={{ height: 4, borderRadius: 2, width: i === step ? 28 : 12, background: i <= step ? "#222222" : "#D9D2C3" }} />
+            <div key={i} style={{ height: 4, borderRadius: 2, width: i === step ? 28 : 12, background: i <= step ? "#222222" : "#D6D5D0" }} />
           ))}
         </div>
         <button onClick={openMap} style={{ background: "none", border: 0, fontSize: 15, fontWeight: 600, color: "#57534E", padding: "10px 4px", cursor: "pointer" }}>
@@ -97,10 +97,10 @@ export default function Welcome({ weekParam, from }: { weekParam: string | null;
             </svg>
             {WORLDS.map(([name, sub, open], i) => (
               <div key={name} className={`pop d${i + 1} row`} style={{ gap: 14 }}>
-                <div className="num" style={{ background: open ? "#8EDDC0" : "#FFFFFF", borderStyle: open ? "solid" : "dashed", borderColor: open ? "#222222" : "#A8A29E", color: open ? "#222222" : "#57534E", fontSize: 15 }}>
+                <div className="num" style={{ background: open ? "#FFBF00" : "#FFFFFF", borderStyle: open ? "solid" : "dashed", borderColor: open ? "#222222" : "#A8A29E", color: open ? "#222222" : "#57534E", fontSize: 15 }}>
                   0{i + 1}
                 </div>
-                <div style={{ flex: 1, background: "#FFFFFF", border: `1px solid ${open ? "#D9CFBD" : "#E9E2D4"}`, borderRadius: 16, padding: "10px 14px" }}>
+                <div style={{ flex: 1, background: "#FFFFFF", border: `1px solid ${open ? "#D4D3CE" : "#E6E5E0"}`, borderRadius: 16, padding: "10px 14px" }}>
                   <div className="serif" style={{ fontWeight: 600, fontSize: 18, color: open ? "#222222" : "#57534E" }}>{name}</div>
                   <div className="muted" style={{ fontSize: 13 }}>{sub}</div>
                 </div>
@@ -113,14 +113,14 @@ export default function Welcome({ weekParam, from }: { weekParam: string | null;
       {step === 3 && (
         <div key="s3" className="center" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18, paddingTop: 30 }}>
           <div style={{ position: "relative" }}>
-            <div style={{ position: "absolute", left: -30, top: 6 }}><Doodle kind="sparkle" accent="#B8A6F2" size={20} /></div>
-            <div style={{ position: "absolute", right: -34, top: 40 }}><Doodle kind="flag" accent="#FF8B75" size={26} /></div>
-            <div className="float"><Doodle kind="compass" accent="#8EDDC0" size={110} /></div>
+            <div style={{ position: "absolute", left: -30, top: 6 }}><Doodle kind="sparkle" accent="#8B5CF6" size={20} /></div>
+            <div style={{ position: "absolute", right: -34, top: 40 }}><Doodle kind="flag" accent="#FFBF00" size={26} /></div>
+            <div className="float"><Doodle kind="compass" accent="#FFBF00" size={110} /></div>
           </div>
           <h1 className="pop" style={{ fontSize: 34, lineHeight: 1.15 }}>Ready, explorer?</h1>
           <div className="pop d1 chips" style={{ justifyContent: "center" }}>
             {["Free", "No sign-up", "About 20 min"].map((t) => (
-              <span key={t} style={{ border: "1px solid #D6CDBB", borderRadius: 10, padding: "7px 14px", fontSize: 14, fontWeight: 600 }}>{t}</span>
+              <span key={t} style={{ border: "1px solid #D4D3CE", borderRadius: 10, padding: "7px 14px", fontSize: 14, fontWeight: 600 }}>{t}</span>
             ))}
           </div>
           <p className="pop d2 muted" style={{ margin: 0, lineHeight: 1.5, maxWidth: 300 }}>

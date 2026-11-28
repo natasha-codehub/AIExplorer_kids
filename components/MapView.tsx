@@ -48,9 +48,9 @@ export default function MapView() {
   ];
 
   const worlds: World[] = [
-    { n: 1, name: "AI Foundations", sub: "How AI learns from examples", doodle: "compass", accent: "#8EDDC0", open: true, veiled: false, reward: "Spark gets its colours", missions: w1 },
+    { n: 1, name: "AI Foundations", sub: "How AI learns from examples", doodle: "compass", accent: MARIGOLD, open: true, veiled: false, reward: "Spark gets its colours", missions: w1 },
     {
-      n: 2, name: "Prompting", sub: "How to talk to AI", doodle: "magnifier", accent: "#B8A6F2", open: false, veiled: false, reward: "Spark learns to change shape",
+      n: 2, name: "Prompting", sub: "How to talk to AI", doodle: "magnifier", accent: VIOLET, open: false, veiled: false, reward: "Spark learns to change shape",
       missions: [
         { kind: "LEARN", title: "What is a prompt?", state: "locked" },
         { kind: "CASE FILE", title: "Why did the chatbot get it wrong?", state: "locked" },
@@ -59,11 +59,11 @@ export default function MapView() {
       ],
     },
     {
-      n: 3, name: "Creative AI", sub: "How AI makes pictures and music", doodle: "star", accent: "#FF8B75", open: false, veiled: true, reward: "Spark gets new patterns",
+      n: 3, name: "Creative AI", sub: "How AI makes pictures and music", doodle: "star", accent: MARIGOLD, open: false, veiled: true, reward: "Spark gets new patterns",
       missions: ["LEARN", "EXPLORE", "CASE FILE", "FIND THE HIDDEN AI"].map((k) => ({ kind: k, title: "Unlocks as you explore", state: "hidden" as MState })),
     },
     {
-      n: 4, name: "AI Agents", sub: "AI that does jobs for you", doodle: "telescope", accent: "#B8A6F2", open: false, veiled: true, reward: "Spark is fully grown",
+      n: 4, name: "AI Agents", sub: "AI that does jobs for you", doodle: "telescope", accent: VIOLET, open: false, veiled: true, reward: "Spark is fully grown",
       missions: ["LEARN", "CASE FILE", "EXPLORE", "FIND THE HIDDEN AI"].map((k) => ({ kind: k, title: "Unlocks as you explore", state: "hidden" as MState })),
     },
   ];
@@ -80,10 +80,10 @@ export default function MapView() {
     <div className="wrap-map">
       <div className="screen" style={{ minHeight: 0, paddingBottom: 22 }}>
         <Contours />
-        <div style={{ position: "absolute", right: 96, top: 54 }}><Doodle kind="sparkle" accent="#B8A6F2" size={18} /></div>
+        <div style={{ position: "absolute", right: 96, top: 54 }}><Doodle kind="sparkle" accent="#8B5CF6" size={18} /></div>
         <div className="row" style={{ justifyContent: "space-between" }}>
           <div className="row" style={{ gap: 8 }}>
-            <Doodle kind="compass" accent="#FF8B75" size={28} />
+            <Doodle kind="compass" accent="#FFBF00" size={28} />
             <span className="kicker">DISCOVERY MAP</span>
           </div>
           <div className="float"><Aibit size={46} /></div>
@@ -96,7 +96,7 @@ export default function MapView() {
           <span className="serif" style={{ fontWeight: 500, fontSize: 17 }}>{doneCount >= 2 ? "Pattern Spotter" : "Rookie explorer"}</span>
           <div className="spacer row" style={{ gap: 6 }}>
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} style={{ flex: 1, height: 4, borderRadius: 2, background: i < doneCount ? "#8EDDC0" : i === doneCount ? "#D9D2C3" : "#E7E1D6" }} />
+              <div key={i} style={{ flex: 1, height: 4, borderRadius: 2, background: i < doneCount ? "#8B5CF6" : i === doneCount ? "#D6D5D0" : "#E8E7E3" }} />
             ))}
           </div>
           <span className="muted" style={{ fontSize: 13 }}>{doneCount} of 16</span>
@@ -137,11 +137,11 @@ export default function MapView() {
         <Land key={w.n} w={w} onTap={tap} />
       ))}
 
-      <div className="center" style={{ padding: "30px 18px 40px", display: "flex", flexDirection: "column", gap: 16, borderTop: "1px solid #E7E1D6" }}>
+      <div className="center" style={{ padding: "30px 18px 40px", display: "flex", flexDirection: "column", gap: 16, borderTop: "1px solid #E8E7E3" }}>
         <div className="row" style={{ justifyContent: "center" }}>
-          <Doodle kind="sparkle" accent="#8EDDC0" size={18} />
+          <Doodle kind="sparkle" accent="#FFBF00" size={18} />
           <span className="kicker">THE END OF THE MAP</span>
-          <Doodle kind="sparkle" accent="#FF8B75" size={18} />
+          <Doodle kind="sparkle" accent="#8B5CF6" size={18} />
         </div>
         <h2 style={{ fontSize: 28 }}>Who you can become</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 8 }}>
@@ -172,39 +172,57 @@ export default function MapView() {
   );
 }
 
+const MARIGOLD = "#FFBF00";
+const VIOLET = "#8B5CF6";
+const inkOn = (bg: string) => (bg === VIOLET ? "#FFFFFF" : "#222222");
+const OFF = 14; // room for the world banner
+
 function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
+  const on = inkOn(w.accent);
   return (
-    <div className="land">
-      <svg width="100%" height="520" viewBox="0 0 390 520" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", left: 0, top: 0 }} fill="none" stroke="#ECE5D7" strokeWidth="1.2">
-        <path d="M-20 300 C60 250 140 330 220 280 C300 230 360 300 420 260" />
-        <path d="M-20 330 C60 280 140 360 220 310 C300 260 360 330 420 290" />
-        <path d="M250 60 C300 30 380 60 370 110 C360 160 280 160 260 120 C245 92 230 75 250 60 Z" />
-        <path d="M30 420 C70 395 130 420 120 455 C110 490 50 490 38 465 C28 445 15 430 30 420 Z" />
+    <div className="land" style={{ height: 520 + OFF }}>
+      <svg width="100%" height={520 + OFF} viewBox={`0 0 390 ${520 + OFF}`} preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", left: 0, top: 0 }} fill="none" stroke="#E9E9E5" strokeWidth="1.2">
+        <g transform={`translate(0 ${OFF})`}>
+          <path d="M-20 300 C60 250 140 330 220 280 C300 230 360 300 420 260" />
+          <path d="M-20 330 C60 280 140 360 220 310 C300 260 360 330 420 290" />
+          <path d="M30 420 C70 395 130 420 120 455 C110 490 50 490 38 465 C28 445 15 430 30 420 Z" />
+        </g>
       </svg>
-      <div className="head">
-        <div className="num" style={{ background: w.open ? w.accent : "#FFFFFF" }}>0{w.n}</div>
+
+      <div className="banner" style={{ background: w.accent, color: on }}>
+        <div className="num" style={{ background: "#FFFFFF", color: "#222222", borderColor: "#222222" }}>0{w.n}</div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="serif" style={{ fontWeight: 600, fontSize: 23, lineHeight: 1.1 }}>{w.name}</div>
-          <div className="muted" style={{ fontSize: 14, marginTop: 2 }}>{w.sub}</div>
+          <h2 style={{ fontSize: 23, lineHeight: 1.1, color: on }}>{w.name}</h2>
+          <span className="subchip">{w.sub}</span>
         </div>
-        <Doodle kind={w.doodle} accent={w.accent} size={30} />
+        <Doodle kind={w.doodle} ink={on} accent={w.accent === VIOLET ? MARIGOLD : VIOLET} size={30} />
       </div>
-      <svg width="100%" height="520" viewBox="0 0 390 520" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", left: 0, top: 0 }}>
-        <path d="M84 96 L84 150 C84 192 300 188 300 230 C300 272 84 268 84 310 C84 352 300 348 300 390 C300 432 195 432 195 462" fill="none" stroke="#222222" strokeWidth="1.8" strokeDasharray="1 9" strokeLinecap="round" opacity={w.open ? 0.85 : 0.35} vectorEffect="non-scaling-stroke" />
+
+      <svg width="100%" height={520 + OFF} viewBox={`0 0 390 ${520 + OFF}`} preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", left: 0, top: 0 }}>
+        <path transform={`translate(0 ${OFF})`} d="M84 96 L84 150 C84 192 300 188 300 230 C300 272 84 268 84 310 C84 352 300 348 300 390 C300 432 195 432 195 462" fill="none" stroke="#222222" strokeWidth="1.8" strokeDasharray="1 9" strokeLinecap="round" opacity={w.open ? 0.85 : 0.35} vectorEffect="non-scaling-stroke" />
       </svg>
       {w.missions.map((m, i) => {
-        const p = POS[i];
+        const p = { ...POS[i], y: POS[i].y + OFF };
         const cur = m.state === "current";
         const size = cur ? 60 : 50;
         const dim = m.state === "locked" || m.state === "hidden";
+        const playable = m.state === "current" || m.state === "open";
         const icon: DoodleKind = m.state === "done" ? "check" : dim ? "lock" : ICON[m.kind];
-        const ink = m.state === "done" ? "#FFFFFF" : dim ? "#78716C" : "#222222";
+        const bg = m.state === "done" ? "#222222" : playable ? w.accent : "#FFFFFF";
+        const ink = m.state === "done" ? "#FFFFFF" : dim ? "#78716C" : playable ? on : "#222222";
         const clickable = !dim;
         return (
           <div key={i}>
             <button
               className={`node ${dim ? "locked" : ""} ${cur ? "current" : ""} ${m.state === "done" ? "done" : ""}`}
-              style={{ left: `calc(${pct(p.x)} - ${size / 2}px)`, top: p.y - size / 2, width: size, height: size }}
+              style={{
+                left: `calc(${pct(p.x)} - ${size / 2}px)`,
+                top: p.y - size / 2,
+                width: size,
+                height: size,
+                background: bg,
+                boxShadow: cur ? `0 0 0 10px ${w.accent}40` : undefined,
+              }}
               disabled={!clickable}
               aria-label={`${m.kind}: ${m.title}${m.state === "done" ? " (solved)" : m.state === "soon" ? " (coming soon)" : dim ? " (locked)" : ""}`}
               onClick={() => onTap(m)}
@@ -213,7 +231,7 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
             </button>
             {m.state === "done" && (
               <div style={{ position: "absolute", left: `calc(${pct(p.x)} + ${size / 2 - 10}px)`, top: p.y - size / 2 - 18 }}>
-                <Doodle kind="flag" accent="#FF8B75" size={26} />
+                <Doodle kind="flag" accent={w.accent} size={26} />
               </div>
             )}
             {cur && (
@@ -243,13 +261,13 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
           </div>
         );
       })}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 462, display: "flex", justifyContent: "center" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 462 + OFF, display: "flex", justifyContent: "center" }}>
         <div className="milestone">
-          <Doodle kind="star" accent={w.open ? "#FF8B75" : "none"} size={22} />
+          <Doodle kind="star" accent={w.open ? w.accent : "none"} size={22} />
           <span><span style={{ letterSpacing: "0.06em", color: "#57534E" }}>MILESTONE </span>{w.reward}</span>
         </div>
       </div>
-      {w.veiled && <div className="veil" />}
+      {w.veiled && <div className="veil" style={{ top: 88 }} />}
     </div>
   );
 }

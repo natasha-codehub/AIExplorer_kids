@@ -106,7 +106,7 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
       )}
       {heard && !listening && (
         <div className="card mint pop row" style={{ alignItems: "flex-start", borderRadius: 18, padding: "12px 14px", fontSize: 15, lineHeight: 1.4 }}>
-          <div style={{ flex: "none", paddingTop: 2 }}><Doodle kind="sparkle" accent="#8EDDC0" size={18} /></div>
+          <div style={{ flex: "none", paddingTop: 2 }}><Doodle kind="sparkle" accent="#FFBF00" size={18} /></div>
           <span><b>Spark says:</b> You explained it like a real explorer.</span>
         </div>
       )}

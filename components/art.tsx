@@ -5,9 +5,9 @@ import { useId } from "react";
 export function Aibit({ size = 120 }: { size?: number }) {
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label="Aibit, a friendly orange brick">
-      <rect x="24" y="8" width="18" height="16" rx="5" fill="#E06A1F" />
-      <rect x="58" y="8" width="18" height="16" rx="5" fill="#E06A1F" />
-      <rect x="8" y="18" width="84" height="74" rx="20" fill="#FF8A3D" />
+      <rect x="24" y="8" width="18" height="16" rx="5" fill="#E0A200" />
+      <rect x="58" y="8" width="18" height="16" rx="5" fill="#E0A200" />
+      <rect x="8" y="18" width="84" height="74" rx="20" fill="#FFBF00" />
       <circle cx="36" cy="48" r="10" fill="#FFFFFF" />
       <circle cx="64" cy="48" r="10" fill="#FFFFFF" />
       <circle cx="38" cy="50" r="5" fill="#172033" />
@@ -67,7 +67,7 @@ export function Spark({ stage = 1, mood, size = 58 }: { stage?: 0 | 1 | 2 | 3; m
             <circle cx="70" cy="34" r="3" fill="#B79CFF" />
             <circle cx="26" cy="44" r="2.5" fill="#7FD6CC" />
             <circle cx="62" cy="74" r="2.5" fill="#FFB3D9" />
-            <path d="M50 4 L53 12 L61 15 L53 18 L50 26 L47 18 L39 15 L47 12 Z" fill="#FF8B75" />
+            <path d="M50 4 L53 12 L61 15 L53 18 L50 26 L47 18 L39 15 L47 12 Z" fill="#FFBF00" />
           </g>
         )}
         {m === "happy" && (
@@ -100,8 +100,8 @@ export function Spark({ stage = 1, mood, size = 58 }: { stage?: 0 | 1 | 2 | 3; m
       </g>
       {(stage === 0 || stage === 3) && (
         <g>
-          <path d="M18 22 L20 27 L25 29 L20 31 L18 36 L16 31 L11 29 L16 27 Z" fill="#FF8B75" />
-          <path d="M80 64 L82 68 L86 70 L82 72 L80 76 L78 72 L74 70 L78 68 Z" fill="#B79CFF" />
+          <path d="M18 22 L20 27 L25 29 L20 31 L18 36 L16 31 L11 29 L16 27 Z" fill="#FFBF00" />
+          <path d="M80 64 L82 68 L86 70 L82 72 L80 76 L78 72 L74 70 L78 68 Z" fill="#8B5CF6" />
         </g>
       )}
     </svg>
@@ -178,7 +178,7 @@ export function Doodle({
 // Soft contour lines in the background, like the mockups' map paper.
 export function Contours({ variant = "top" }: { variant?: "top" | "welcome" }) {
   return (
-    <svg className="contours" viewBox="0 0 390 460" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" fill="none" stroke="#ECE5D7" strokeWidth="1.2">
+    <svg className="contours" viewBox="0 0 390 460" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" fill="none" stroke="#E9E9E5" strokeWidth="1.2">
       {variant === "welcome" ? (
         <>
           <path d="M220 90 C290 50 400 90 390 170 C380 250 280 250 250 200 C228 164 190 120 220 90 Z" />
@@ -201,13 +201,13 @@ export function StoryPicture({ kind }: { kind: "phones" | "school" }) {
   if (kind === "school") {
     return (
       <svg viewBox="0 0 300 110" width="100%" height="110" role="img" aria-label="A school sports ground under a hazy sky, with a phone showing an air warning">
-        <rect x="0" y="0" width="300" height="110" fill="#EDE6F7" />
+        <rect x="0" y="0" width="300" height="110" fill="#F2F2EF" />
         <circle cx="240" cy="30" r="16" fill="#F4D9B0" opacity="0.7" />
         <path d="M0 40 C60 30 120 50 180 38 C230 28 270 44 300 36" stroke="#D3C6A8" strokeWidth="6" opacity="0.6" fill="none" />
-        <rect x="0" y="78" width="300" height="32" fill="#CDEFE2" />
+        <rect x="0" y="78" width="300" height="32" fill="#E8E7E3" />
         <path d="M20 96 H280" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="6 6" />
         <rect x="34" y="44" width="70" height="34" rx="3" fill="#FFD9CF" stroke="#222222" strokeWidth="1.4" />
-        <path d="M30 46 L69 28 L108 46" fill="#FF8B75" stroke="#222222" strokeWidth="1.4" />
+        <path d="M30 46 L69 28 L108 46" fill="#FFBF00" stroke="#222222" strokeWidth="1.4" />
         <rect x="190" y="40" width="40" height="64" rx="7" fill="#222222" />
         <rect x="194" y="46" width="32" height="50" rx="3" fill="#FFEDE8" />
         <circle cx="210" cy="62" r="8" fill="#FF8B75" />
@@ -218,21 +218,21 @@ export function StoryPicture({ kind }: { kind: "phones" | "school" }) {
   }
   return (
     <svg viewBox="0 0 300 110" width="100%" height="110" role="img" aria-label="Two phones on a sofa, each showing a different cartoon">
-      <rect x="0" y="0" width="300" height="110" fill="#F5EEDF" />
+      <rect x="0" y="0" width="300" height="110" fill="#F2F2EF" />
       <rect x="30" y="58" width="240" height="40" rx="14" fill="#FFD9CF" stroke="#222222" strokeWidth="1.4" />
       <rect x="18" y="46" width="34" height="52" rx="12" fill="#FFC2B3" stroke="#222222" strokeWidth="1.4" />
       <rect x="248" y="46" width="34" height="52" rx="12" fill="#FFC2B3" stroke="#222222" strokeWidth="1.4" />
       <g transform="translate(92 14) rotate(-6)">
         <rect width="44" height="76" rx="8" fill="#222222" />
-        <rect x="4" y="7" width="36" height="58" rx="3" fill="#CDEFE2" />
-        <circle cx="22" cy="30" r="10" fill="#8EDDC0" />
+        <rect x="4" y="7" width="36" height="58" rx="3" fill="#FFF2CC" />
+        <circle cx="22" cy="30" r="10" fill="#FFBF00" />
         <path d="M19 25 L27 30 L19 35 Z" fill="#222222" />
         <rect x="9" y="48" width="26" height="4" rx="2" fill="#57534E" />
       </g>
       <g transform="translate(166 12) rotate(6)">
         <rect width="44" height="76" rx="8" fill="#222222" />
-        <rect x="4" y="7" width="36" height="58" rx="3" fill="#E3DBFF" />
-        <rect x="12" y="20" width="20" height="20" rx="4" fill="#B8A6F2" />
+        <rect x="4" y="7" width="36" height="58" rx="3" fill="#EDE6FF" />
+        <rect x="12" y="20" width="20" height="20" rx="4" fill="#8B5CF6" />
         <path d="M19 25 L27 30 L19 35 Z" fill="#222222" />
         <rect x="9" y="48" width="26" height="4" rx="2" fill="#57534E" />
       </g>

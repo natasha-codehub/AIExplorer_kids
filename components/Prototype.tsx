@@ -347,7 +347,7 @@ function MatchStep({
                   <Avatar initial={r.initial} color={r.color} />
                   <span style={{ flex: 1, fontWeight: 600 }}>{r.label}</span>
                   <span className="muted" style={{ fontSize: 13 }}>DIFF</span>
-                  <span style={{ minWidth: 34, textAlign: "center", fontWeight: 800, background: "#F3EEE2", borderRadius: 8, padding: "3px 8px" }}>{c.compared ? c.total : "-"}</span>
+                  <span style={{ minWidth: 34, textAlign: "center", fontWeight: 800, background: "#F2F2EF", borderRadius: 8, padding: "3px 8px" }}>{c.compared ? c.total : "-"}</span>
                 </button>
               );
             })}
@@ -368,7 +368,7 @@ function MatchStep({
             <span style={{ fontSize: 15, lineHeight: 1.4 }}>{rec.why}</span>
           </div>
           <div className="card lilac pop d1 row" style={{ alignItems: "flex-start", borderRadius: 16, padding: "12px 14px", fontSize: 15, lineHeight: 1.4 }}>
-            <div style={{ flex: "none", paddingTop: 2 }}><Doodle kind="sparkle" accent="#B8A6F2" size={18} /></div>
+            <div style={{ flex: "none", paddingTop: 2 }}><Doodle kind="sparkle" accent="#8B5CF6" size={18} /></div>
             <span><b>{p.patternBold}</b> {p.patternLine}</span>
           </div>
         </div>
