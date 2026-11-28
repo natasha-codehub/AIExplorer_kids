@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Brick } from "@/lib/bricks/types";
 import { Doodle, StoryPicture } from "./art";
-import { MissionHead, SparkSays } from "./ui";
+import { Cta, MissionHead, SparkSays } from "./ui";
 
 const SKIP_AFTER_MS = 30_000;
 
@@ -85,9 +85,9 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
         <button className="listen" onClick={listen} aria-pressed={speaking}>
           <span className="dot">
             {speaking ? (
-              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect width="12" height="12" rx="2" fill="#FBFAF7" /></svg>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect width="12" height="12" rx="2" fill="#FFFFFF" /></svg>
             ) : (
-              <Doodle kind="play" ink="#FBFAF7" size={14} />
+              <Doodle kind="play" ink="#FFFFFF" size={14} />
             )}
           </span>
           {speaking ? "Stop" : "Listen to the case"}
@@ -115,7 +115,7 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
         {pick !== null && <span className="pop" style={{ fontSize: 14 }}>{c.guessReply}</span>}
       </div>
 
-      <button className="cta push" onClick={go}>Let&apos;s build and explore</button>
+      <Cta push onClick={go}>Let&apos;s build and explore</Cta>
     </div>
   );
 }

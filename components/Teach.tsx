@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Brick } from "@/lib/bricks/types";
 import { Doodle, Spark } from "./art";
-import { MissionHead } from "./ui";
+import { Cta, MissionHead } from "./ui";
 
 // Minimal types for the browser speech-to-text API (Chrome, Edge, Safari).
 type Recog = {
@@ -122,9 +122,9 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
             <Doodle kind="mic" size={22} />
           </button>
         </div>
-        <button className="cta" disabled={!heard} onClick={() => { recRef.current?.stop(); onFinish(text.trim()); }}>
+        <Cta disabled={!heard} onClick={() => { recRef.current?.stop(); onFinish(text.trim()); }}>
           Exploration Complete
-        </button>
+        </Cta>
       </div>
     </div>
   );

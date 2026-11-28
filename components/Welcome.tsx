@@ -47,7 +47,7 @@ export default function Welcome({ weekParam, from }: { weekParam: string | null;
       <div className="row" style={{ justifyContent: "space-between" }}>
         <div className="row" style={{ gap: 6 }} aria-label={`Step ${step + 1} of 4`}>
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} style={{ height: 4, borderRadius: 2, width: i === step ? 28 : 12, background: i <= step ? "#141414" : "#D9D2C3" }} />
+            <div key={i} style={{ height: 4, borderRadius: 2, width: i === step ? 28 : 12, background: i <= step ? "#222222" : "#D9D2C3" }} />
           ))}
         </div>
         <button onClick={openMap} style={{ background: "none", border: 0, fontSize: 15, fontWeight: 600, color: "#57534E", padding: "10px 4px", cursor: "pointer" }}>
@@ -93,15 +93,15 @@ export default function Welcome({ weekParam, from }: { weekParam: string | null;
           <p className="pop muted" style={{ margin: "0 0 4px", lineHeight: 1.45 }}>Each world opens up as you explore. Spark changes in every one.</p>
           <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: 14, paddingLeft: 4 }}>
             <svg width="40" height="230" viewBox="0 0 40 230" aria-hidden="true" style={{ position: "absolute", left: 4, top: 20 }}>
-              <path d="M20 0 V210" stroke="#141414" strokeWidth="1.8" strokeDasharray="1 9" strokeLinecap="round" fill="none" />
+              <path d="M20 0 V210" stroke="#222222" strokeWidth="1.8" strokeDasharray="1 9" strokeLinecap="round" fill="none" />
             </svg>
             {WORLDS.map(([name, sub, open], i) => (
               <div key={name} className={`pop d${i + 1} row`} style={{ gap: 14 }}>
-                <div className="num" style={{ background: open ? "#8EDDC0" : "#FBFAF7", borderStyle: open ? "solid" : "dashed", borderColor: open ? "#141414" : "#A8A29E", color: open ? "#141414" : "#57534E", fontSize: 15 }}>
+                <div className="num" style={{ background: open ? "#8EDDC0" : "#FFFFFF", borderStyle: open ? "solid" : "dashed", borderColor: open ? "#222222" : "#A8A29E", color: open ? "#222222" : "#57534E", fontSize: 15 }}>
                   0{i + 1}
                 </div>
-                <div style={{ flex: 1, background: open ? "#F5EEDF" : "#FBFAF7", border: `1px solid ${open ? "#E4D8BF" : "#E7E1D6"}`, borderRadius: 16, padding: "10px 14px" }}>
-                  <div className="serif" style={{ fontWeight: 600, fontSize: 18, color: open ? "#141414" : "#57534E" }}>{name}</div>
+                <div style={{ flex: 1, background: "#FFFFFF", border: `1px solid ${open ? "#D9CFBD" : "#E9E2D4"}`, borderRadius: 16, padding: "10px 14px" }}>
+                  <div className="serif" style={{ fontWeight: 600, fontSize: 18, color: open ? "#222222" : "#57534E" }}>{name}</div>
                   <div className="muted" style={{ fontSize: 13 }}>{sub}</div>
                 </div>
               </div>
@@ -120,7 +120,7 @@ export default function Welcome({ weekParam, from }: { weekParam: string | null;
           <h1 className="pop" style={{ fontSize: 34, lineHeight: 1.15 }}>Ready, explorer?</h1>
           <div className="pop d1 chips" style={{ justifyContent: "center" }}>
             {["Free", "No sign-up", "About 20 min"].map((t) => (
-              <span key={t} style={{ border: "1px solid #D6CDBB", borderRadius: 99, padding: "7px 14px", fontSize: 14, fontWeight: 600 }}>{t}</span>
+              <span key={t} style={{ border: "1px solid #D6CDBB", borderRadius: 10, padding: "7px 14px", fontSize: 14, fontWeight: 600 }}>{t}</span>
             ))}
           </div>
           <p className="pop d2 muted" style={{ margin: 0, lineHeight: 1.5, maxWidth: 300 }}>

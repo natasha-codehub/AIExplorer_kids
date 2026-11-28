@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { Cta } from "./ui";
 import type { Brick } from "@/lib/bricks/types";
 import { Doodle, Spark } from "./art";
 
@@ -72,7 +72,7 @@ export default function Complete({ brick, line, minutes }: { brick: Brick; line:
       </div>
       {shareMsg && <div className="note pop" style={{ wordBreak: "break-all" }}>{shareMsg}</div>}
 
-      <Link className="cta push" href="/map">Back to the map</Link>
+      <Cta push href="/map">Back to the map</Cta>
     </div>
   );
 }

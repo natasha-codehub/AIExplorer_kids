@@ -164,7 +164,7 @@ export default function MapView() {
       </div>
 
       {toast && (
-        <div role="status" className="pop" style={{ position: "fixed", left: "50%", bottom: 24, transform: "translateX(-50%)", background: "#141414", color: "#FBFAF7", borderRadius: 999, padding: "12px 18px", fontSize: 14, fontWeight: 600, maxWidth: "90%", zIndex: 10 }}>
+        <div role="status" className="pop" style={{ position: "fixed", left: "50%", bottom: 24, transform: "translateX(-50%)", background: "#222222", color: "#FFFFFF", borderRadius: 12, padding: "12px 18px", fontSize: 14, fontWeight: 600, maxWidth: "90%", zIndex: 10 }}>
           {toast}
         </div>
       )}
@@ -182,7 +182,7 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
         <path d="M30 420 C70 395 130 420 120 455 C110 490 50 490 38 465 C28 445 15 430 30 420 Z" />
       </svg>
       <div className="head">
-        <div className="num" style={{ background: w.open ? w.accent : "#FBFAF7" }}>0{w.n}</div>
+        <div className="num" style={{ background: w.open ? w.accent : "#FFFFFF" }}>0{w.n}</div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div className="serif" style={{ fontWeight: 600, fontSize: 23, lineHeight: 1.1 }}>{w.name}</div>
           <div className="muted" style={{ fontSize: 14, marginTop: 2 }}>{w.sub}</div>
@@ -190,7 +190,7 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
         <Doodle kind={w.doodle} accent={w.accent} size={30} />
       </div>
       <svg width="100%" height="520" viewBox="0 0 390 520" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", left: 0, top: 0 }}>
-        <path d="M84 96 L84 150 C84 192 300 188 300 230 C300 272 84 268 84 310 C84 352 300 348 300 390 C300 432 195 432 195 462" fill="none" stroke="#141414" strokeWidth="1.8" strokeDasharray="1 9" strokeLinecap="round" opacity={w.open ? 0.85 : 0.35} vectorEffect="non-scaling-stroke" />
+        <path d="M84 96 L84 150 C84 192 300 188 300 230 C300 272 84 268 84 310 C84 352 300 348 300 390 C300 432 195 432 195 462" fill="none" stroke="#222222" strokeWidth="1.8" strokeDasharray="1 9" strokeLinecap="round" opacity={w.open ? 0.85 : 0.35} vectorEffect="non-scaling-stroke" />
       </svg>
       {w.missions.map((m, i) => {
         const p = POS[i];
@@ -198,7 +198,7 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
         const size = cur ? 60 : 50;
         const dim = m.state === "locked" || m.state === "hidden";
         const icon: DoodleKind = m.state === "done" ? "check" : dim ? "lock" : ICON[m.kind];
-        const ink = m.state === "done" ? "#FBFAF7" : dim ? "#78716C" : "#141414";
+        const ink = m.state === "done" ? "#FFFFFF" : dim ? "#78716C" : "#222222";
         const clickable = !dim;
         return (
           <div key={i}>
@@ -237,7 +237,7 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
               {clickable ? (
                 <button className="t" onClick={() => onTap(m)}>{m.title}</button>
               ) : (
-                <div className="t" style={{ color: m.state === "hidden" ? "#78716C" : "#141414" }}>{m.title}</div>
+                <div className="t" style={{ color: m.state === "hidden" ? "#78716C" : "#222222" }}>{m.title}</div>
               )}
             </div>
           </div>

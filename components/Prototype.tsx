@@ -5,7 +5,7 @@ import type { Brick, FamilyPrototype, Item, PresetPrototype, Row } from "@/lib/b
 import { compare, smallestTotal, type Comparison, type Vec } from "@/lib/picker";
 import type { BuildResult } from "./BrickPlayer";
 import { Doodle } from "./art";
-import { Avatar, MissionHead, SparkSays } from "./ui";
+import { Avatar, Cta, MissionHead, SparkSays } from "./ui";
 
 const COLORS = ["#D9CEFA", "#BDEBDD", "#FFE3A3", "#FFD9CF"];
 
@@ -61,7 +61,7 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
             </div>
           ))}
         </div>
-        <button className="cta push" onClick={() => setStep({ k: "me" })}>Rate my shows</button>
+        <Cta push onClick={() => setStep({ k: "me" })}>Rate my shows</Cta>
       </div>
     );
   }
@@ -77,7 +77,7 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
         </div>
         {answered(me) && meUnseen.length === 0 && <div className="note">Mark at least one show as &apos;{b.notSeenLabel}&apos;. Your picker needs something new to suggest.</div>}
         {answered(me) && meRated < 2 && <div className="note">Rate at least 2 shows with stars.</div>}
-        <button className="cta push" disabled={!meReady} onClick={() => setStep({ k: "family" })}>Done</button>
+        <Cta push disabled={!meReady} onClick={() => setStep({ k: "family" })}>Done</Cta>
       </div>
     );
   }
@@ -91,7 +91,7 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
           <div className="float" style={{ display: "inline-block" }}><Doodle kind="telescope" accent="#CDEFE2" size={90} /></div>
         </div>
         <div className="push" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <button className="cta" onClick={() => setStep({ k: "who", n: 0 })}>Ask my family</button>
+          <Cta onClick={() => setStep({ k: "who", n: 0 })}>Ask my family</Cta>
           <button
             className="cta outline"
             onClick={() => {
@@ -121,9 +121,9 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
             </button>
           ))}
         </div>
-        <button className="cta push" disabled={!name} onClick={() => { setDraft({}); setStep({ k: "rate", n: step.n }); }}>
+        <Cta push disabled={!name} onClick={() => { setDraft({}); setStep({ k: "rate", n: step.n }); }}>
           Start rating
-        </button>
+        </Cta>
       </div>
     );
   }
@@ -138,8 +138,8 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
         <div className="card">
           <RateList items={b.items} values={draft} onChange={setDraft} notSeen={b.notSeenLabel} />
         </div>
-        <button
-          className="cta push"
+        <Cta
+          push
           disabled={!answered(draft)}
           onClick={() => {
             setPeople((ps) => [...ps, { id: `p${step.n}`, label: name, initial: name[0], color: COLORS[step.n % COLORS.length], values: { ...draft } as Row["values"] }]);
@@ -148,7 +148,7 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
           }}
         >
           Done
-        </button>
+        </Cta>
       </div>
     );
   }
@@ -163,9 +163,9 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
           <h1 style={{ fontSize: 30 }}>Thank you!</h1>
           <p className="muted" style={{ margin: 0 }}>Please give the phone back.</p>
         </div>
-        <button className="cta push" onClick={() => setStep(last ? { k: "table" } : { k: "who", n: step.n + 1 })}>
+        <Cta push onClick={() => setStep(last ? { k: "table" } : { k: "who", n: step.n + 1 })}>
           {last ? "I have the phone. Let's compare" : "Next person"}
-        </button>
+        </Cta>
       </div>
     );
   }
@@ -312,7 +312,7 @@ function MatchStep({
             The table is just to look at. Tap the button and the screen will count how different each {p.rowWord} is from {vsMe}.
           </span>
           {tableTapped && <span className="note pop">Not the table yet. Tap the black button below first.</span>}
-          <button className={`cta ${tableTapped ? "wobble" : ""}`} onClick={() => setRevealed(true)}>{p.showDiffCta}</button>
+          <Cta className={tableTapped ? "wobble" : ""} onClick={() => setRevealed(true)}>{p.showDiffCta}</Cta>
         </div>
       )}
 
@@ -334,7 +334,7 @@ function MatchStep({
                 <button
                   key={r.id}
                   className={`choice row ${isWrong ? "wrong" : ""}`}
-                  style={{ gap: 10, background: isWrong ? undefined : "#FBFAF7", borderColor: isWrong ? undefined : "#141414" }}
+                  style={{ gap: 10, background: isWrong ? undefined : "#FFFFFF", borderColor: isWrong ? undefined : "#222222" }}
                   disabled={c.compared === 0}
                   onClick={() => {
                     if (c.total === min) {
@@ -343,11 +343,11 @@ function MatchStep({
                     } else setWrong(i);
                   }}
                 >
-                  <span aria-hidden="true" style={{ width: 22, height: 22, flex: "none", borderRadius: "50%", border: "1.5px solid #141414", background: "#fff" }} />
+                  <span aria-hidden="true" style={{ width: 22, height: 22, flex: "none", borderRadius: "50%", border: "1.5px solid #222222", background: "#fff" }} />
                   <Avatar initial={r.initial} color={r.color} />
                   <span style={{ flex: 1, fontWeight: 600 }}>{r.label}</span>
                   <span className="muted" style={{ fontSize: 13 }}>DIFF</span>
-                  <span style={{ minWidth: 34, textAlign: "center", fontWeight: 800, background: "#F5EEDF", borderRadius: 99, padding: "3px 8px" }}>{c.compared ? c.total : "-"}</span>
+                  <span style={{ minWidth: 34, textAlign: "center", fontWeight: 800, background: "#F3EEE2", borderRadius: 8, padding: "3px 8px" }}>{c.compared ? c.total : "-"}</span>
                 </button>
               );
             })}
@@ -376,7 +376,7 @@ function MatchStep({
 
       {match !== null && (
         <div className="push">
-          <button className="cta" onClick={() => onDone({ me, rows, matchIndex: match })}>Now test it</button>
+          <Cta onClick={() => onDone({ me, rows, matchIndex: match })}>Now test it</Cta>
         </div>
       )}
     </div>

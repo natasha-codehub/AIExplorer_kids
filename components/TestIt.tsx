@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { Brick, Row } from "@/lib/bricks/types";
 import type { BuildResult } from "./BrickPlayer";
 import { compare } from "@/lib/picker";
-import { Avatar, MissionHead, SparkSays } from "./ui";
+import { Avatar, Cta, MissionHead, SparkSays } from "./ui";
 
 // Move 3 of 4: break it on purpose. A newcomer with one data point becomes
 // the "best match" and the picker gives a clearly bad guess. He picks why.
@@ -64,7 +64,7 @@ export default function TestIt({
           { r: newcomer, c: ncCmp },
           { r: matchRow, c: matchCmp },
         ].map(({ r, c }) => (
-          <div key={r.id} className="row" style={{ gap: 10, background: r.id === newcomer.id ? "#FFEDE8" : "#FBFAF7", borderRadius: 12, padding: "8px 10px" }}>
+          <div key={r.id} className="row" style={{ gap: 10, background: r.id === newcomer.id ? "#FFEDE8" : "#FAF7F0", borderRadius: 12, padding: "8px 10px" }}>
             <Avatar initial={r.initial} color={r.color} />
             <span style={{ flex: 1, fontSize: 15 }}>
               <b>{r.label}</b>
@@ -73,7 +73,7 @@ export default function TestIt({
               </span>
             </span>
             <span className="muted" style={{ fontSize: 13 }}>DIFF</span>
-            <span style={{ minWidth: 34, textAlign: "center", fontWeight: 800, background: "#F5EEDF", borderRadius: 99, padding: "3px 8px" }}>{c.total}</span>
+            <span style={{ minWidth: 34, textAlign: "center", fontWeight: 800, background: "#F3EEE2", borderRadius: 8, padding: "3px 8px" }}>{c.total}</span>
           </div>
         ))}
         <span style={{ fontSize: 15, lineHeight: 1.4 }}>
@@ -120,7 +120,7 @@ export default function TestIt({
         <div className="card pop" style={{ borderRadius: 16, padding: "12px 14px", fontSize: 15, lineHeight: 1.4 }}>{t.wrong}</div>
       )}
 
-      {solved && <button className="cta push" onClick={onDone}>Continue</button>}
+      {solved && <Cta push onClick={onDone}>Continue</Cta>}
     </div>
   );
 }
