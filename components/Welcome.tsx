@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Aibit, Contours, Doodle, Spark, type DoodleKind } from "./art";
-import { deviceId, rememberSource, rememberWeek } from "@/lib/log";
+import { deviceId, log, rememberFamily, rememberSource, rememberWeek } from "@/lib/log";
 import { hasWelcomed, markWelcomed } from "@/lib/progress";
 
 const MOVES: { icon: DoodleKind; title: string; sub: string; bg: string }[] = [
@@ -20,7 +20,7 @@ const WORLDS: [string, string, boolean][] = [
   ["AI Agents", "AI that does jobs for you", false],
 ];
 
-export default function Welcome({ weekParam, from }: { weekParam: string | null; from: string | null }) {
+export default function Welcome({ weekParam, from, family }: { weekParam: string | null; from: string | null; family: string | null }) {
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [ready, setReady] = useState(false);
@@ -28,13 +28,15 @@ export default function Welcome({ weekParam, from }: { weekParam: string | null;
   useEffect(() => {
     if (weekParam) rememberWeek(weekParam);
     if (from) rememberSource(from);
+    rememberFamily(family);
     deviceId();
     // Kids who have already met Aibit go straight to the map.
     if (hasWelcomed()) router.replace("/map");
     else setReady(true);
-  }, [weekParam, from, router]);
+  }, [weekParam, from, family, router]);
 
   function openMap() {
+    log("welcome_step", { step, target: step < 3 ? "skip" : "map" });
     markWelcomed();
     router.push("/map");
   }
@@ -131,7 +133,7 @@ export default function Welcome({ weekParam, from }: { weekParam: string | null;
 
       <div className="push">
         {step < 3 ? (
-          <button className="cta" onClick={() => setStep(step + 1)}>{step === 0 ? "Show me" : "Next"}</button>
+          <button className="cta" onClick={() => { log("welcome_step", { step }); setStep(step + 1); }}>{step === 0 ? "Show me" : "Next"}</button>
         ) : (
           <button className="cta" onClick={openMap}>Open the map</button>
         )}

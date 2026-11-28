@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { Doodle, Spark, type Mood } from "./art";
 import { play, setSoundOn, soundOn } from "@/lib/sfx";
 import { canSpeak, speak, stopSpeaking } from "@/lib/speak";
+import { log } from "@/lib/log";
 
 function SoundToggle() {
   const [on, setOn] = useState(true);
@@ -18,6 +19,7 @@ function SoundToggle() {
         const next = !on;
         setSoundOn(next);
         setOn(next);
+        log("sound_toggle", { on: next });
         if (next) play("tap");
         else stopSpeaking();
       }}
@@ -66,6 +68,7 @@ export function HearIt({ text, label = "Hear it" }: { text: string; label?: stri
         } else {
           setSpeaking(true);
           speak(text, () => setSpeaking(false));
+          log("hear_tap", { target: label.replace(/[^A-Za-z]/g, "").slice(0, 30).toLowerCase() });
         }
       }}
     >

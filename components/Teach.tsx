@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Brick } from "@/lib/bricks/types";
 import { Doodle, PinkDoodle, Spark } from "./art";
 import { play } from "@/lib/sfx";
+import { log } from "@/lib/log";
 import { Cta, HearIt, MissionHead } from "./ui";
 
 // Minimal types for the browser speech-to-text API (Chrome, Edge, Safari).
@@ -27,6 +28,7 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
   const [hint, setHint] = useState(false);
   const [listening, setListening] = useState(false);
   const [micMsg, setMicMsg] = useState<string | null>(null);
+  const [usedMic, setUsedMic] = useState(false);
   const recRef = useRef<Recog | null>(null);
   const baseRef = useRef("");
   const words = text.trim().split(/\s+/).filter(Boolean).length;
@@ -68,6 +70,7 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
     try {
       rec.start();
       play("tap");
+      setUsedMic(true);
       setListening(true);
     } catch {
       setMicMsg("The mic couldn't start. Please type instead.");
@@ -130,7 +133,7 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
             <Doodle kind="mic" size={22} />
           </button>
         </div>
-        <Cta disabled={!heard} onClick={() => { recRef.current?.stop(); onFinish(text.trim()); }}>
+        <Cta disabled={!heard} onClick={() => { recRef.current?.stop(); log("teach_input", { brickId: brick.id, mode: usedMic ? "mic" : "typed", count: words, on: hint }); onFinish(text.trim()); }}>
           Exploration Complete
         </Cta>
       </div>

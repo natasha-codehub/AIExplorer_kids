@@ -37,22 +37,21 @@ export default function BrickPlayer({ id }: { id: string }) {
     startedLogged.current = true;
     brickStart.current = Date.now();
     screenStart.current = Date.now();
-    log({ event: "brick_started", brickId: id });
+    log("brick_started", { brickId: id });
   }, [id]);
 
   function next() {
     const ms = Date.now() - screenStart.current;
-    log({ event: "screen_time", brickId: id, screen, screenName: SCREEN_NAMES[screen], ms });
+    log("screen_time", { brickId: id, screen, screenName: SCREEN_NAMES[screen], ms });
     screenStart.current = Date.now();
     setScreen((s) => s + 1);
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   function finish(line: string) {
-    log({ event: "screen_time", brickId: id, screen: 5, screenName: "done", ms: Date.now() - screenStart.current });
+    log("screen_time", { brickId: id, screen: 5, screenName: "done", ms: Date.now() - screenStart.current });
     const totalMs = Date.now() - brickStart.current;
-    log({
-      event: "brick_finished",
+    log("brick_finished", {
       brickId: id,
       totalMs,
       failFirstAnswer: failFirst?.answer ?? "none",
@@ -83,7 +82,7 @@ export default function BrickPlayer({ id }: { id: string }) {
           result={result}
           onFirstAnswer={(answer, correct) => {
             setFailFirst({ answer, correct });
-            log({ event: "fail_answer", brickId: id, firstAnswer: answer, correct });
+            log("fail_answer", { brickId: id, firstAnswer: answer, correct });
           }}
           onDone={next}
         />

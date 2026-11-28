@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Brick } from "@/lib/bricks/types";
 import { Doodle, PinkDoodle, StoryPicture } from "./art";
 import { play } from "@/lib/sfx";
+import { log } from "@/lib/log";
 import { Cta, MissionHead, SparkSays } from "./ui";
 
 const SKIP_AFTER_MS = 30_000;
@@ -54,6 +55,7 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
     u.onerror = () => setSpeaking(false);
     setSpeaking(true);
     synth.speak(u);
+    log("listen_story", { brickId: brick.id });
   }
 
   function go() {
@@ -129,7 +131,7 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
         <span className="serif" style={{ fontWeight: 600, fontSize: 19 }}>{c.guessTitle}</span>
         <div className="row" style={{ gap: 8 }}>
           {c.guesses.map((g, i) => (
-            <button key={g} className={`guess ${pick === i ? "on" : ""}`} aria-pressed={pick === i} onClick={() => { play("tap"); setPick(i); }}>
+            <button key={g} className={`guess ${pick === i ? "on" : ""}`} aria-pressed={pick === i} onClick={() => { play("tap"); setPick(i); log("first_guess", { brickId: brick.id, choice: g, step: i }); }}>
               {g}
             </button>
           ))}

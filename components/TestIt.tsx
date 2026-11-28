@@ -5,6 +5,7 @@ import type { Brick, Row } from "@/lib/bricks/types";
 import type { BuildResult } from "./BrickPlayer";
 import { autoPick, compare } from "@/lib/picker";
 import { play } from "@/lib/sfx";
+import { log } from "@/lib/log";
 import { PinkDoodle } from "./art";
 import { Avatar, Cta, HearIt, MissionHead, SparkSays } from "./ui";
 
@@ -165,6 +166,7 @@ export default function TestIt({
                 return k >= 0 && allRows[k].id !== newcomer.id;
               })();
               play(willFix ? "right" : "slide");
+              log("fix_rule", { brickId: brick.id, value: v, fixed: willFix });
             }}
           />
           <div className="ticks" aria-hidden="true">

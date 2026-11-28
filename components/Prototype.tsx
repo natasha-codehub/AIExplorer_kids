@@ -6,6 +6,7 @@ import { compare, smallestTotal, type Comparison, type Vec } from "@/lib/picker"
 import type { BuildResult } from "./BrickPlayer";
 import { Doodle, PinkDoodle } from "./art";
 import { play } from "@/lib/sfx";
+import { log } from "@/lib/log";
 import { Avatar, Cta, MissionHead, SparkSays } from "./ui";
 
 const COLORS = ["#D9CEFA", "#BDEBDD", "#FFE3A3", "#FFD9CF"];
@@ -14,9 +15,10 @@ const COLORS = ["#D9CEFA", "#BDEBDD", "#FFE3A3", "#FFD9CF"];
 // The screen only helps him count. No AI model runs here.
 export default function Prototype({ brick, onDone }: { brick: Brick; onDone: (r: BuildResult) => void }) {
   return brick.prototype.mode === "family" ? (
-    <FamilyFlow b={brick.prototype} onDone={onDone} />
+    <FamilyFlow b={brick.prototype} brickId={brick.id} onDone={onDone} />
   ) : (
     <MatchStep
+      brickId={brick.id}
       p={brick.prototype}
       me={brick.prototype.me}
       rows={brick.prototype.rows}
@@ -34,7 +36,7 @@ export default function Prototype({ brick, onDone }: { brick: Brick; onDone: (r:
 
 type Step = { k: "intro" } | { k: "me" } | { k: "family" } | { k: "who"; n: number } | { k: "rate"; n: number } | { k: "fave"; n: number } | { k: "thanks"; n: number } | { k: "table" };
 
-function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult) => void }) {
+function FamilyFlow({ b, brickId, onDone }: { b: FamilyPrototype; brickId: string; onDone: (r: BuildResult) => void }) {
   const [step, setStep] = useState<Step>({ k: "intro" });
   const [me, setMe] = useState<Vec>({});
   const [people, setPeople] = useState<Row[]>([]);
@@ -79,7 +81,7 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
           <RateList items={b.items} values={me} onChange={setMe} notSeen={b.notSeenLabel} />
         </div>
         {answered(me) && meRated < 2 && <div className="note">Rate at least 2 shows with stars.</div>}
-        <Cta push disabled={!meReady} onClick={() => setStep({ k: "family" })}>Done</Cta>
+        <Cta push disabled={!meReady} onClick={() => { log("rating_done", { brickId, rated: meRated, notSeen: b.items.length - meRated }); setStep({ k: "family" }); }}>Done</Cta>
       </div>
     );
   }
@@ -93,10 +95,11 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
           <div className="float" style={{ display: "inline-block" }}><Doodle kind="telescope" accent="#CDEFE2" size={90} /></div>
         </div>
         <div className="push" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <Cta onClick={() => setStep({ k: "who", n: 0 })}>Ask my family</Cta>
+          <Cta onClick={() => { log("family_mode", { brickId, mode: "family" }); setStep({ k: "who", n: 0 }); }}>Ask my family</Cta>
           <button
             className="cta outline"
             onClick={() => {
+              log("family_mode", { brickId, mode: "sample" });
               setPeople(b.sample);
               setStep({ k: "table" });
             }}
@@ -157,6 +160,7 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
   if (step.k === "fave") {
     const me_ = people[people.length - 1];
     const setFave = (f: string | undefined) => {
+      log("fave_pick", { brickId, choice: f ?? "none", step: step.n });
       setPeople((ps) => ps.map((p, i) => (i === ps.length - 1 ? { ...p, fave: f } : p)));
       setName("");
       setStep({ k: "thanks", n: step.n });
@@ -199,6 +203,7 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
   // table
   return (
     <MatchStep
+      brickId={brickId}
       p={b}
       me={me}
       rows={people}
@@ -262,12 +267,14 @@ function RateList({ items, values, onChange, notSeen }: { items: Item[]; values:
 type Rec = { title: string; why: string };
 
 function MatchStep({
+  brickId,
   p,
   me,
   rows,
   onDone,
   recommend,
 }: {
+  brickId: string;
   p: FamilyPrototype | PresetPrototype;
   me: Vec;
   rows: Row[];
@@ -279,6 +286,7 @@ function MatchStep({
   const [tableTapped, setTableTapped] = useState(false);
   const [wrong, setWrong] = useState<number | null>(null);
   const [match, setMatch] = useState<number | null>(null);
+  const [attempts, setAttempts] = useState(0);
   const comps = useMemo(() => rows.map((r) => compare(me, r.values, p.items)), [rows, me, p.items]);
   const min = smallestTotal(comps);
   const rec = match !== null ? recommend(rows[match], rows, comps, me) : null;
@@ -355,7 +363,7 @@ function MatchStep({
             The table is just to look at. Tap the button and the screen will count how different each {p.rowWord} is from {vsMe}.
           </span>
           {tableTapped && <span className="note pop">Not the table yet. Tap the black button below first.</span>}
-          <Cta className={tableTapped ? "wobble" : ""} onClick={() => setRevealed(true)}>{p.showDiffCta}</Cta>
+          <Cta className={tableTapped ? "wobble" : ""} onClick={() => { log("count_tap", { brickId, attempt: tableTapped ? 1 : 0 }); setRevealed(true); }}>{p.showDiffCta}</Cta>
         </div>
       )}
 
@@ -386,6 +394,9 @@ function MatchStep({
                   style={{ gap: 10, background: isWrong ? undefined : "#FFFFFF", borderColor: isWrong ? undefined : "#222222" }}
                   disabled={c.compared === 0}
                   onClick={() => {
+                    const n = attempts + 1;
+                    setAttempts(n);
+                    log("match_pick", { brickId, attempt: n, correct: c.total === min, value: c.total });
                     if (c.total === min) {
                       play("right");
                       setMatch(i);

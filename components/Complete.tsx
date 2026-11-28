@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { play } from "@/lib/sfx";
+import { log } from "@/lib/log";
 import { Cta } from "./ui";
 import type { Brick } from "@/lib/bricks/types";
 import { Doodle, PinkDoodle, Spark } from "./art";
@@ -17,6 +18,7 @@ export default function Complete({ brick, line, minutes }: { brick: Brick; line:
     const url = `${window.location.origin}/?from=friend`;
     const text = "I built my own AI picker and found the hidden AI! Try this free mission:";
     const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
+    log("share_click", { brickId: brick.id, mode: typeof nav.share === "function" ? "native" : "copy" });
     if (nav.share) {
       try {
         await nav.share({ title: "AI Explorer", text, url });
