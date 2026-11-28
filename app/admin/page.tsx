@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "AI Bricks · Test log", robots: { index: false, follow: false } };
 
 const mins = (ms: number | null) => (ms === null ? "–" : `${(ms / 60000).toFixed(1)} min`);
-const name = (id: string) => getBrick(id)?.cardTitle ?? id;
+const name = (id: string) => getBrick(id)?.mapTitle ?? id;
 
 export default async function Admin({ searchParams }: { searchParams: Promise<{ key?: string }> }) {
   const { key } = await searchParams;
@@ -29,7 +29,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <h1>Test log</h1>
         <input type="text" name="key" placeholder="Admin key" autoComplete="off" />
         <button className="btn" type="submit">Open</button>
-        {key && <p className="muted small">That key did not match.</p>}
+        {key && <p className="muted">That key did not match.</p>}
       </form>
     );
   }
@@ -61,23 +61,24 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <h1 className="spacer">Test log</h1>
         <a className="btn light small" href={`/api/export?key=${encodeURIComponent(key!)}`}>Download CSV</a>
       </div>
-      <p className="muted small">
+      <p className="muted">
         {s.total} events. Store: Redis ✓ {status.webhook ? "· Google Sheet ✓" : ""}
       </p>
 
       <div className={`card ${pass ? "" : ""}`} style={{ borderColor: pass ? "var(--green)" : "var(--line)" }}>
-        <p className="muted small" style={{ margin: 0 }}>Goal number: week-1 kids who started a brick from the week-2 link</p>
+        <p className="muted" style={{ margin: 0 }}>Goal number: week-1 kids who started a brick from the week-2 link</p>
         <div className="kpi">{s.returned} of {s.w1Started}</div>
-        <p className="small" style={{ margin: 0 }}>
+        <p className="" style={{ margin: 0 }}>
           {pass ? "✅ At least 3 kids came back. The idea passes the test." : "Needs at least 3 of 6 to 8 kids to pass."}
         </p>
       </div>
 
       <div className="grid">
-        <div className="card"><p className="muted small">Week 1 started</p><div className="kpi">{s.w1Started}</div></div>
-        <div className="card"><p className="muted small">Week 1 finished</p><div className="kpi">{s.w1Finished}</div></div>
-        <div className="card"><p className="muted small">Week 2 started</p><div className="kpi">{s.w2Started}</div></div>
-        <div className="card"><p className="muted small">Week 2 finished</p><div className="kpi">{s.w2Finished}</div></div>
+        <div className="card"><p className="muted">Week 1 started</p><div className="kpi">{s.w1Started}</div></div>
+        <div className="card"><p className="muted">Week 1 finished</p><div className="kpi">{s.w1Finished}</div></div>
+        <div className="card"><p className="muted">Week 2 started</p><div className="kpi">{s.w2Started}</div></div>
+        <div className="card"><p className="muted">Week 2 finished</p><div className="kpi">{s.w2Finished}</div></div>
+        <div className="card"><p className="muted">Friends from shared links</p><div className="kpi">{s.friendDevices}</div></div>
       </div>
 
       <div className="card">
