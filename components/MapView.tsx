@@ -111,34 +111,9 @@ export default function MapView() {
           </div>
         )}
 
-        {doneCount === 0 && (
-          <div className="card" style={{ borderRadius: 22, padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
-            <div className="row" style={{ justifyContent: "space-between" }}>
-              <span className="label muted">PICK YOUR FIRST MISSION</span>
-              <Doodle kind="magnifier" accent="#8EDDC0" size={22} />
-            </div>
-            {built.map((b, i) => (
-              <button
-                key={b.id}
-                className="row"
-                onClick={() => router.push(`/brick/${b.id}`)}
-                style={{ gap: 12, width: "100%", textAlign: "left", background: "#FBFAF7", border: "1.5px solid #141414", borderRadius: 18, padding: "12px 14px", cursor: "pointer" }}
-              >
-                <span style={{ width: 42, height: 42, flex: "none", borderRadius: "50%", background: i === 0 ? "#CDEFE2" : "#E3DBFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <Doodle kind="magnifier" size={22} />
-                </span>
-                <span style={{ flex: 1, minWidth: 0 }}>
-                  <span className="label muted" style={{ display: "block" }}>{b.mapKind} {b.caseNo}</span>
-                  <span className="serif" style={{ display: "block", fontWeight: 600, fontSize: 18, lineHeight: 1.2 }}>{b.mapTitle}</span>
-                </span>
-                <span aria-hidden="true" style={{ fontSize: 20, fontWeight: 600 }}>→</span>
-              </button>
-            ))}
-          </div>
-        )}
         <div className="row muted" style={{ justifyContent: "center", gap: 8, fontSize: 13 }}>
           <svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><path d="M7 1 V17 M2 12 L7 18 L12 12" fill="none" stroke="#57534E" strokeWidth="1.5" strokeDasharray="1 4" strokeLinecap="round" /></svg>
-          Scroll to see the worlds ahead
+          {doneCount === 0 ? "Scroll down and tap a case file on the trail to start" : "Scroll down to find your next mission on the trail"}
         </div>
       </div>
 
