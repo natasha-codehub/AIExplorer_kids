@@ -50,7 +50,10 @@ function supabaseConfig() {
   // Either the new secret key (sb_secret_...) or the legacy service_role key.
   const key = clean(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY);
   if (!url || !key) return null;
-  if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
+  // If it is a Supabase address, rebuild it cleanly (fixes typos like "ttps://").
+  const host = url.match(/([a-z0-9-]+\.supabase\.(?:co|in))/i);
+  if (host) url = `https://${host[1].toLowerCase()}`;
+  else if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
   url = url.replace(/\/+$/, "").replace(/\/rest\/v1$/, "").replace(/\/+$/, "");
   return { url, key };
 }
