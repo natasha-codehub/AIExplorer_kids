@@ -29,6 +29,7 @@ export async function POST(req: Request) {
     event,
     brickId,
     week: str(body.week, 4),
+    src: str(body.src, 12),
     deviceId: str(body.deviceId, 64),
     ts: new Date().toISOString(),
     screen: num(body.screen),
