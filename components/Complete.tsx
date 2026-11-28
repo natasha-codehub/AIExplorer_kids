@@ -58,9 +58,9 @@ export default function Complete({ brick, line, minutes }: { brick: Brick; line:
         <span className="serif" style={{ fontWeight: 600, fontSize: 21 }}>{brick.teach.cardTitle}</span>
         <span className="serif" style={{ fontStyle: "italic", fontSize: 16, lineHeight: 1.4 }}>&ldquo;{line}&rdquo;</span>
         <div className="row" style={{ gap: 6, flexWrap: "wrap" }}>
-          <span className="tag" style={{ background: "#EDE6FF" }}>Example</span>
-          <span className="tag" style={{ background: "#FFF2CC" }}>Pattern</span>
-          <span className="tag" style={{ background: "#EDE6FF" }}>Guess</span>
+          <span className="tag" style={{ background: "#EFE9FF" }}>Example</span>
+          <span className="tag" style={{ background: "#F3FAD9" }}>Pattern</span>
+          <span className="tag" style={{ background: "#FDE8F2" }}>Guess</span>
         </div>
       </div>
 

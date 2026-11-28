@@ -127,7 +127,7 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
 
       <div className="card lilac" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <div className="doodle-row">
-          <span className="label" style={{ color: "#4C3A9E" }}>YOUR FIRST GUESS</span>
+          <span className="label" style={{ color: "#5B33C9" }}>YOUR FIRST GUESS</span>
           <PinkDoodle kind="loop" size={36} />
         </div>
         <span className="serif" style={{ fontWeight: 600, fontSize: 19 }}>{c.guessTitle}</span>

@@ -9,7 +9,7 @@ import { play } from "@/lib/sfx";
 import { log } from "@/lib/log";
 import { Avatar, Cta, MissionHead, SparkSays } from "./ui";
 
-const COLORS = ["#D9CEFA", "#BDEBDD", "#FFE3A3", "#FFD9CF"];
+const COLORS = ["#DDD0FD", "#E4F4A8", "#FFE48A", "#F9C9DF"]; // violet, chartreuse, marigold, pink tints
 
 // Move 2 of 4: build the prototype. The kid does the matching.
 // The screen only helps him count. No AI model runs here.
@@ -93,7 +93,7 @@ function FamilyFlow({ b, brickId, onDone }: { b: FamilyPrototype; brickId: strin
         {head}
         <SparkSays>Now ask 3 people in your family. Each one takes about 1 minute.</SparkSays>
         <div className="center" style={{ padding: "18px 0" }}>
-          <div className="float" style={{ display: "inline-block" }}><Doodle kind="telescope" accent="#CDEFE2" size={90} /></div>
+          <div className="float" style={{ display: "inline-block" }}><Doodle kind="telescope" accent="#C4E538" size={90} /></div>
         </div>
         <div className="push" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <Cta onClick={() => { log("family_mode", { brickId, mode: "family" }); setStep({ k: "who", n: 0 }); }}>Ask my family</Cta>
@@ -247,7 +247,7 @@ function RateList({ items, values, onChange, notSeen }: { items: Item[]; values:
                 return (
                   <button key={n} className="star" role="radio" aria-checked={v === n} aria-label={`${n} star${n > 1 ? "s" : ""}`} onClick={() => { play("slide"); onChange({ ...values, [it.id]: n }); }}>
                     <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 3.4 L14.5 9.1 L20.4 9.5 L15.9 13.3 L17.4 19.4 L12.1 16 L6.5 19.2 L8.3 13.1 L3.7 9.3 L9.6 9 Z" fill={on ? "#FFC83D" : "none"} stroke={on ? "#B7861A" : "#B9B0A0"} strokeWidth="1.4" strokeLinejoin="round" />
+                      <path d="M12 3.4 L14.5 9.1 L20.4 9.5 L15.9 13.3 L17.4 19.4 L12.1 16 L6.5 19.2 L8.3 13.1 L3.7 9.3 L9.6 9 Z" fill={on ? "#FFBF00" : "none"} stroke={on ? "#C99600" : "#B9B0A0"} strokeWidth="1.4" strokeLinejoin="round" />
                     </svg>
                   </button>
                 );
@@ -332,7 +332,7 @@ function MatchStep({
           <span>{revealed ? "DIFF" : ""}</span>
         </div>
         <div className="trow me" role="row" style={{ gridTemplateColumns: cols }}>
-          <span className="who"><Avatar initial={p.meLabel[0]} color="#FFC2B3" /><span>{p.meLabel}</span></span>
+          <span className="who"><Avatar initial={p.meLabel[0]} color="#FFBF00" /><span>{p.meLabel}</span></span>
           {p.items.map((it) => (
             <span key={it.id}>{cell(me[it.id])}</span>
           ))}
@@ -358,7 +358,7 @@ function MatchStep({
       {!revealed && (
         <div className="card lilac" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div className="doodle-row">
-            <span className="label" style={{ color: "#4C3A9E" }}>STEP 1 OF 2 · COUNT</span>
+            <span className="label" style={{ color: "#5B33C9" }}>STEP 1 OF 2 · COUNT</span>
             <PinkDoodle kind="footsteps" size={30} />
           </div>
           <span className="serif" style={{ fontWeight: 600, fontSize: 18, lineHeight: 1.35 }}>{p.compareLine}</span>
@@ -376,7 +376,7 @@ function MatchStep({
       {doneCounting && match === null && (
         <div className="card lilac pop" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div className="doodle-row">
-            <span className="label" style={{ color: "#4C3A9E" }}>STEP 2 OF 2 · PICK</span>
+            <span className="label" style={{ color: "#5B33C9" }}>STEP 2 OF 2 · PICK</span>
             <PinkDoodle kind="arrow" size={32} />
           </div>
           {ex && exParts.length > 0 && (
@@ -430,7 +430,7 @@ function MatchStep({
       {rec && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div className="card mint pop" style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <span className="label" style={{ color: "#1E6B50" }}>{p.saysLabel}</span>
+            <span className="label" style={{ color: "#4A5A0A" }}>{p.saysLabel}</span>
             <span className="serif" style={{ fontWeight: 600, fontSize: 22 }}>{rec.title}</span>
             <span style={{ fontSize: 15, lineHeight: 1.4 }}>{rec.why}</span>
           </div>

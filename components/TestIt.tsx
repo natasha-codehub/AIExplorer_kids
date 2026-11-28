@@ -76,7 +76,7 @@ export default function TestIt({
           { r: newcomer, c: ncCmp },
           { r: matchRow, c: matchCmp },
         ].map(({ r, c }) => (
-          <div key={r.id} className="row" style={{ gap: 10, background: r.id === newcomer.id ? "#FFEDE8" : "#FAFAF8", borderRadius: 12, padding: "8px 10px" }}>
+          <div key={r.id} className="row" style={{ gap: 10, background: r.id === newcomer.id ? "#FDE8F2" : "#FAFAF8", borderRadius: 12, padding: "8px 10px" }}>
             <Avatar initial={r.initial} color={r.color} />
             <span style={{ flex: 1, fontSize: 15 }}>
               <b>{r.label}</b>
@@ -96,12 +96,12 @@ export default function TestIt({
       </div>
 
       <div className="card coral wobble" style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-        <span className="label" style={{ color: "#9C3A27" }}>YOUR {brick.toolWord.toUpperCase()} SAYS</span>
+        <span className="label" style={{ color: "#A3195B" }}>YOUR {brick.toolWord.toUpperCase()} SAYS</span>
         <span className="row" style={{ alignItems: "flex-start", gap: 8 }}>
           <span className="serif" style={{ flex: 1, fontWeight: 600, fontSize: 20, lineHeight: 1.25 }}>{t.saysTitle}</span>
           <HearIt text={`${t.saysTitle} ${t.saysSub}`} />
         </span>
-        <span style={{ fontSize: 15, color: "#7A2E1F" }}>{t.saysSub}</span>
+        <span style={{ fontSize: 15, color: "#A3195B" }}>{t.saysSub}</span>
       </div>
 
       <DoodleStrip kinds={["question", "lens", "bulb"]} size={22} />

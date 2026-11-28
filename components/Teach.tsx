@@ -90,7 +90,7 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
 
       <div className="card" style={{ borderRadius: 22, padding: 18, display: "flex", flexDirection: "column", gap: 8 }}>
         <div className="doodle-row">
-          <span className="label" style={{ color: "#4C3A9E" }}>SPARK ASKS</span>
+          <span className="label" style={{ color: "#5B33C9" }}>SPARK ASKS</span>
           <span className="row" style={{ gap: 6 }}>
             <PinkDoodle kind="burst" size={28} />
             <HearIt text={t.prompt} label="Hear Spark's question" />

@@ -214,14 +214,14 @@ export function StoryPicture({ kind }: { kind: "phones" | "school" }) {
     return (
       <svg viewBox="0 0 300 110" width="100%" height="110" role="img" aria-label="A school sports ground under a hazy sky, with a phone showing an air warning">
         <rect x="0" y="0" width="300" height="110" fill="#F2F2EF" />
-        <circle cx="240" cy="30" r="16" fill="#F4D9B0" opacity="0.7" />
+        <circle cx="240" cy="30" r="16" fill="#FFE48A" opacity="0.7" />
         <path d="M0 40 C60 30 120 50 180 38 C230 28 270 44 300 36" stroke="#D3C6A8" strokeWidth="6" opacity="0.6" fill="none" />
-        <rect x="0" y="78" width="300" height="32" fill="#E8E7E3" />
+        <rect x="0" y="78" width="300" height="32" fill="#F3FAD9" />
         <path d="M20 96 H280" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="6 6" />
-        <rect x="34" y="44" width="70" height="34" rx="3" fill="#FFD9CF" stroke="#222222" strokeWidth="1.4" />
+        <rect x="34" y="44" width="70" height="34" rx="3" fill="#EFE9FF" stroke="#222222" strokeWidth="1.4" />
         <path d="M30 46 L69 28 L108 46" fill="#FFBF00" stroke="#222222" strokeWidth="1.4" />
         <rect x="190" y="40" width="40" height="64" rx="7" fill="#222222" />
-        <rect x="194" y="46" width="32" height="50" rx="3" fill="#FFEDE8" />
+        <rect x="194" y="46" width="32" height="50" rx="3" fill="#FDE8F2" />
         <circle cx="210" cy="62" r="8" fill="#FF8B75" />
         <rect x="200" y="76" width="20" height="4" rx="2" fill="#9C3A27" />
         <rect x="203" y="84" width="14" height="3" rx="1.5" fill="#C9A49B" />
@@ -231,9 +231,9 @@ export function StoryPicture({ kind }: { kind: "phones" | "school" }) {
   return (
     <svg viewBox="0 0 300 110" width="100%" height="110" role="img" aria-label="Two phones on a sofa, each showing a different cartoon">
       <rect x="0" y="0" width="300" height="110" fill="#F2F2EF" />
-      <rect x="30" y="58" width="240" height="40" rx="14" fill="#FFD9CF" stroke="#222222" strokeWidth="1.4" />
-      <rect x="18" y="46" width="34" height="52" rx="12" fill="#FFC2B3" stroke="#222222" strokeWidth="1.4" />
-      <rect x="248" y="46" width="34" height="52" rx="12" fill="#FFC2B3" stroke="#222222" strokeWidth="1.4" />
+      <rect x="30" y="58" width="240" height="40" rx="14" fill="#FDE8F2" stroke="#222222" strokeWidth="1.4" />
+      <rect x="18" y="46" width="34" height="52" rx="12" fill="#F9C9DF" stroke="#222222" strokeWidth="1.4" />
+      <rect x="248" y="46" width="34" height="52" rx="12" fill="#F9C9DF" stroke="#222222" strokeWidth="1.4" />
       <g transform="translate(92 14) rotate(-6)">
         <rect width="44" height="76" rx="8" fill="#222222" />
         <rect x="4" y="7" width="36" height="58" rx="3" fill="#FFF2CC" />

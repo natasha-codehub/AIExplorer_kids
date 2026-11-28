@@ -7,10 +7,10 @@ import { deviceId, log, rememberFamily, rememberSource, rememberWeek } from "@/l
 import { hasWelcomed, markWelcomed } from "@/lib/progress";
 
 const MOVES: { icon: DoodleKind; title: string; sub: string; bg: string }[] = [
-  { icon: "magnifier", title: "Open the case file", sub: "A short story from your own life", bg: "#FFF2CC" },
-  { icon: "telescope", title: "Build a prototype", sub: "Make the AI idea yourself", bg: "#EDE6FF" },
-  { icon: "compass", title: "Test it", sub: "Find where it goes wrong", bg: "#FFF2CC" },
-  { icon: "sparkle", title: "Teach Spark", sub: "Say what you found out", bg: "#EDE6FF" },
+  { icon: "magnifier", title: "Open the case file", sub: "A short story from your own life", bg: "#FFF4CC" },
+  { icon: "telescope", title: "Build a prototype", sub: "Make the AI idea yourself", bg: "#EFE9FF" },
+  { icon: "compass", title: "Test it", sub: "Find where it goes wrong", bg: "#F3FAD9" },
+  { icon: "sparkle", title: "Teach Spark", sub: "Say what you found out", bg: "#FDE8F2" },
 ];
 
 const WORLDS: [string, string, boolean][] = [
