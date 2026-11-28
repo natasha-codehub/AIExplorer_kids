@@ -25,6 +25,47 @@ Rules from the spec that the code follows:
 - The typed line, family names and voice never leave the device.
 - Logs only: mission started, finished, time per screen, test-step answer, anonymous device id, week, and source.
 
+## Track the test: Supabase database + Mixpanel (both free)
+
+The app sends every event to `/api/log`. The server checks each field, then saves it to **Supabase** (your database) and sends it to **Mixpanel** (your charts and funnels). Names, typed answers and voice are never sent. Mixpanel gets no IP address.
+
+### 1. Give each family its own link
+Add a family code to the WhatsApp link. Use any short code, one per family:
+- Week 1: `https://ai-explorer-kids-three.vercel.app/?w=1&f=fam01`
+- Week 2: `https://ai-explorer-kids-three.vercel.app/?w=2&f=fam01`
+
+The phone remembers the code, so everything that child does is grouped under `fam01`.
+
+### 2. Supabase (database)
+1. Go to supabase.com, sign up free, click **New project** (pick the Mumbai region if offered).
+2. Open **SQL Editor > New query**, paste everything from `supabase/schema.sql`, click **Run**.
+3. Open **Project Settings > API**. Copy the **Project URL** and the **service_role** key (keep this one secret).
+4. In Vercel: **Project > Settings > Environment Variables**, add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Redeploy.
+5. To look at the data: **Table Editor > events**, or the two ready-made views `family_summary` and `choices`. `/admin` and the CSV download also read from Supabase.
+
+### 3. Mixpanel (analytics)
+1. Go to mixpanel.com, sign up free, create a project. If it asks, choose the US data center (or EU and also set `MIXPANEL_API_HOST=api-eu.mixpanel.com`).
+2. Open **Project Settings > Overview** and copy the **Project Token**.
+3. In Vercel add `MIXPANEL_TOKEN` and redeploy.
+4. Useful reports to build:
+   - **Funnel:** `map_view` > `mission_tap` > `brick_started` > `count_tap` > `match_pick` > `fix_rule` > `brick_finished`, broken down by `family`.
+   - **Retention:** first event `brick_finished` (week 1), returning event `brick_started` where `week = 2`. This is your goal number.
+   - **Insights:** `first_guess` by `choice`, `fail_answer` by `firstAnswer`, `match_pick` by `attempt`, `fix_rule` by `value`, `teach_input` by `mode` (mic or typed), `family_mode` by `mode` (family or sample).
+
+### Events and what they tell you
+| Event | When | Useful fields |
+|---|---|---|
+| `welcome_step` | Each welcome step, or Skip | `step`, `target` |
+| `map_view` / `mission_tap` | Map opens / a mission is tapped | `count` solved, `brickId`, `mode` |
+| `brick_started`, `screen_time`, `brick_finished` | Mission start, each step, finish | `screenName`, `ms`, `totalMs` |
+| `first_guess` | Case file first guess | `choice` |
+| `listen_story`, `hear_tap`, `sound_toggle` | Listening and sound | `target`, `on` |
+| `rating_done`, `family_mode`, `fave_pick` | Cartoon ratings | `rated`, `notSeen`, `mode`, `choice` |
+| `count_tap`, `match_pick` | Prototype step | `attempt`, `correct`, `value` |
+| `fail_answer`, `fix_rule` | Test it step | `firstAnswer`, `correct`, `value`, `fixed` |
+| `teach_input` | Exploration Complete | `mode` (mic/typed), `count` words, `on` (used hint) |
+| `share_click` | Share with a friend | `mode` |
+
 ## Learning for every kind of kid
 
 - **See it:** the story picture, a coloured table, DIFF numbers that count up row by row, and green or coral feedback.
