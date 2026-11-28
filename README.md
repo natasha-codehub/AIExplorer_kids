@@ -1,25 +1,29 @@
-# AI Bricks: Kids AI prototype (v1)
+# AI Explorer: Kids AI prototype (v2)
 
-A web app for the WhatsApp test. One kid opens a link, picks a brick, reads a short story, builds a small picker himself, breaks it once, and says what he learned.
+A web app for the WhatsApp test. A kid opens a link, meets Aibit and Spark, picks a mission on the discovery map, builds a small picker himself, breaks it once, and teaches Spark what he learned.
 
 Built from `kids-ai-mvp-one-page-spec.md` (v1, 28 Nov 2026).
 
 ## What is in it
 
+The app follows the Kids AI mockups: Aibit the guide, Spark the companion, and a discovery map.
+
 | Screen | What happens |
 |---|---|
-| 1. Shelf | Two cards. No sign-in, no name, no age. One tap to start. |
-| 2. Story | 5 picture panels, then the question. "Listen" reads it aloud with the browser's own voice. Skip shows after 30 seconds. |
-| 3. Build | Cartoon picker: he rates 6 cartoons, then 3 family members rate them on the same phone. The screen shows each difference. He taps "Add up", picks the smallest total, then picks his match's top cartoon he hasn't seen. Air guesser: same idea with 4 past days. No AI model runs. |
-| 4. Make it fail | A newcomer with one data point becomes his "best match" and gives a clearly bad guess. He picks why from 3 options. Lesson: "Too few examples make a bad guess." |
-| 5. Say it, done | Say it out loud, type it, see a card to show his mum. |
+| Welcome | Meet Aibit and Spark, the four moves, the four worlds, "Ready, explorer?". Shown once per phone. Skip goes to the map. |
+| Discovery map | Find the hidden AI. World 1 (AI Foundations) is open: Case file 01 and 02 are playable, the other two are marked "soon". Worlds 2 to 4 are locked. |
+| 1. Case file | A short story with a picture and "Listen to the case". Ends on the question, then a first guess. Skip shows after 30 seconds. |
+| 2. Prototype | Cartoon picker: he rates 5 shows, then 3 family members rate them on the same phone (or he uses a sample family). He taps "Show the differences", then taps the closest match. "Your picker says: watch this recommendation". Air guesser: same idea with 4 past days. No AI model runs. |
+| 3. Test it | A newcomer with one data point becomes the "best match" and gives a bad guess. He picks why. "Too few examples make a bad guess." |
+| 4. Teach Spark | "So, what did you learn today?" He says it out loud, then types it or uses the mic. The mic turns speech into text in the browser; no audio is saved. Button: "Exploration Complete". |
+| Mission complete | His solved case file card, "Show this to your mum or dad", and "Share this with a friend". |
 
-Both week-1 bricks are built: **How does YouTube pick?** (everyday) and **Will the air be bad tomorrow?** (school).
+Shared links open as `/?from=friend`. Those visits are logged with `src=friend` and kept out of the test numbers on `/admin`.
 
 Rules from the spec that the code follows:
-- No accounts, no saved progress. Closing the tab starts the brick again.
-- The typed line and family names never leave the device.
-- Logs only: brick started, brick finished, time per screen, fail-step answer, anonymous device id, week. The log API drops any other field.
+- No accounts. Closing the tab mid-mission starts the mission again. The phone only remembers that the welcome was seen and which missions were solved.
+- The typed line, family names and voice never leave the device.
+- Logs only: mission started, finished, time per screen, test-step answer, anonymous device id, week, and source.
 
 ## Deploy to Vercel
 
@@ -75,18 +79,18 @@ function doPost(e) {
 
 The week comes from the link. The same phone keeps the same anonymous id, so week 1 and week 2 match up.
 
-- Week 1: `https://your-app.vercel.app/?w=1`
-- Week 2: `https://your-app.vercel.app/?w=2`
+- Week 1: `https://ai-explorer-kids-three.vercel.app/?w=1`
+- Week 2: `https://ai-explorer-kids-three.vercel.app/?w=2`
 
-Until you add week-2 bricks, the week-2 link shows the week-1 shelf. Starts are still tagged as week 2, so the goal number works either way.
+Both open the same map. Starts from the week-2 link are tagged as week 2, so the goal number works.
 
 Tip: test it yourself on a different browser or in a private window, so your own taps don't mix with a kid's device id. Or clear your test rows before sending links.
 
-## Add a brick (for week 2)
+## Add a mission
 
 1. Copy `lib/bricks/cartoon-picker.ts` (family ratings) or `lib/bricks/air-quality.ts` (preset data).
-2. Change the words, items and data. Set `week: 2` and a new `id`.
-3. Import it in `lib/bricks/index.ts` and add it to `BRICKS`.
+2. Change the words, items and data. Give it a new `id` and `caseNo`.
+3. Import it in `lib/bricks/index.ts` and add it to `BRICKS`. It shows up on the map as a playable case file.
 
 The template does the rest. Keep button text short: one step per sentence. Define AI as "AI looks at lots of examples, finds a pattern, and uses it to guess."
 
@@ -102,13 +106,16 @@ Open http://localhost:3000.
 ## Files
 
 ```
-app/page.tsx              Shelf (screen 1)
-app/brick/[id]/page.tsx   Brick page
+app/page.tsx              Welcome
+app/map/page.tsx          Discovery map
+app/brick/[id]/page.tsx   One mission (case file to mission complete)
 app/admin/page.tsx        Test log
 app/api/log/route.ts      Event intake (drops unknown fields)
 app/api/export/route.ts   CSV download
-components/               Story, Build, Fail, Done, shared parts
+components/               Welcome, MapView, CaseFile, Prototype, TestIt, Teach, Complete, art (Aibit, Spark, doodles)
 lib/bricks/               One content file per brick
 lib/picker.ts             Count differences, pick the smallest
 lib/store.ts              Logs, Redis, Google Sheet webhook
+lib/progress.ts           On-device memory: welcome seen, missions solved
+public/fonts/             DM Sans and Fraunces (SIL Open Font License)
 ```
