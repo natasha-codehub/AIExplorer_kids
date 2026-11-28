@@ -18,6 +18,10 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
   const [speaking, setSpeaking] = useState(false);
   const [canSpeak, setCanSpeak] = useState(false);
   const voiceRef = useRef<SpeechSynthesisVoice | null>(null);
+  // Story length at a slow-to-medium reading pace (about 115 words a minute,
+  // with short pauses). The video is made to the same length.
+  const storyWords = [...c.paragraphs, c.question].join(" ").split(/\s+/).length;
+  const storySecs = Math.round((storyWords / 115) * 60 + c.paragraphs.length * 1.2 + 2.5);
 
   useEffect(() => {
     const t = setTimeout(() => setCanSkip(true), SKIP_AFTER_MS);
@@ -112,10 +116,13 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
             )}
           </span>
           {speaking ? "Stop" : "Listen to the case"}
-          <span className="muted" style={{ marginLeft: "auto", fontWeight: 500, fontSize: 14 }}>1 min</span>
+          <span className="muted" style={{ marginLeft: "auto", fontWeight: 500, fontSize: 14 }}>{storySecs} sec</span>
         </button>
       )}
 
+      {c.video && (
+        <p className="muted" style={{ margin: 0, fontSize: 14 }}>Watch the video or read below. The words are the same.</p>
+      )}
       <div className="story">
         {c.paragraphs.map((p) => (
           <p key={p}>{p}</p>
