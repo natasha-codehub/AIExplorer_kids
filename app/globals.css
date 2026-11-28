@@ -180,3 +180,20 @@ button.trow:hover { background: rgba(255,255,255,0.6); }
 /* World banners on the map */
 .banner { position: absolute; left: 0; right: 0; top: 0; height: 88px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; }
 .subchip { display: inline-block; margin-top: 5px; background: #FFFFFF; color: #222222; font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+
+/* Sound and read-aloud buttons */
+.soundbtn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--card-line); background: var(--white); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.hearbtn { flex: none; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--card-line); background: var(--white); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.hearbtn.live { background: #FDE2EF; border-color: #E83E8C; }
+
+/* Electric Pink explorer doodles */
+.pink { flex: none; pointer-events: none; }
+.doodle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+/* Counting animation */
+.counting { background: #FFF2CC !important; transition: background 0.3s ease; }
+.diffpop { display: inline-block; animation: pop 0.3s ease-out both; }
+
+/* Fix-it slider */
+.slider { width: 100%; accent-color: #8B5CF6; height: 32px; }
+.ticks { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--muted); padding: 0 4px; }
