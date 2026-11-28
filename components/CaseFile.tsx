@@ -115,7 +115,7 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
         {pick !== null && <span className="pop" style={{ fontSize: 14 }}>{c.guessReply}</span>}
       </div>
 
-      <button className="cta push" onClick={go}>Build the prototype</button>
+      <button className="cta push" onClick={go}>Let&apos;s build and explore</button>
     </div>
   );
 }

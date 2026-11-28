@@ -51,7 +51,7 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
     return (
       <div className="screen">
         {head}
-        <SparkSays>Let&apos;s build a show picker. A picker guesses what you will like.</SparkSays>
+        <SparkSays>Let&apos;s build a show picker. A picker guesses what cartoon shows you might like to watch.</SparkSays>
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <span className="label muted">HOW IT WORKS</span>
           {["First, you rate 5 shows.", "Then 3 people in your family rate them too.", "Then you find who has taste like yours."].map((t, i) => (
