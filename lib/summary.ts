@@ -64,7 +64,29 @@ export function summarise(all: StoredEvent[]) {
     };
   });
 
+  // Per family (from ?f= in each family's link).
+  const fams = [...new Set(events.map((e) => e.family).filter(Boolean))] as string[];
+  const perFamily = fams.sort().map((f) => {
+    const es = events.filter((e) => e.family === f);
+    const started = es.filter((e) => e.event === "brick_started");
+    const fin = es.filter((e) => e.event === "brick_finished");
+    const fails = es.filter((e) => e.event === "fail_answer");
+    return {
+      fam: f,
+      w1: started.some((e) => (e.week || "1") === "1"),
+      w2: started.some((e) => e.week === "2"),
+      firstMission: started[0]?.brickId ?? "-",
+      started: new Set(started.map((e) => e.brickId)).size,
+      finished: new Set(fin.map((e) => e.brickId)).size,
+      minutes: fin.length ? Math.round(fin.reduce((a, e) => a + (e.totalMs || 0), 0) / fin.length / 60000) : null,
+      failRight: fails.filter((x) => x.correct).length,
+      failTotal: fails.length,
+      last: es.length ? es[es.length - 1].ts : undefined,
+    };
+  });
+
   return {
+    perFamily,
     total: all.length,
     friendDevices,
     w1Started: w1Started.size,
@@ -78,7 +100,7 @@ export function summarise(all: StoredEvent[]) {
 }
 
 export function toCsv(events: StoredEvent[]): string {
-  const cols = ["ts", "event", "week", "src", "brickId", "deviceId", "screen", "screenName", "ms", "shelfMs", "totalMs", "firstAnswer", "correct", "failFirstAnswer", "failFirstCorrect"] as const;
+  const cols = ["ts", "event", "week", "src", "family", "brickId", "deviceId", "screen", "screenName", "ms", "totalMs", "step", "choice", "attempt", "correct", "value", "fixed", "mode", "rated", "notSeen", "count", "on", "target", "firstAnswer", "failFirstAnswer", "failFirstCorrect"] as const;
   const esc = (v: unknown) => {
     if (v === undefined || v === null) return "";
     const s = String(v);
