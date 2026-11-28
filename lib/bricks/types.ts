@@ -26,6 +26,7 @@ type PrototypeBase = {
   sparkFound: string; // speech bubble after the match is found
   compareLine: string; // the instruction under the table
   showDiffCta: string;
+  rowWord: string; // "person", "day"
   pickPrompt: string;
   saysLabel: string; // "YOUR PICKER SAYS: WATCH THIS RECOMMENDATION"
   patternLine: string; // "You found a pattern..." (bold part first)
@@ -73,6 +74,7 @@ export type Brick = {
     sparkLine: string;
     newcomer: Row; // has only one value, equal to "me" on that item
     intro: (itemName: string, value: number) => string;
+    countWord: string; // "shows", "things": what gets compared
     saysTitle: string;
     saysSub: string;
     question: string;
