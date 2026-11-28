@@ -16,6 +16,7 @@ export type Row = {
   color: string; // avatar colour
   values: Record<string, number | null>; // null = not seen / not written down
   answer?: { name: string; detail?: string }; // preset rows: what happened next
+  fave?: string; // family rows: one more show they love that is not on the list
 };
 
 type PrototypeBase = {
@@ -40,6 +41,9 @@ export type FamilyPrototype = PrototypeBase & {
   meRatePrompt: string;
   notSeenLabel: string;
   sample: Row[]; // used when no family is around
+  extras: string[]; // shows not on the list, for "one more show you love"
+  favePrompt: string;
+  saysWhyFave: (match: string, show: string) => string;
   saysTitle: (show: string) => string;
   saysWhy: (match: string, stars: number) => string;
 };
