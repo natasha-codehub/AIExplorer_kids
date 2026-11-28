@@ -1,94 +1,90 @@
-// One brick = one content file. Every brick uses the same 5-screen template.
-// The Build and Fail screens use one idea: "find the closest match by counting
-// differences, then use what that match did". Only the data changes.
+// One mission = one content file. Every mission uses the same 4 moves:
+// Case file -> Prototype -> Test it -> Teach Spark, then Mission complete.
+// The Prototype and Test moves use one idea: "find the closest match by
+// counting differences, then use what that match did". Only the data changes.
 
 export type Item = {
   id: string;
   name: string;
-  emoji: string;
+  short: string; // column letter in the table
 };
 
-export type StoryPanel = {
-  emoji: string;
-  text: string;
-};
-
-// A row the kid compares himself (or "today") against.
 export type Row = {
   id: string;
   label: string;
-  emoji: string;
+  initial: string;
+  color: string; // avatar colour
   values: Record<string, number | null>; // null = not seen / not written down
-  answer?: { name: string; emoji: string }; // preset rows: what happened next
+  answer?: { name: string; detail?: string }; // preset rows: what happened next
 };
 
-type BuildBase = {
-  intro: string[]; // short steps shown before building
-  items: Item[]; // things being compared (cartoons, weather signs)
-  scaleMin: number;
-  scaleMax: number;
-  scaleWord: string; // "stars", "points"
+type PrototypeBase = {
+  items: Item[];
+  legend: string; // under the table
   meLabel: string; // "You", "Today"
-  compareTitle: string;
-  pickPrompt: string; // "Who has taste most like yours?"
-  ahaTitle: string; // "Your picker says:"
-  ahaLine: string; // "Oh, so that's how YouTube knows."
-  ahaExplain: string;
+  sparkIntro: string; // speech bubble before the table
+  sparkFound: string; // speech bubble after the match is found
+  compareLine: string; // the instruction under the table
+  showDiffCta: string;
+  pickPrompt: string;
+  saysLabel: string; // "YOUR PICKER SAYS: WATCH THIS RECOMMENDATION"
+  patternLine: string; // "You found a pattern..." (bold part first)
+  patternBold: string;
 };
 
-// The kid and his family type in ratings live on the device.
-export type FamilyBuild = BuildBase & {
+export type FamilyPrototype = PrototypeBase & {
   mode: "family";
+  raterChoices: string[];
   raterCount: number;
-  raterChoices: string[]; // "Mum", "Dad" ... only kept in memory, never logged
   meRatePrompt: string;
-  handOverPrompt: string;
   notSeenLabel: string;
-  useAnswerPrompt: (matchLabel: string) => string;
+  sample: Row[]; // used when no family is around
+  saysTitle: (show: string) => string;
+  saysWhy: (match: string, stars: number) => string;
 };
 
-// Rows are written in the content file (past days etc.).
-export type PresetBuild = BuildBase & {
+export type PresetPrototype = PrototypeBase & {
   mode: "preset";
-  meDescription: string;
   me: Record<string, number>;
   rows: Row[];
-  scaleHint: string;
-  useAnswerPrompt: (matchLabel: string) => string;
-  answerChoices: { name: string; emoji: string }[];
+  saysTitle: (answer: string) => string;
+  saysWhy: (match: string, answer: string) => string;
 };
-
-export type FailOption = { id: string; text: string };
 
 export type Brick = {
   id: string;
   week: 1 | 2;
   shelf: "everyday" | "school";
-  shelfLabel: string;
-  cardTitle: string;
-  cardEmoji: string;
-  cardLine: string;
-  toolWord: string; // "picker", "guesser": used in shared screen text
-  story: {
-    panels: StoryPanel[];
+  caseNo: string; // "01"
+  mapKind: string; // "CASE FILE"
+  mapTitle: string; // shown on the map
+  toolWord: string; // "picker", "guesser"
+  caseFile: {
+    sparkLine: string;
+    picture: "phones" | "school";
+    paragraphs: string[];
     question: string;
+    guessTitle: string;
+    guesses: string[];
+    guessReply: string;
   };
-  build: FamilyBuild | PresetBuild;
-  fail: {
-    title: string;
-    intro: string;
+  prototype: FamilyPrototype | PresetPrototype;
+  test: {
+    sparkLine: string;
     newcomer: Row; // has only one value, equal to "me" on that item
-    wrongLine: (answer: string) => string;
+    intro: (itemName: string, value: number) => string;
+    saysTitle: string;
+    saysSub: string;
     question: string;
-    options: FailOption[];
+    options: { id: string; text: string }[];
     correctId: string;
-    hint: string;
-    lesson: string;
+    right: string;
+    wrong: string;
   };
-  done: {
-    sayPrompt: string;
-    targetLine: string;
+  teach: {
+    prompt: string;
+    sub: string;
+    hint: string;
     cardTitle: string;
-    cardEmoji: string;
   };
 };
