@@ -4,14 +4,19 @@ import { BRICKS } from "@/lib/bricks";
 
 export const dynamic = "force-dynamic";
 
-const EVENTS = new Set(["brick_started", "screen_time", "fail_answer", "brick_finished"]);
+const EVENTS = new Set([
+  "welcome_step", "map_view", "mission_tap", "brick_started", "screen_time", "first_guess", "listen_story",
+  "hear_tap", "rating_done", "family_mode", "fave_pick", "count_tap", "match_pick", "fail_answer", "fix_rule",
+  "teach_input", "brick_finished", "share_click", "sound_toggle",
+]);
 const BRICK_IDS = new Set(BRICKS.map((b) => b.id));
 
-const str = (v: unknown, max = 80) => (typeof v === "string" ? v.slice(0, max) : undefined);
+const str = (v: unknown, max = 40) => (typeof v === "string" && v.length ? v.slice(0, max) : undefined);
+const code = (v: unknown) => (typeof v === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : undefined);
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v >= 0 && v < 1e9 ? Math.round(v) : undefined);
 const bool = (v: unknown) => (typeof v === "boolean" ? v : undefined);
 
-// Accept only the allowed fields, so nothing personal can sneak in.
+// Accept only known events and known fields, so nothing personal can sneak in.
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try {
@@ -21,25 +26,37 @@ export async function POST(req: Request) {
   }
   const event = str(body.event);
   const brickId = str(body.brickId);
-  if (!event || !EVENTS.has(event) || !brickId || !BRICK_IDS.has(brickId)) {
+  if (!event || !EVENTS.has(event) || (brickId && !BRICK_IDS.has(brickId))) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
 
   const clean: StoredEvent = {
     event,
     brickId,
-    week: str(body.week, 4),
-    src: str(body.src, 12),
-    deviceId: str(body.deviceId, 64),
+    week: code(body.week),
+    src: code(body.src),
+    family: code(body.family),
+    deviceId: code(body.deviceId),
     ts: new Date().toISOString(),
     screen: num(body.screen),
-    screenName: str(body.screenName, 20),
+    screenName: code(body.screenName),
     ms: num(body.ms),
     totalMs: num(body.totalMs),
     shelfMs: num(body.shelfMs),
-    firstAnswer: str(body.firstAnswer, 20),
+    step: num(body.step),
+    choice: str(body.choice),
+    attempt: num(body.attempt),
     correct: bool(body.correct),
-    failFirstAnswer: str(body.failFirstAnswer, 20),
+    value: num(body.value),
+    fixed: bool(body.fixed),
+    mode: code(body.mode),
+    rated: num(body.rated),
+    notSeen: num(body.notSeen),
+    count: num(body.count),
+    on: bool(body.on),
+    target: code(body.target),
+    firstAnswer: code(body.firstAnswer),
+    failFirstAnswer: code(body.failFirstAnswer),
     failFirstCorrect: bool(body.failFirstCorrect),
   };
   for (const k of Object.keys(clean) as (keyof StoredEvent)[]) if (clean[k] === undefined) delete clean[k];
