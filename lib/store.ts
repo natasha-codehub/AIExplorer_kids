@@ -10,6 +10,7 @@ export type StoredEvent = {
   event: string;
   brickId?: string;
   week?: string;
+  src?: string;
   deviceId?: string;
   ts?: string;
   screen?: number;

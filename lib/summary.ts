@@ -16,7 +16,10 @@ const median = (xs: number[]) => {
   return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
 };
 
-export function summarise(events: StoredEvent[]) {
+export function summarise(all: StoredEvent[]) {
+  // Friends who opened a shared link are counted apart from the test kids.
+  const events = all.filter((e) => e.src !== "friend");
+  const friendDevices = new Set(all.filter((e) => e.src === "friend" && e.event === "brick_started" && e.deviceId).map((e) => e.deviceId!)).size;
   const byWeek = (w: string) => events.filter((e) => (e.week || "1") === w);
   const devices = (es: StoredEvent[], ev: string) => new Set(es.filter((e) => e.event === ev && e.deviceId).map((e) => e.deviceId!));
 
@@ -62,7 +65,8 @@ export function summarise(events: StoredEvent[]) {
   });
 
   return {
-    total: events.length,
+    total: all.length,
+    friendDevices,
     w1Started: w1Started.size,
     w1Finished: w1Finished.size,
     w2Started: w2Started.size,
@@ -74,7 +78,7 @@ export function summarise(events: StoredEvent[]) {
 }
 
 export function toCsv(events: StoredEvent[]): string {
-  const cols = ["ts", "event", "week", "brickId", "deviceId", "screen", "screenName", "ms", "shelfMs", "totalMs", "firstAnswer", "correct", "failFirstAnswer", "failFirstCorrect"] as const;
+  const cols = ["ts", "event", "week", "src", "brickId", "deviceId", "screen", "screenName", "ms", "shelfMs", "totalMs", "firstAnswer", "correct", "failFirstAnswer", "failFirstCorrect"] as const;
   const esc = (v: unknown) => {
     if (v === undefined || v === null) return "";
     const s = String(v);

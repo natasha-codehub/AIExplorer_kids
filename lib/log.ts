@@ -59,8 +59,25 @@ export function currentWeek(): string {
   }
 }
 
+// Where the visit came from: "friend" when opened from a shared link.
+const SRC_KEY = "kidsai_src";
+export function rememberSource(src: string) {
+  try {
+    window.sessionStorage.setItem(SRC_KEY, src);
+  } catch {
+    /* ignore */
+  }
+}
+function currentSource(): string | undefined {
+  try {
+    return window.sessionStorage.getItem(SRC_KEY) || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function log(e: LogEvent) {
-  const body = JSON.stringify({ ...e, week: currentWeek(), deviceId: deviceId(), ts: new Date().toISOString() });
+  const body = JSON.stringify({ ...e, week: currentWeek(), src: currentSource(), deviceId: deviceId(), ts: new Date().toISOString() });
   try {
     if (navigator.sendBeacon) {
       const ok = navigator.sendBeacon("/api/log", new Blob([body], { type: "application/json" }));
