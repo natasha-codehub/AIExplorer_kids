@@ -32,7 +32,7 @@ export default function Prototype({ brick, onDone }: { brick: Brick; onDone: (r:
 
 /* ---------- Family: everyone rates on the same phone ---------- */
 
-type Step = { k: "intro" } | { k: "me" } | { k: "family" } | { k: "who"; n: number } | { k: "rate"; n: number } | { k: "thanks"; n: number } | { k: "table" };
+type Step = { k: "intro" } | { k: "me" } | { k: "family" } | { k: "who"; n: number } | { k: "rate"; n: number } | { k: "fave"; n: number } | { k: "thanks"; n: number } | { k: "table" };
 
 function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult) => void }) {
   const [step, setStep] = useState<Step>({ k: "intro" });
@@ -43,8 +43,7 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
 
   const answered = (v: Vec) => b.items.every((it) => v[it.id] !== undefined);
   const meRated = b.items.filter((it) => typeof me[it.id] === "number").length;
-  const meUnseen = b.items.filter((it) => me[it.id] === null);
-  const meReady = answered(me) && meUnseen.length >= 1 && meRated >= 2;
+  const meReady = answered(me) && meRated >= 2;
 
   const head = <MissionHead title="PROTOTYPE" step={2} />;
 
@@ -79,7 +78,6 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
         <div className="card">
           <RateList items={b.items} values={me} onChange={setMe} notSeen={b.notSeenLabel} />
         </div>
-        {answered(me) && meUnseen.length === 0 && <div className="note">Mark at least one show as &apos;{b.notSeenLabel}&apos;. Your picker needs something new to suggest.</div>}
         {answered(me) && meRated < 2 && <div className="note">Rate at least 2 shows with stars.</div>}
         <Cta push disabled={!meReady} onClick={() => setStep({ k: "family" })}>Done</Cta>
       </div>
@@ -147,12 +145,36 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
           disabled={!answered(draft)}
           onClick={() => {
             setPeople((ps) => [...ps, { id: `p${step.n}`, label: name, initial: name[0], color: COLORS[step.n % COLORS.length], values: { ...draft } as Row["values"] }]);
-            setName("");
-            setStep({ k: "thanks", n: step.n });
+            setStep({ k: "fave", n: step.n });
           }}
         >
           Done
         </Cta>
+      </div>
+    );
+  }
+
+  if (step.k === "fave") {
+    const me_ = people[people.length - 1];
+    const setFave = (f: string | undefined) => {
+      setPeople((ps) => ps.map((p, i) => (i === ps.length - 1 ? { ...p, fave: f } : p)));
+      setName("");
+      setStep({ k: "thanks", n: step.n });
+    };
+    return (
+      <div className="screen">
+        {head}
+        <span className="label muted">PERSON {step.n + 1} OF {b.raterCount}</span>
+        <h1 style={{ fontSize: 26 }}>{b.favePrompt}</h1>
+        <p className="muted" style={{ margin: 0 }}>This helps the picker suggest something new.</p>
+        <div className="chips">
+          {b.extras.map((x) => (
+            <button key={x} className={`chip ${me_?.fave === x ? "on" : ""}`} onClick={() => { play("tap"); setFave(x); }}>
+              {x}
+            </button>
+          ))}
+        </div>
+        <button className="cta outline push" onClick={() => setFave(undefined)}>None of these</button>
       </div>
     );
   }
@@ -182,22 +204,24 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
       rows={people}
       onDone={onDone}
       recommend={(match, all, comps, meVec) => {
-        // Suggest the match's favourite among shows the kid hasn't seen.
-        // If the match hasn't seen any of them, use the next closest person.
+        // 1. The match's top show from the list that the kid hasn't seen (3+ stars).
+        // 2. Otherwise the match's "one more show I love" (not on the list).
+        // If the match has neither, try the next closest person.
         const unseen = b.items.filter((it) => meVec[it.id] === null);
         const order = all
           .map((r, i) => ({ r, c: comps[i] }))
           .filter((x) => x.c.compared > 0)
           .sort((x, y) => (x.r === match ? -1 : y.r === match ? 1 : x.c.total - y.c.total));
         for (const { r } of order) {
-          const cands = unseen.filter((it) => typeof r.values[it.id] === "number");
-          if (!cands.length) continue;
-          const best = cands.reduce((a, z) => ((r.values[z.id] as number) > (r.values[a.id] as number) ? z : a));
-          const stars = r.values[best.id] as number;
-          const why = b.saysWhy(r.label, stars) + (r === match ? "" : ` (${match.label} hasn't seen your new shows, so your picker used ${r.label}.)`);
-          return { title: b.saysTitle(best.name), why };
+          const note = r === match ? "" : ` (Your picker used ${r.label}, your next closest match, because ${match.label} had nothing new for you.)`;
+          const cands = unseen.filter((it) => typeof r.values[it.id] === "number" && (r.values[it.id] as number) >= 3);
+          if (cands.length) {
+            const best = cands.reduce((a, z) => ((r.values[z.id] as number) > (r.values[a.id] as number) ? z : a));
+            return { title: b.saysTitle(best.name), why: b.saysWhy(r.label, r.values[best.id] as number) + note };
+          }
+          if (r.fave) return { title: b.saysTitle(r.fave), why: b.saysWhyFave(r.label, r.fave) + note };
         }
-        return { title: "No guess yet", why: "Nobody has seen the shows you haven't seen. Your picker has no examples to guess from. Remember that for the next step!" };
+        return { title: "No guess yet", why: "Your picker found your closest match, but they had nothing new to suggest. No examples, no guess. Remember that for the next step!" };
       }}
     />
   );

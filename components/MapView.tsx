@@ -174,6 +174,7 @@ export default function MapView() {
 
 const MARIGOLD = "#FFBF00";
 const VIOLET = "#8B5CF6";
+const PINK = "#E83E8C"; // explored missions
 const inkOn = (bg: string) => (bg === VIOLET ? "#FFFFFF" : "#222222");
 const OFF = 14; // room for the world banner
 
@@ -208,7 +209,7 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
         const dim = m.state === "locked" || m.state === "hidden";
         const playable = m.state === "current" || m.state === "open";
         const icon: DoodleKind = m.state === "done" ? "check" : dim ? "lock" : ICON[m.kind];
-        const bg = m.state === "done" ? "#222222" : playable ? w.accent : "#FFFFFF";
+        const bg = m.state === "done" ? PINK : playable ? w.accent : "#FFFFFF";
         const ink = m.state === "done" ? "#FFFFFF" : dim ? "#78716C" : playable ? on : "#222222";
         const clickable = !dim;
         return (
@@ -221,7 +222,8 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
                 width: size,
                 height: size,
                 background: bg,
-                boxShadow: cur ? `0 0 0 10px ${w.accent}40` : undefined,
+                boxShadow: cur ? `0 0 0 10px ${w.accent}40` : m.state === "done" ? `0 0 0 6px ${PINK}2E` : undefined,
+                borderColor: m.state === "done" ? PINK : undefined,
               }}
               disabled={!clickable}
               aria-label={`${m.kind}: ${m.title}${m.state === "done" ? " (solved)" : m.state === "soon" ? " (coming soon)" : dim ? " (locked)" : ""}`}
@@ -231,7 +233,7 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
             </button>
             {m.state === "done" && (
               <div style={{ position: "absolute", left: `calc(${pct(p.x)} + ${size / 2 - 10}px)`, top: p.y - size / 2 - 18 }}>
-                <Doodle kind="flag" accent={w.accent} size={26} />
+                <Doodle kind="flag" accent={PINK} size={26} />
               </div>
             )}
             {cur && (
