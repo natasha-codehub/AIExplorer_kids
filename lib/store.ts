@@ -44,9 +44,15 @@ export type StoredEvent = {
 
 function supabaseConfig() {
   const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // Either the new secret key (sb_secret_...) or the legacy service_role key.
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return null;
-  return { url: url.replace(/\/$/, ""), key };
+  return { url: url.replace(/\/$/, "").replace(/\/rest\/v1$/, ""), key };
+}
+
+// New sb_ keys go on the apikey header only. Legacy JWT keys also go on Authorization.
+function sbHeaders(key: string): Record<string, string> {
+  return key.startsWith("sb_") ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` };
 }
 
 const COLUMNS = ["ts", "event", "brickId", "week", "src", "family", "deviceId"] as const;
@@ -68,7 +74,7 @@ async function supabaseInsert(e: StoredEvent) {
   };
   const res = await fetch(`${cfg.url}/rest/v1/events`, {
     method: "POST",
-    headers: { apikey: cfg.key, Authorization: `Bearer ${cfg.key}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    headers: { ...sbHeaders(cfg.key), "Content-Type": "application/json", Prefer: "return=minimal" },
     body: JSON.stringify(row),
     cache: "no-store",
   });
@@ -81,7 +87,7 @@ async function supabaseRead(): Promise<StoredEvent[]> {
   const page = 1000;
   for (let from = 0; from < MAX_EVENTS; from += page) {
     const res = await fetch(`${cfg.url}/rest/v1/events?select=ts,event,brick_id,week,src,family,device_id,props&order=ts.asc`, {
-      headers: { apikey: cfg.key, Authorization: `Bearer ${cfg.key}`, Range: `${from}-${from + page - 1}` },
+      headers: { ...sbHeaders(cfg.key), Range: `${from}-${from + page - 1}` },
       cache: "no-store",
     });
     if (!res.ok) throw new Error(`Supabase read ${res.status}`);
