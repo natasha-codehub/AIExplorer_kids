@@ -2,27 +2,25 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI Bricks",
-  description: "Build one small AI idea yourself, in about 25 minutes.",
+  title: "AI Explorer: Find the hidden AI",
+  description: "A free 20-minute mission for kids. Build a small AI idea yourself and find out how apps guess.",
   robots: { index: false, follow: false },
   openGraph: {
-    title: "AI Bricks",
-    description: "Build one small AI idea yourself, in about 25 minutes.",
+    title: "AI Explorer: Find the hidden AI",
+    description: "A free 20-minute mission for kids. Build a small AI idea yourself and find out how apps guess.",
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#fff8ee",
+  themeColor: "#FBFAF7",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
-        <main className="wrap">{children}</main>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
