@@ -254,11 +254,20 @@ export function StoryPicture({ kind }: { kind: "phones" | "school" }) {
 
 // Electric Pink explorer doodles for the case-study pages. Small, hand-drawn,
 // decorative only (hidden from screen readers).
-export type PinkKind = "x" | "footsteps" | "squiggle" | "arrow" | "plane" | "mountain" | "burst" | "loop" | "flagdot";
-export function PinkDoodle({ kind, size = 30, style }: { kind: PinkKind; size?: number; style?: React.CSSProperties }) {
+export type PinkKind =
+  | "x" | "footsteps" | "squiggle" | "arrow" | "plane" | "mountain" | "burst" | "loop" | "flagdot"
+  // AI Foundations
+  | "brain" | "bulb" | "stars" | "question"
+  // Prompting
+  | "speech" | "pencil" | "wand"
+  // Creative AI
+  | "camera" | "brush" | "frame" | "sparkles"
+  // Data Discovery
+  | "lens" | "chart" | "dots";
+export function PinkDoodle({ kind, size = 30, style, className = "" }: { kind: PinkKind; size?: number; style?: React.CSSProperties; className?: string }) {
   const p = { fill: "none", stroke: "#E83E8C", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
-    <svg viewBox="0 0 40 40" width={size} height={size} aria-hidden="true" className="pink" style={style} {...p}>
+    <svg viewBox="0 0 40 40" width={size} height={size} aria-hidden="true" className={`pink ${className}`} style={style} {...p}>
       {kind === "x" && (
         <g>
           <path d="M11 11 C15 15 22 22 29 29" />
@@ -300,6 +309,99 @@ export function PinkDoodle({ kind, size = 30, style }: { kind: PinkKind; size?: 
         </g>
       )}
       {kind === "loop" && <path d="M4 26 C10 26 12 12 20 12 C27 12 27 22 21 22 C15 22 17 10 26 9 C31 8.5 34 11 36 13" />}
+      {kind === "brain" && (
+        <g>
+          <path d="M19.5 8 C15 6 10 9 10.5 13.5 C6.5 15 6 21 9.5 23.5 C8 28 12 32 16.5 31 C18 33 19.5 33 19.5 31 Z" />
+          <path d="M20.5 8 C25 6 30 9 29.5 13.5 C33.5 15 34 21 30.5 23.5 C32 28 28 32 23.5 31 C22 33 20.5 33 20.5 31 Z" />
+          <path d="M13 16 C15 17 15 19 13.5 20.5 M27 16 C25 17 25 19 26.5 20.5 M14 26 C16 25 17 26 17.5 27.5 M26 26 C24 25 23 26 22.5 27.5" />
+        </g>
+      )}
+      {kind === "bulb" && (
+        <g>
+          <path d="M20 7 C13.5 7 10.5 12.5 12.5 17.5 C13.8 20.5 16 22 16.2 26 H23.8 C24 22 26.2 20.5 27.5 17.5 C29.5 12.5 26.5 7 20 7 Z" />
+          <path d="M16.5 29 H23.5 M17.5 32.5 H22.5 M18.5 26 V20.5 C18.5 19 21.5 19 21.5 20.5 V26" />
+          <path d="M20 2.5 V4 M8 8 L9.2 9.2 M32 8 L30.8 9.2 M5 18 H6.6 M35 18 H33.4" />
+        </g>
+      )}
+      {kind === "stars" && (
+        <g>
+          <path d="M13 9 L14.4 13.6 L19 15 L14.4 16.4 L13 21 L11.6 16.4 L7 15 L11.6 13.6 Z" />
+          <path d="M28 21 L29 24 L32 25 L29 26 L28 29 L27 26 L24 25 L27 24 Z" />
+          <path d="M28 8 h0.1 M10 30 h0.1" strokeWidth="2.8" />
+        </g>
+      )}
+      {kind === "question" && (
+        <g>
+          <path d="M13.5 13 C13.5 6.5 27 6.5 26.5 14 C26 19 20.5 19 20.5 24.5" />
+          <path d="M20.5 31 h0.1" strokeWidth="3.2" />
+        </g>
+      )}
+      {kind === "speech" && (
+        <g>
+          <path d="M8 8 H32 C34 8 35 9 35 11 V23 C35 25 34 26 32 26 H17 L10.5 32 L11.5 26 H8 C6 26 5 25 5 23 V11 C5 9 6 8 8 8 Z" />
+          <path d="M11 14 H29 M11 20 H23" />
+        </g>
+      )}
+      {kind === "pencil" && (
+        <g>
+          <path d="M8.5 31.5 L10.5 24.5 L26 9 C27.5 7.5 29.5 7.5 31 9 C32.5 10.5 32.5 12.5 31 14 L15.5 29.5 Z" />
+          <path d="M23.5 11.5 L28.5 16.5 M10.5 24.5 L15.5 29.5" />
+        </g>
+      )}
+      {kind === "wand" && (
+        <g>
+          <path d="M7 33 L24 16" strokeWidth="2.4" />
+          <path d="M28 5 L29.5 9.5 L34 11 L29.5 12.5 L28 17 L26.5 12.5 L22 11 L26.5 9.5 Z" />
+          <path d="M33 22 h0.1 M17 7 h0.1" strokeWidth="2.6" />
+        </g>
+      )}
+      {kind === "camera" && (
+        <g>
+          <path d="M6 13 H13 L15.5 9 H24.5 L27 13 H34 C35 13 35.5 13.5 35.5 14.5 V29 C35.5 30 35 30.5 34 30.5 H6 C5 30.5 4.5 30 4.5 29 V14.5 C4.5 13.5 5 13 6 13 Z" />
+          <circle cx="20" cy="21.5" r="5.5" />
+          <path d="M30 17 h0.1" strokeWidth="2.6" />
+        </g>
+      )}
+      {kind === "brush" && (
+        <g>
+          <path d="M33 6 L19 22" strokeWidth="2.2" />
+          <path d="M19 22 C15 20 10.5 23 11.5 28 C12 31 9 33 6.5 33 C12 35 19.5 33.5 20.5 28 C21 25.5 20.5 23.5 19 22 Z" />
+        </g>
+      )}
+      {kind === "frame" && (
+        <g>
+          <rect x="5" y="8" width="30" height="24" rx="1.5" />
+          <rect x="9" y="12" width="22" height="16" rx="1" />
+          <path d="M10 27 L16 20 L20 24 L24 19 L30 27" />
+          <path d="M25.5 15.5 h0.1" strokeWidth="2.6" />
+        </g>
+      )}
+      {kind === "sparkles" && (
+        <g>
+          <path d="M14 6 L15.6 12.4 L22 14 L15.6 15.6 L14 22 L12.4 15.6 L6 14 L12.4 12.4 Z" />
+          <path d="M28 18 L29.1 21.9 L33 23 L29.1 24.1 L28 28 L26.9 24.1 L23 23 L26.9 21.9 Z" />
+          <path d="M14 28 L14.7 30.3 L17 31 L14.7 31.7 L14 34 L13.3 31.7 L11 31 L13.3 30.3 Z" />
+        </g>
+      )}
+      {kind === "lens" && (
+        <g>
+          <circle cx="16.5" cy="16.5" r="9.5" />
+          <path d="M23.5 23.5 L33.5 33.5" strokeWidth="2.6" />
+          <path d="M11.5 14 C12.5 11.5 14.5 10.5 16.5 10.5" />
+        </g>
+      )}
+      {kind === "chart" && (
+        <g>
+          <path d="M6 6 V33 H35" />
+          <path d="M11 33 V24 H15.5 V33 M18.5 33 V17 H23 V33 M26 33 V11 H30.5 V33" />
+        </g>
+      )}
+      {kind === "dots" && (
+        <g>
+          <path d="M8 29 L16 15 L25 24 L32 9" strokeDasharray="2 3" />
+          <path d="M8 29 h0.1 M16 15 h0.1 M25 24 h0.1 M32 9 h0.1" strokeWidth="4.5" />
+        </g>
+      )}
       {kind === "flagdot" && (
         <g>
           <path d="M12 34 V7" />
@@ -308,5 +410,26 @@ export function PinkDoodle({ kind, size = 30, style }: { kind: PinkKind; size?: 
         </g>
       )}
     </svg>
+  );
+}
+
+
+// Doodle sets per learning module (Electric Pink, sprinkled on the map and case files).
+export const MODULE_DOODLES: Record<string, PinkKind[]> = {
+  foundations: ["brain", "bulb", "stars", "question"],
+  prompting: ["speech", "pencil", "wand", "question"],
+  creative: ["camera", "brush", "frame", "sparkles"],
+  data: ["lens", "chart", "dots", "lens"],
+};
+
+// A light row of margin sketches between sections.
+export function DoodleStrip({ kinds, size = 24 }: { kinds: PinkKind[]; size?: number }) {
+  const tilt = [-8, 6, -4, 9, -6];
+  return (
+    <div className="doodle-strip" aria-hidden="true">
+      {kinds.map((k, i) => (
+        <PinkDoodle key={i} kind={k} size={size} style={{ transform: `rotate(${tilt[i % tilt.length]}deg)` }} />
+      ))}
+    </div>
   );
 }

@@ -5,7 +5,7 @@ import { play } from "@/lib/sfx";
 import { log } from "@/lib/log";
 import { Cta } from "./ui";
 import type { Brick } from "@/lib/bricks/types";
-import { Doodle, PinkDoodle, Spark } from "./art";
+import { Doodle, DoodleStrip, PinkDoodle, Spark } from "./art";
 
 // After "Exploration Complete": the solved case file card, a line for the
 // grown-up, and a way to share the free link with a friend.
@@ -68,6 +68,8 @@ export default function Complete({ brick, line, minutes }: { brick: Brick; line:
         <p style={{ margin: 0, fontWeight: 700, fontSize: 18 }}>Show this to your mum or dad. 👀</p>
         <p className="muted" style={{ margin: "2px 0 0" }}>Then tell them how the app {verb}.</p>
       </div>
+
+      <DoodleStrip kinds={["stars", "chart", "bulb", "dots"]} />
 
       <div className="card plain row" style={{ gap: 12, padding: "12px 14px" }}>
         <div style={{ flex: 1, minWidth: 0 }}>

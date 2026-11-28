@@ -6,7 +6,7 @@ import type { BuildResult } from "./BrickPlayer";
 import { autoPick, compare } from "@/lib/picker";
 import { play } from "@/lib/sfx";
 import { log } from "@/lib/log";
-import { PinkDoodle } from "./art";
+import { DoodleStrip, PinkDoodle } from "./art";
 import { Avatar, Cta, HearIt, MissionHead, SparkSays } from "./ui";
 
 // Move 3 of 4: break it on purpose. A newcomer with one data point becomes
@@ -104,6 +104,7 @@ export default function TestIt({
         <span style={{ fontSize: 15, color: "#7A2E1F" }}>{t.saysSub}</span>
       </div>
 
+      <DoodleStrip kinds={["question", "lens", "bulb"]} size={22} />
       <div className="doodle-row" style={{ marginTop: 4 }}>
         <h2 style={{ margin: 0, fontSize: 21 }}>{t.question}</h2>
         <PinkDoodle kind="x" size={32} />

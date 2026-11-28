@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Brick } from "@/lib/bricks/types";
-import { Doodle, PinkDoodle, Spark } from "./art";
+import { Doodle, DoodleStrip, PinkDoodle, Spark } from "./art";
 import { play } from "@/lib/sfx";
 import { log } from "@/lib/log";
 import { Cta, HearIt, MissionHead } from "./ui";
@@ -85,6 +85,8 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
           <Spark stage={1} mood={heard ? "love" : listening ? "wow" : "happy"} size={130} />
         </div>
       </div>
+
+      <DoodleStrip kinds={["brain", "stars", "bulb"]} size={22} />
 
       <div className="card" style={{ borderRadius: 22, padding: 18, display: "flex", flexDirection: "column", gap: 8 }}>
         <div className="doodle-row">

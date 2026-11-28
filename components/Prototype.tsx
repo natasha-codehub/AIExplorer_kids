@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Brick, FamilyPrototype, Item, PresetPrototype, Row } from "@/lib/bricks/types";
 import { compare, smallestTotal, type Comparison, type Vec } from "@/lib/picker";
 import type { BuildResult } from "./BrickPlayer";
-import { Doodle, PinkDoodle } from "./art";
+import { Doodle, DoodleStrip, PinkDoodle } from "./art";
 import { play } from "@/lib/sfx";
 import { log } from "@/lib/log";
 import { Avatar, Cta, MissionHead, SparkSays } from "./ui";
@@ -66,6 +66,7 @@ function FamilyFlow({ b, brickId, onDone }: { b: FamilyPrototype; brickId: strin
             </div>
           ))}
         </div>
+        <DoodleStrip kinds={["brain", "stars", "lens", "bulb"]} />
         <Cta push onClick={() => setStep({ k: "me" })}>Rate my shows</Cta>
       </div>
     );
@@ -351,6 +352,8 @@ function MatchStep({
         })}
         <p className="legend">{p.legend}</p>
       </div>
+
+      <DoodleStrip kinds={["chart", "dots", "brain"]} size={22} />
 
       {!revealed && (
         <div className="card lilac" style={{ display: "flex", flexDirection: "column", gap: 10 }}>

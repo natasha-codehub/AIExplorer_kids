@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Brick } from "@/lib/bricks/types";
-import { Doodle, PinkDoodle, StoryPicture } from "./art";
+import { Doodle, DoodleStrip, PinkDoodle, StoryPicture } from "./art";
 import { play } from "@/lib/sfx";
 import { log } from "@/lib/log";
 import { Cta, MissionHead, SparkSays } from "./ui";
@@ -122,6 +122,8 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
         ))}
         <p style={{ fontWeight: 600 }}>{c.question}</p>
       </div>
+
+      <DoodleStrip kinds={["question", "bulb", "lens", "stars"]} />
 
       <div className="card lilac" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <div className="doodle-row">

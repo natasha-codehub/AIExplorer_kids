@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Aibit, Contours, Doodle, Spark, type DoodleKind } from "./art";
+import { Aibit, Contours, Doodle, MODULE_DOODLES, PinkDoodle, Spark, type DoodleKind, type PinkKind } from "./art";
 import { BRICKS } from "@/lib/bricks";
 import { doneMissions, markWelcomed } from "@/lib/progress";
 import { deviceId, log } from "@/lib/log";
 
 type MState = "done" | "current" | "open" | "soon" | "locked" | "hidden";
 type Mission = { kind: string; title: string; brickId?: string; state: MState };
-type World = { n: number; name: string; sub: string; doodle: DoodleKind; accent: string; open: boolean; veiled: boolean; reward: string; missions: Mission[] };
+type World = { n: number; name: string; sub: string; doodle: DoodleKind; accent: string; open: boolean; veiled: boolean; reward: string; missions: Mission[]; sprinkle?: PinkKind[] };
 
 const ICON: Record<string, DoodleKind> = { LEARN: "sparkle", "CASE FILE": "magnifier", EXPLORE: "telescope", "FIND THE HIDDEN AI": "compass" };
 const POS = [
@@ -25,6 +25,10 @@ export default function MapView() {
   const [done, setDone] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [askOpen, setAskOpen] = useState(false);
+  // Shuffle each world's doodles once per visit, so they feel scattered.
+  const [seed, setSeed] = useState(0);
+  useLayoutEffect(() => setSeed(Math.floor(Math.random() * 1000)), []);
+  const shuffled = (set: PinkKind[], n: number) => set.map((k, i) => set[(i + seed + n) % set.length]);
 
   useEffect(() => {
     markWelcomed();
@@ -50,9 +54,9 @@ export default function MapView() {
   ];
 
   const worlds: World[] = [
-    { n: 1, name: "AI Foundations", sub: "How AI learns from examples", doodle: "compass", accent: MARIGOLD, open: true, veiled: false, reward: "Spark gets its colours", missions: w1 },
+    { n: 1, name: "AI Foundations", sub: "How AI learns from examples", doodle: "compass", accent: MARIGOLD, open: true, veiled: false, reward: "Spark gets its colours", missions: w1, sprinkle: shuffled(MODULE_DOODLES.foundations, 0) },
     {
-      n: 2, name: "Prompting", sub: "How to talk to AI", doodle: "magnifier", accent: VIOLET, open: false, veiled: false, reward: "Spark learns to change shape",
+      n: 2, name: "Prompting", sub: "How to talk to AI", doodle: "magnifier", accent: VIOLET, open: false, veiled: false, reward: "Spark learns to change shape", sprinkle: shuffled(MODULE_DOODLES.prompting, 1),
       missions: [
         { kind: "LEARN", title: "What is a prompt?", state: "locked" },
         { kind: "CASE FILE", title: "Why did the chatbot get it wrong?", state: "locked" },
@@ -61,7 +65,7 @@ export default function MapView() {
       ],
     },
     {
-      n: 3, name: "Creative AI", sub: "How AI makes pictures and music", doodle: "star", accent: MARIGOLD, open: false, veiled: true, reward: "Spark gets new patterns",
+      n: 3, name: "Creative AI", sub: "How AI makes pictures and music", doodle: "star", accent: MARIGOLD, open: false, veiled: true, reward: "Spark gets new patterns", sprinkle: shuffled(MODULE_DOODLES.creative, 2),
       missions: ["LEARN", "EXPLORE", "CASE FILE", "FIND THE HIDDEN AI"].map((k) => ({ kind: k, title: "Unlocks as you explore", state: "hidden" as MState })),
     },
     {
@@ -84,6 +88,8 @@ export default function MapView() {
       <div className="screen" style={{ minHeight: 0, paddingBottom: 22 }}>
         <Contours />
         <div style={{ position: "absolute", right: 96, top: 54 }}><Doodle kind="sparkle" accent="#8B5CF6" size={18} /></div>
+        <PinkDoodle kind={seed % 2 ? "lens" : "dots"} size={26} className="sprinkle" style={{ right: 130, top: 16, transform: "rotate(-8deg)" }} />
+        <PinkDoodle kind={seed % 2 ? "chart" : "lens"} size={26} className="sprinkle" style={{ right: 176, top: 50, transform: "rotate(6deg)" }} />
         <div className="row" style={{ justifyContent: "space-between" }}>
           <div className="row" style={{ gap: 8 }}>
             <Doodle kind="compass" accent="#FFBF00" size={28} />
@@ -273,6 +279,16 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
           <span><span style={{ letterSpacing: "0.06em", color: "#57534E" }}>MILESTONE </span>{w.reward}</span>
         </div>
       </div>
+      {w.sprinkle?.map((k, i) => {
+        const spots = [
+          { x: 352, y: 254, r: -8 },
+          { x: 24, y: 186, r: 7 },
+          { x: 352, y: 436, r: 10 },
+          { x: 30, y: 338, r: -6 },
+        ];
+        const sp = spots[i % spots.length];
+        return <PinkDoodle key={i} kind={k} size={24} className="sprinkle" style={{ left: `calc(${pct(sp.x)} - 0px)`, top: sp.y + OFF, transform: `rotate(${sp.r}deg)` }} />;
+      })}
       {w.veiled && <div className="veil" style={{ top: 88 }} />}
     </div>
   );
