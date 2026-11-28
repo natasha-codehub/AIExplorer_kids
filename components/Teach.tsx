@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Brick } from "@/lib/bricks/types";
-import { Doodle, Spark } from "./art";
-import { Cta, MissionHead } from "./ui";
+import { Doodle, PinkDoodle, Spark } from "./art";
+import { play } from "@/lib/sfx";
+import { Cta, HearIt, MissionHead } from "./ui";
 
 // Minimal types for the browser speech-to-text API (Chrome, Edge, Safari).
 type Recog = {
@@ -66,6 +67,7 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
     setMicMsg(null);
     try {
       rec.start();
+      play("tap");
       setListening(true);
     } catch {
       setMicMsg("The mic couldn't start. Please type instead.");
@@ -82,7 +84,13 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
       </div>
 
       <div className="card" style={{ borderRadius: 22, padding: 18, display: "flex", flexDirection: "column", gap: 8 }}>
-        <span className="label" style={{ color: "#4C3A9E" }}>SPARK ASKS</span>
+        <div className="doodle-row">
+          <span className="label" style={{ color: "#4C3A9E" }}>SPARK ASKS</span>
+          <span className="row" style={{ gap: 6 }}>
+            <PinkDoodle kind="burst" size={28} />
+            <HearIt text={t.prompt} label="Hear Spark's question" />
+          </span>
+        </div>
         <span className="serif" style={{ fontWeight: 600, fontSize: 23, lineHeight: 1.25 }}>{t.prompt}</span>
         <span className="muted" style={{ fontSize: 15, lineHeight: 1.4 }}>{t.sub}</span>
         {!hint ? (

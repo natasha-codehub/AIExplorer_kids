@@ -108,7 +108,7 @@ export function Spark({ stage = 1, mood, size = 58 }: { stage?: 0 | 1 | 2 | 3; m
   );
 }
 
-export type DoodleKind = "compass" | "sparkle" | "star" | "flag" | "telescope" | "magnifier" | "lock" | "check" | "mic" | "play";
+export type DoodleKind = "compass" | "sparkle" | "star" | "flag" | "telescope" | "magnifier" | "lock" | "check" | "mic" | "play" | "speaker" | "mute";
 
 export function Doodle({
   kind,
@@ -171,6 +171,18 @@ export function Doodle({
         </g>
       )}
       {kind === "play" && <path d="M7 4l13 8-13 8z" fill={ink} stroke="none" />}
+      {kind === "speaker" && (
+        <g>
+          <path d="M4 9.5 H8 L13 5 V19 L8 14.5 H4 Z" />
+          <path d="M16.5 9 C18 10.5 18 13.5 16.5 15 M19 6.5 C22 9.5 22 14.5 19 17.5" />
+        </g>
+      )}
+      {kind === "mute" && (
+        <g>
+          <path d="M4 9.5 H8 L13 5 V19 L8 14.5 H4 Z" />
+          <path d="M16.5 9.5 L21 14.5 M21 9.5 L16.5 14.5" />
+        </g>
+      )}
     </svg>
   );
 }
@@ -236,6 +248,65 @@ export function StoryPicture({ kind }: { kind: "phones" | "school" }) {
         <path d="M19 25 L27 30 L19 35 Z" fill="#222222" />
         <rect x="9" y="48" width="26" height="4" rx="2" fill="#57534E" />
       </g>
+    </svg>
+  );
+}
+
+// Electric Pink explorer doodles for the case-study pages. Small, hand-drawn,
+// decorative only (hidden from screen readers).
+export type PinkKind = "x" | "footsteps" | "squiggle" | "arrow" | "plane" | "mountain" | "burst" | "loop" | "flagdot";
+export function PinkDoodle({ kind, size = 30, style }: { kind: PinkKind; size?: number; style?: React.CSSProperties }) {
+  const p = { fill: "none", stroke: "#E83E8C", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <svg viewBox="0 0 40 40" width={size} height={size} aria-hidden="true" className="pink" style={style} {...p}>
+      {kind === "x" && (
+        <g>
+          <path d="M11 11 C15 15 22 22 29 29" />
+          <path d="M29 11 C24 16 17 23 11 29" />
+          <path d="M6 34 C10 33 14 35 18 34" strokeDasharray="1 4" />
+        </g>
+      )}
+      {kind === "footsteps" && (
+        <g>
+          <ellipse cx="13" cy="28" rx="3.2" ry="5" transform="rotate(-12 13 28)" />
+          <ellipse cx="24" cy="15" rx="3.2" ry="5" transform="rotate(14 24 15)" />
+          <path d="M11 20.5 h0.1 M14 20 h0.1 M22.5 7.5 h0.1 M25.5 7.8 h0.1" strokeWidth="2.6" />
+        </g>
+      )}
+      {kind === "squiggle" && <path d="M4 22 C8 14 12 30 17 21 C22 12 25 29 30 20 C33 15 35 18 37 17" />}
+      {kind === "arrow" && (
+        <g>
+          <path d="M5 30 C9 16 22 10 33 12" />
+          <path d="M27 7 L34 12 L27 17" />
+        </g>
+      )}
+      {kind === "plane" && (
+        <g>
+          <path d="M5 21 L34 8 L25 33 L19 23 Z" />
+          <path d="M19 23 L34 8" />
+          <path d="M4 33 C7 31 9 33 12 31" strokeDasharray="1 3" />
+        </g>
+      )}
+      {kind === "mountain" && (
+        <g>
+          <path d="M3 32 L14 14 L20 23 L25 16 L37 32" />
+          <path d="M12 17.5 L14 14 L16.4 17.8" />
+          <path d="M29 9 h0.1 M33 6 h0.1" strokeWidth="2.6" />
+        </g>
+      )}
+      {kind === "burst" && (
+        <g>
+          <path d="M20 4 V11 M20 29 V36 M4 20 H11 M29 20 H36 M8.5 8.5 L13 13 M27 27 L31.5 31.5 M31.5 8.5 L27 13 M13 27 L8.5 31.5" />
+        </g>
+      )}
+      {kind === "loop" && <path d="M4 26 C10 26 12 12 20 12 C27 12 27 22 21 22 C15 22 17 10 26 9 C31 8.5 34 11 36 13" />}
+      {kind === "flagdot" && (
+        <g>
+          <path d="M12 34 V7" />
+          <path d="M12 8 C17 6 20 11 27 9 L27 18 C20 20 17 15 12 17" />
+          <path d="M5 35 C10 34 16 36 22 34" strokeDasharray="1 4" />
+        </g>
+      )}
     </svg>
   );
 }

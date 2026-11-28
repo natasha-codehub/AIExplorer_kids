@@ -1,15 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { play } from "@/lib/sfx";
 import { Cta } from "./ui";
 import type { Brick } from "@/lib/bricks/types";
-import { Doodle, Spark } from "./art";
+import { Doodle, PinkDoodle, Spark } from "./art";
 
 // After "Exploration Complete": the solved case file card, a line for the
 // grown-up, and a way to share the free link with a friend.
 export default function Complete({ brick, line, minutes }: { brick: Brick; line: string; minutes: number }) {
   const [shareMsg, setShareMsg] = useState<string | null>(null);
   const verb = brick.prototype.mode === "family" ? "picks" : "guesses";
+  useEffect(() => play("win"), []);
 
   async function share() {
     const url = `${window.location.origin}/?from=friend`;
@@ -37,6 +39,8 @@ export default function Complete({ brick, line, minutes }: { brick: Brick; line:
       <div style={{ position: "relative", display: "flex", justifyContent: "center", paddingTop: 4 }}>
         <div className="float" style={{ position: "absolute", left: "26%", top: 10 }}><Doodle kind="sparkle" accent="#8B5CF6" size={20} /></div>
         <div className="float" style={{ position: "absolute", right: "26%", top: 30, animationDelay: ".6s" }}><Doodle kind="star" accent="#FFBF00" size={18} /></div>
+        <PinkDoodle kind="flagdot" size={36} style={{ position: "absolute", left: "8%", top: 40 }} />
+        <PinkDoodle kind="footsteps" size={30} style={{ position: "absolute", right: "8%", top: 52 }} />
         <div className="float"><Spark stage={1} mood="love" size={96} /></div>
       </div>
       <div className="center">

@@ -3,8 +3,10 @@
 import { useMemo, useState } from "react";
 import type { Brick, Row } from "@/lib/bricks/types";
 import type { BuildResult } from "./BrickPlayer";
-import { compare } from "@/lib/picker";
-import { Avatar, Cta, MissionHead, SparkSays } from "./ui";
+import { autoPick, compare } from "@/lib/picker";
+import { play } from "@/lib/sfx";
+import { PinkDoodle } from "./art";
+import { Avatar, Cta, HearIt, MissionHead, SparkSays } from "./ui";
 
 // Move 3 of 4: break it on purpose. A newcomer with one data point becomes
 // the "best match" and the picker gives a clearly bad guess. He picks why.
@@ -24,6 +26,7 @@ export default function TestIt({
   const [chosen, setChosen] = useState<string | null>(null);
   const [answered, setAnswered] = useState(false);
   const solved = chosen === t.correctId;
+  const [minCompared, setMinCompared] = useState(1);
 
   // Family missions: copy the kid's rating on one show he rated,
   // so the only thing compared matches exactly (difference 0).
@@ -44,6 +47,14 @@ export default function TestIt({
   const ncCmp = compare(result.me, newcomer.values, items);
   const matchCmp = compare(result.me, matchRow.values, items);
   const tool = brick.toolWord;
+
+  // Fix-it challenge: only trust matches compared on at least N things.
+  const allRows = [...result.rows, newcomer];
+  const allCmp = allRows.map((r) => compare(result.me, r.values, items));
+  const trusted = allCmp.map((c) => (c.compared >= minCompared ? c : { ...c, compared: 0 }));
+  const fixPick = autoPick(trusted);
+  const fixedRow = fixPick >= 0 ? allRows[fixPick] : null;
+  const fixed = !!fixedRow && fixedRow.id !== newcomer.id;
 
   return (
     <div className="screen" style={{ gap: 12 }}>
@@ -85,11 +96,17 @@ export default function TestIt({
 
       <div className="card coral wobble" style={{ display: "flex", flexDirection: "column", gap: 4 }}>
         <span className="label" style={{ color: "#9C3A27" }}>YOUR {brick.toolWord.toUpperCase()} SAYS</span>
-        <span className="serif" style={{ fontWeight: 600, fontSize: 20, lineHeight: 1.25 }}>{t.saysTitle}</span>
+        <span className="row" style={{ alignItems: "flex-start", gap: 8 }}>
+          <span className="serif" style={{ flex: 1, fontWeight: 600, fontSize: 20, lineHeight: 1.25 }}>{t.saysTitle}</span>
+          <HearIt text={`${t.saysTitle} ${t.saysSub}`} />
+        </span>
         <span style={{ fontSize: 15, color: "#7A2E1F" }}>{t.saysSub}</span>
       </div>
 
-      <h2 style={{ margin: "4px 0 0", fontSize: 21 }}>{t.question}</h2>
+      <div className="doodle-row" style={{ marginTop: 4 }}>
+        <h2 style={{ margin: 0, fontSize: 21 }}>{t.question}</h2>
+        <PinkDoodle kind="x" size={32} />
+      </div>
       {t.options.map((o) => {
         const state = chosen === o.id ? (o.id === t.correctId ? "right" : "wrong") : "";
         return (
@@ -100,6 +117,7 @@ export default function TestIt({
             aria-pressed={chosen === o.id}
             onClick={() => {
               setChosen(o.id);
+              play(o.id === t.correctId ? "right" : "wrong");
               if (!answered) {
                 setAnswered(true);
                 onFirstAnswer(o.id, o.id === t.correctId);
@@ -120,7 +138,51 @@ export default function TestIt({
         <div className="card pop" style={{ borderRadius: 16, padding: "12px 14px", fontSize: 15, lineHeight: 1.4 }}>{t.wrong}</div>
       )}
 
-      {solved && <Cta push onClick={onDone}>Continue</Cta>}
+      {solved && (
+        <div className="card pop" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <div className="doodle-row">
+            <span className="label" style={{ color: "#5B33C9" }}>NOW FIX IT · DRAG THE SLIDER</span>
+            <PinkDoodle kind="mountain" size={34} />
+          </div>
+          <span className="serif" style={{ fontWeight: 600, fontSize: 18, lineHeight: 1.35 }}>
+            Make a new rule: only trust a match that was compared on at least this many {t.countWord}.
+          </span>
+          <label className="sr" htmlFor="minCompared">Minimum {t.countWord} compared</label>
+          <input
+            id="minCompared"
+            className="slider"
+            type="range"
+            min={1}
+            max={items.length}
+            step={1}
+            value={minCompared}
+            onChange={(e) => {
+              const v = Number(e.target.value);
+              setMinCompared(v);
+              const willFix = (() => {
+                const tr = allCmp.map((c) => (c.compared >= v ? c : { ...c, compared: 0 }));
+                const k = autoPick(tr);
+                return k >= 0 && allRows[k].id !== newcomer.id;
+              })();
+              play(willFix ? "right" : "slide");
+            }}
+          />
+          <div className="ticks" aria-hidden="true">
+            {items.map((_, i) => (
+              <span key={i}>{i + 1}</span>
+            ))}
+          </div>
+          <div className={`card ${fixed ? "mint" : "coral"}`} style={{ borderRadius: 12, padding: "10px 12px", fontSize: 15, lineHeight: 1.4 }} aria-live="polite">
+            Rule: at least <b>{minCompared}</b> {t.countWord}.{" "}
+            {fixedRow ? (
+              <>Your {tool} now picks <b>{fixedRow.label}</b>. {fixed ? "Fixed! More examples make a better guess." : "Still the same bad guess. Drag further."}</>
+            ) : (
+              <>Nobody has that many {t.countWord}. Drag back a little.</>
+            )}
+          </div>
+        </div>
+      )}
+      {solved && fixed && <Cta push onClick={onDone}>Continue</Cta>}
     </div>
   );
 }

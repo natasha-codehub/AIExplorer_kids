@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Brick } from "@/lib/bricks/types";
-import { Doodle, StoryPicture } from "./art";
+import { Doodle, PinkDoodle, StoryPicture } from "./art";
+import { play } from "@/lib/sfx";
 import { Cta, MissionHead, SparkSays } from "./ui";
 
 const SKIP_AFTER_MS = 30_000;
@@ -77,8 +78,26 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
       />
       <SparkSays>{c.sparkLine}</SparkSays>
 
-      <div className="picture">
-        <StoryPicture kind={c.picture} />
+      <div className="picture" style={{ position: "relative" }}>
+        {c.video ? (
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            poster={c.video.poster}
+            style={{ display: "block", width: "100%", background: "#222222" }}
+            onPlay={() => window.speechSynthesis?.cancel()}
+          >
+            <source src={c.video.src} type="video/mp4" />
+            {c.video.captions && <track kind="captions" src={c.video.captions} srcLang="en" label="English" default />}
+          </video>
+        ) : (
+          <>
+            <StoryPicture kind={c.picture} />
+            <PinkDoodle kind="x" size={30} style={{ position: "absolute", right: 10, bottom: 8 }} />
+            <PinkDoodle kind="squiggle" size={34} style={{ position: "absolute", left: 10, top: 6 }} />
+          </>
+        )}
       </div>
 
       {canSpeak && (
@@ -103,11 +122,14 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
       </div>
 
       <div className="card lilac" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        <span className="label" style={{ color: "#4C3A9E" }}>YOUR FIRST GUESS</span>
+        <div className="doodle-row">
+          <span className="label" style={{ color: "#4C3A9E" }}>YOUR FIRST GUESS</span>
+          <PinkDoodle kind="loop" size={36} />
+        </div>
         <span className="serif" style={{ fontWeight: 600, fontSize: 19 }}>{c.guessTitle}</span>
         <div className="row" style={{ gap: 8 }}>
           {c.guesses.map((g, i) => (
-            <button key={g} className={`guess ${pick === i ? "on" : ""}`} aria-pressed={pick === i} onClick={() => setPick(i)}>
+            <button key={g} className={`guess ${pick === i ? "on" : ""}`} aria-pressed={pick === i} onClick={() => { play("tap"); setPick(i); }}>
               {g}
             </button>
           ))}

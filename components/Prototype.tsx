@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Brick, FamilyPrototype, Item, PresetPrototype, Row } from "@/lib/bricks/types";
 import { compare, smallestTotal, type Comparison, type Vec } from "@/lib/picker";
 import type { BuildResult } from "./BrickPlayer";
-import { Doodle } from "./art";
+import { Doodle, PinkDoodle } from "./art";
+import { play } from "@/lib/sfx";
 import { Avatar, Cta, MissionHead, SparkSays } from "./ui";
 
 const COLORS = ["#D9CEFA", "#BDEBDD", "#FFE3A3", "#FFD9CF"];
@@ -53,7 +54,10 @@ function FamilyFlow({ b, onDone }: { b: FamilyPrototype; onDone: (r: BuildResult
         {head}
         <SparkSays>Let&apos;s build a show picker. A picker guesses what cartoon shows you might like to watch.</SparkSays>
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <span className="label muted">HOW IT WORKS</span>
+          <div className="doodle-row">
+            <span className="label muted">HOW IT WORKS</span>
+            <PinkDoodle kind="plane" size={34} />
+          </div>
           {["First, you rate 5 shows.", "Then 3 people in your family rate them too.", "Then you find who has taste like yours."].map((t, i) => (
             <div key={t} className="row" style={{ gap: 12 }}>
               <span className="num" style={{ width: 30, height: 30, fontSize: 14, background: COLORS[i] }}>{i + 1}</span>
@@ -211,7 +215,7 @@ function RateList({ items, values, onChange, notSeen }: { items: Item[]; values:
               {[1, 2, 3, 4, 5].map((n) => {
                 const on = typeof v === "number" && n <= v;
                 return (
-                  <button key={n} className="star" role="radio" aria-checked={v === n} aria-label={`${n} star${n > 1 ? "s" : ""}`} onClick={() => onChange({ ...values, [it.id]: n })}>
+                  <button key={n} className="star" role="radio" aria-checked={v === n} aria-label={`${n} star${n > 1 ? "s" : ""}`} onClick={() => { play("slide"); onChange({ ...values, [it.id]: n }); }}>
                     <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 3.4 L14.5 9.1 L20.4 9.5 L15.9 13.3 L17.4 19.4 L12.1 16 L6.5 19.2 L8.3 13.1 L3.7 9.3 L9.6 9 Z" fill={on ? "#FFC83D" : "none"} stroke={on ? "#B7861A" : "#B9B0A0"} strokeWidth="1.4" strokeLinejoin="round" />
                     </svg>
@@ -219,7 +223,7 @@ function RateList({ items, values, onChange, notSeen }: { items: Item[]; values:
                 );
               })}
             </div>
-            <button className={`notseen ${v === null ? "on" : ""}`} aria-pressed={v === null} onClick={() => onChange({ ...values, [it.id]: null })}>
+            <button className={`notseen ${v === null ? "on" : ""}`} aria-pressed={v === null} onClick={() => { play("slide"); onChange({ ...values, [it.id]: null }); }}>
               {notSeen}
             </button>
           </div>
@@ -247,6 +251,7 @@ function MatchStep({
   recommend: (match: Row, all: Row[], comps: Comparison[], me: Vec) => Rec;
 }) {
   const [revealed, setRevealed] = useState(false);
+  const [counted, setCounted] = useState(0); // rows whose DIFF has been counted so far
   const [tableTapped, setTableTapped] = useState(false);
   const [wrong, setWrong] = useState<number | null>(null);
   const [match, setMatch] = useState<number | null>(null);
@@ -256,6 +261,17 @@ function MatchStep({
   const cols = `86px repeat(${p.items.length}, minmax(0, 1fr)) 44px`;
   const cell = (v: number | null | undefined) => (typeof v === "number" ? v : "-");
   const mine = p.meLabel === "You" ? "yours" : "today";
+  const doneCounting = revealed && counted >= rows.length;
+
+  // Count the rows one by one, with a tick, so kids see the numbers appear.
+  useEffect(() => {
+    if (!revealed || counted >= rows.length) return;
+    const t = setTimeout(() => {
+      play("count");
+      setCounted((c) => c + 1);
+    }, counted === 0 ? 250 : 550);
+    return () => clearTimeout(t);
+  }, [revealed, counted, rows.length]);
   const vsMe = p.meLabel === "You" ? "you" : "today";
 
   // A worked example: how the difference is counted for the first row.
@@ -292,12 +308,12 @@ function MatchStep({
         {rows.map((r, i) => {
           const c = comps[i];
           return (
-            <div key={r.id} className={`trow ${match === i ? "best" : ""} ${wrong === i ? "wrong" : ""}`} role="row" style={{ gridTemplateColumns: cols }}>
+            <div key={r.id} className={`trow ${match === i ? "best" : ""} ${wrong === i ? "wrong" : ""} ${revealed && !doneCounting && i === counted - 1 ? "counting" : ""}`} role="row" style={{ gridTemplateColumns: cols }}>
               <span className="who"><Avatar initial={r.initial} color={r.color} /><span>{r.label}</span></span>
               {p.items.map((it) => (
                 <span key={it.id}>{cell(r.values[it.id])}</span>
               ))}
-              <span className="diff">{revealed ? (c.compared ? c.total : "-") : ""}</span>
+              <span className="diff">{revealed && i < counted ? <span className="diffpop">{c.compared ? c.total : "-"}</span> : ""}</span>
             </div>
           );
         })}
@@ -306,7 +322,10 @@ function MatchStep({
 
       {!revealed && (
         <div className="card lilac" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <span className="label" style={{ color: "#4C3A9E" }}>STEP 1 OF 2 · COUNT</span>
+          <div className="doodle-row">
+            <span className="label" style={{ color: "#4C3A9E" }}>STEP 1 OF 2 · COUNT</span>
+            <PinkDoodle kind="footsteps" size={30} />
+          </div>
           <span className="serif" style={{ fontWeight: 600, fontSize: 18, lineHeight: 1.35 }}>{p.compareLine}</span>
           <span style={{ fontSize: 15, lineHeight: 1.4 }}>
             The table is just to look at. Tap the button and the screen will count how different each {p.rowWord} is from {vsMe}.
@@ -316,9 +335,15 @@ function MatchStep({
         </div>
       )}
 
-      {revealed && match === null && (
+      {revealed && !doneCounting && (
+        <p className="serif pop center" style={{ margin: 0, fontSize: 17 }}>Counting the gaps…</p>
+      )}
+      {doneCounting && match === null && (
         <div className="card lilac pop" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <span className="label" style={{ color: "#4C3A9E" }}>STEP 2 OF 2 · PICK</span>
+          <div className="doodle-row">
+            <span className="label" style={{ color: "#4C3A9E" }}>STEP 2 OF 2 · PICK</span>
+            <PinkDoodle kind="arrow" size={32} />
+          </div>
           {ex && exParts.length > 0 && (
             <span style={{ fontSize: 14, lineHeight: 1.45 }}>
               <b>How DIFF works:</b> for {ex.r.label}, take each gap from {mine} and add them up:{" "}
@@ -338,9 +363,13 @@ function MatchStep({
                   disabled={c.compared === 0}
                   onClick={() => {
                     if (c.total === min) {
+                      play("right");
                       setMatch(i);
                       setWrong(null);
-                    } else setWrong(i);
+                    } else {
+                      play("wrong");
+                      setWrong(i);
+                    }
                   }}
                 >
                   <span aria-hidden="true" style={{ width: 22, height: 22, flex: "none", borderRadius: "50%", border: "1.5px solid #222222", background: "#fff" }} />
