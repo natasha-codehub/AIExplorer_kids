@@ -247,6 +247,7 @@ function MatchStep({
   recommend: (match: Row, all: Row[], comps: Comparison[], me: Vec) => Rec;
 }) {
   const [revealed, setRevealed] = useState(false);
+  const [tableTapped, setTableTapped] = useState(false);
   const [wrong, setWrong] = useState<number | null>(null);
   const [match, setMatch] = useState<number | null>(null);
   const comps = useMemo(() => rows.map((r) => compare(me, r.values, p.items)), [rows, me, p.items]);
@@ -254,17 +255,30 @@ function MatchStep({
   const rec = match !== null ? recommend(rows[match], rows, comps, me) : null;
   const cols = `86px repeat(${p.items.length}, minmax(0, 1fr)) 44px`;
   const cell = (v: number | null | undefined) => (typeof v === "number" ? v : "-");
+  const mine = p.meLabel === "You" ? "yours" : "today";
+  const vsMe = p.meLabel === "You" ? "you" : "today";
+
+  // A worked example: how the difference is counted for the first row.
+  const ex = rows.length ? { r: rows[0], c: comps[0] } : null;
+  const exParts = ex ? ex.c.lines.filter((l) => l.diff !== null) : [];
 
   return (
     <div className="screen" style={{ gap: 12 }}>
       <MissionHead title="PROTOTYPE" step={2} />
       <SparkSays mood={match !== null ? "love" : "happy"}>{match !== null ? p.sparkFound : p.sparkIntro}</SparkSays>
 
-      <div className="tbl" role="table" aria-label="Ratings compared">
+      <div
+        className="tbl"
+        role="table"
+        aria-label="Ratings compared"
+        onClick={() => {
+          if (!revealed) setTableTapped(true);
+        }}
+      >
         <div className="trow head" role="row" style={{ gridTemplateColumns: cols }}>
           <span style={{ textAlign: "left", paddingLeft: 6 }}>WHO</span>
           {p.items.map((it) => (
-            <span key={it.id} title={it.name}>{it.short}</span>
+            <span key={it.id} title={it.name}>{it.short.toUpperCase()}</span>
           ))}
           <span>{revealed ? "DIFF" : ""}</span>
         </div>
@@ -277,50 +291,73 @@ function MatchStep({
         </div>
         {rows.map((r, i) => {
           const c = comps[i];
-          const cls = `trow ${match === i ? "best" : ""} ${wrong === i ? "wrong" : ""}`;
-          const inner = (
-            <>
+          return (
+            <div key={r.id} className={`trow ${match === i ? "best" : ""} ${wrong === i ? "wrong" : ""}`} role="row" style={{ gridTemplateColumns: cols }}>
               <span className="who"><Avatar initial={r.initial} color={r.color} /><span>{r.label}</span></span>
               {p.items.map((it) => (
                 <span key={it.id}>{cell(r.values[it.id])}</span>
               ))}
               <span className="diff">{revealed ? (c.compared ? c.total : "-") : ""}</span>
-            </>
-          );
-          return revealed && match === null ? (
-            <button
-              key={r.id}
-              className={cls}
-              role="row"
-              style={{ gridTemplateColumns: cols }}
-              aria-label={`${r.label}, difference ${c.compared ? c.total : "none"}`}
-              disabled={c.compared === 0}
-              onClick={() => {
-                if (c.total === min) {
-                  setMatch(i);
-                  setWrong(null);
-                } else setWrong(i);
-              }}
-            >
-              {inner}
-            </button>
-          ) : (
-            <div key={r.id} className={cls} role="row" style={{ gridTemplateColumns: cols }}>
-              {inner}
             </div>
           );
         })}
         <p className="legend">{p.legend}</p>
       </div>
 
-      {!revealed && <p className="serif" style={{ margin: 0, fontSize: 17, lineHeight: 1.45 }}>{p.compareLine}</p>}
+      {!revealed && (
+        <div className="card lilac" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <span className="label" style={{ color: "#4C3A9E" }}>STEP 1 OF 2 · COUNT</span>
+          <span className="serif" style={{ fontWeight: 600, fontSize: 18, lineHeight: 1.35 }}>{p.compareLine}</span>
+          <span style={{ fontSize: 15, lineHeight: 1.4 }}>
+            The table is just to look at. Tap the button and the screen will count how different each {p.rowWord} is from {vsMe}.
+          </span>
+          {tableTapped && <span className="note pop">Not the table yet. Tap the black button below first.</span>}
+          <button className={`cta ${tableTapped ? "wobble" : ""}`} onClick={() => setRevealed(true)}>{p.showDiffCta}</button>
+        </div>
+      )}
+
       {revealed && match === null && (
-        <>
-          <p className="serif pop" style={{ margin: 0, fontSize: 17, lineHeight: 1.45 }}>
-            DIFF adds up how far apart each row is from yours. {p.pickPrompt}
-          </p>
-          {wrong !== null && <div className="note pop">Look again. The smallest number means the closest match.</div>}
-        </>
+        <div className="card lilac pop" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <span className="label" style={{ color: "#4C3A9E" }}>STEP 2 OF 2 · PICK</span>
+          {ex && exParts.length > 0 && (
+            <span style={{ fontSize: 14, lineHeight: 1.45 }}>
+              <b>How DIFF works:</b> for {ex.r.label}, take each gap from {mine} and add them up:{" "}
+              {exParts.map((l) => l.diff).join(" + ")} = <b>{ex.c.total}</b>. A &quot;-&quot; is skipped. Smaller DIFF means more alike.
+            </span>
+          )}
+          <span className="serif" style={{ fontWeight: 600, fontSize: 18, lineHeight: 1.35 }}>{p.pickPrompt}</span>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {rows.map((r, i) => {
+              const c = comps[i];
+              const isWrong = wrong === i;
+              return (
+                <button
+                  key={r.id}
+                  className={`choice row ${isWrong ? "wrong" : ""}`}
+                  style={{ gap: 10, background: isWrong ? undefined : "#FBFAF7", borderColor: isWrong ? undefined : "#141414" }}
+                  disabled={c.compared === 0}
+                  onClick={() => {
+                    if (c.total === min) {
+                      setMatch(i);
+                      setWrong(null);
+                    } else setWrong(i);
+                  }}
+                >
+                  <span aria-hidden="true" style={{ width: 22, height: 22, flex: "none", borderRadius: "50%", border: "1.5px solid #141414", background: "#fff" }} />
+                  <Avatar initial={r.initial} color={r.color} />
+                  <span style={{ flex: 1, fontWeight: 600 }}>{r.label}</span>
+                  <span className="muted" style={{ fontSize: 13 }}>DIFF</span>
+                  <span style={{ minWidth: 34, textAlign: "center", fontWeight: 800, background: "#F5EEDF", borderRadius: 99, padding: "3px 8px" }}>{c.compared ? c.total : "-"}</span>
+                </button>
+              );
+            })}
+          </div>
+          {wrong !== null && (
+            <div className="note pop">
+              {rows[wrong].label} has a DIFF of {comps[wrong].total}. Look for the smallest number.
+            </div>
+          )}
+        </div>
       )}
 
       {rec && (
@@ -337,12 +374,11 @@ function MatchStep({
         </div>
       )}
 
-      <div className="push">
-        {!revealed && <button className="cta" onClick={() => setRevealed(true)}>{p.showDiffCta}</button>}
-        {match !== null && (
+      {match !== null && (
+        <div className="push">
           <button className="cta" onClick={() => onDone({ me, rows, matchIndex: match })}>Now test it</button>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Brick, Row } from "@/lib/bricks/types";
 import type { BuildResult } from "./BrickPlayer";
+import { compare } from "@/lib/picker";
 import { Avatar, MissionHead, SparkSays } from "./ui";
 
 // Move 3 of 4: break it on purpose. A newcomer with one data point becomes
@@ -39,6 +40,11 @@ export default function TestIt({
     return { newcomer: nc, item: it, value: nc.values[it.id] as number };
   }, [t.newcomer, items, result.me]);
 
+  const matchRow = result.rows[result.matchIndex];
+  const ncCmp = compare(result.me, newcomer.values, items);
+  const matchCmp = compare(result.me, matchRow.values, items);
+  const tool = brick.toolWord;
+
   return (
     <div className="screen" style={{ gap: 12 }}>
       <MissionHead title="TEST IT" step={3} />
@@ -47,6 +53,34 @@ export default function TestIt({
       <div className="card row" style={{ gap: 12, borderRadius: 18, padding: "12px 14px" }}>
         <span style={{ transform: "scale(1.45)", margin: "0 6px" }}><Avatar initial={newcomer.initial} color={newcomer.color} /></span>
         <span style={{ fontSize: 15, lineHeight: 1.4 }}>{t.intro(item.name, value)}</span>
+      </div>
+
+      <div className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <span className="label muted">HOW YOUR {tool.toUpperCase()} DECIDED</span>
+        <span style={{ fontSize: 15, lineHeight: 1.4 }}>
+          It uses the same rule as before: smallest DIFF wins. But it can only compare {t.countWord} that are written down for both.
+        </span>
+        {[
+          { r: newcomer, c: ncCmp },
+          { r: matchRow, c: matchCmp },
+        ].map(({ r, c }) => (
+          <div key={r.id} className="row" style={{ gap: 10, background: r.id === newcomer.id ? "#FFEDE8" : "#FBFAF7", borderRadius: 12, padding: "8px 10px" }}>
+            <Avatar initial={r.initial} color={r.color} />
+            <span style={{ flex: 1, fontSize: 15 }}>
+              <b>{r.label}</b>
+              <span className="muted" style={{ display: "block", fontSize: 13 }}>
+                compared on {c.compared} of {items.length} {t.countWord}
+              </span>
+            </span>
+            <span className="muted" style={{ fontSize: 13 }}>DIFF</span>
+            <span style={{ minWidth: 34, textAlign: "center", fontWeight: 800, background: "#F5EEDF", borderRadius: 99, padding: "3px 8px" }}>{c.total}</span>
+          </div>
+        ))}
+        <span style={{ fontSize: 15, lineHeight: 1.4 }}>
+          {ncCmp.total < matchCmp.total
+            ? `${ncCmp.total} is smaller than ${matchCmp.total}, so your ${tool} picks ${newcomer.label}.`
+            : `It's a tie, and your ${tool} picks the newest one: ${newcomer.label}.`}
+        </span>
       </div>
 
       <div className="card coral wobble" style={{ display: "flex", flexDirection: "column", gap: 4 }}>
