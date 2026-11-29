@@ -39,7 +39,7 @@ export type EventName =
   | "continue_intent"
   | "price_pick"
   | "ask_grownup_tap"
-  | "info_page_viewed";
+  | "info_page_viewed" | "feedback_required_tap";
 
 export type LogProps = {
   brickId?: string;
