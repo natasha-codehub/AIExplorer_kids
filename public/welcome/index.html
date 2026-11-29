@@ -25,6 +25,31 @@ h1,h2,h3,p{margin:0}
 .eyebrow{font-family:Nunito,sans-serif;font-weight:900;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
 </style>
 <style>html{scroll-behavior:smooth}</style>
+<style>
+.lp svg *{transform-box:fill-box}
+.lp .a{animation-duration:5.2s;animation-iteration-count:infinite;animation-fill-mode:both;animation-play-state:paused;animation-timing-function:ease-out}
+.lp.play .a{animation-play-state:running}
+@keyframes lpFade{0%,4%{opacity:0}10%,92%{opacity:1}100%{opacity:0}}
+@keyframes dCar{0%,8%{transform:translateY(0)}60%,100%{transform:translateY(-78px)}}
+@keyframes dJam{0%,28%{opacity:0;transform:scaleY(.2)}38%,92%{opacity:1;transform:scaleY(1)}100%{opacity:0}}
+@keyframes dPill{0%,40%{opacity:0;transform:translateY(10px)}50%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes dQ{0%,58%{opacity:0;transform:scale(.3)}68%{opacity:1;transform:scale(1.18)}74%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes eS1{0%,8%{opacity:0;transform:scale(.3)}12%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes eS2{0%,14%{opacity:0;transform:scale(.3)}18%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes eS3{0%,20%{opacity:0;transform:scale(.3)}24%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes eGuess{0%,32%{opacity:0;transform:translateY(12px)}40%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes eShake{0%,50%,66%,100%{transform:rotate(0)}53%{transform:rotate(-3deg)}56%{transform:rotate(3deg)}59%{transform:rotate(-2deg)}62%{transform:rotate(2deg)}}
+@keyframes eCrack{0%,52%{stroke-dashoffset:120}62%,92%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}
+@keyframes eOops{0%,58%{opacity:0;transform:scale(.3) rotate(-8deg)}66%{opacity:1;transform:scale(1.15) rotate(6deg)}72%,92%{opacity:1;transform:scale(1) rotate(6deg)}100%{opacity:0}}
+@keyframes eBulb{0%,74%{opacity:0;transform:translateY(10px) scale(.5)}82%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes cType1{0%,8%{transform:scaleX(1)}26%,100%{transform:scaleX(0)}}
+@keyframes cType2{0%,26%{transform:scaleX(1)}42%,100%{transform:scaleX(0)}}
+@keyframes cStamp{0%,48%{opacity:0;transform:scale(2.2) rotate(-14deg)}55%{opacity:1;transform:scale(.92) rotate(-14deg)}60%,92%{opacity:1;transform:scale(1) rotate(-14deg)}100%{opacity:0}}
+@keyframes cSpark{0%,58%{transform:translateY(0)}64%{transform:translateY(-22px)}70%{transform:translateY(0)}76%{transform:translateY(-12px)}82%,100%{transform:translateY(0)}}
+@keyframes cConf{0%,60%{opacity:0;transform:translate(0,0) scale(.4)}66%{opacity:1}86%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}
+.lp .cover{transform:scaleX(0);transform-origin:right center}
+@media (prefers-reduced-motion:reduce){.lp .a{animation:none!important}}
+</style>
 </head>
 <body>
 <div style="font-family:'Nunito Sans',system-ui,sans-serif;color:#F5F5F7;background:#0A0A0C;width:100%;overflow:hidden">
@@ -178,15 +203,18 @@ h1,h2,h3,p{margin:0}
 </div>
 <div class="wrap" style="display:flex;flex-direction:column;gap:96px;padding-top:96px;padding-bottom:120px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
-<div style="flex:1 1 420px;min-width:0;background:#0F2433;border-radius:36px;aspect-ratio:5/4;display:flex;align-items:center;justify-content:center">
-<svg viewBox="0 0 400 320" style="width:86%;height:auto" aria-hidden="true">
-<rect x="40" y="40" width="96" height="96" rx="24" fill="#FFFFFF"></rect><path d="M74 72l30 16-30 16z" fill="#FF7F3E"></path>
-<rect x="152" y="40" width="96" height="96" rx="24" fill="#FFFFFF"></rect><path d="M200 112s-20-18-20-34a20 20 0 0140 0c0 16-20 34-20 34z" fill="#7F00FF"></path><circle cx="200" cy="78" r="7" fill="#17171C"></circle>
-<rect x="264" y="40" width="96" height="96" rx="24" fill="#FFFFFF"></rect><rect x="290" y="62" width="44" height="30" rx="8" fill="#FFF6E9"></rect><rect x="290" y="100" width="44" height="10" rx="5" fill="#DADAE0"></rect>
-<rect x="40" y="152" width="96" height="96" rx="24" fill="#FFFFFF"></rect><path d="M70 190q18-24 36 0" stroke="#17171C" stroke-width="7" fill="none" stroke-linecap="round"></path><circle cx="88" cy="212" r="7" fill="#FF7F3E"></circle>
-<rect x="152" y="152" width="96" height="96" rx="24" fill="#FFFFFF"></rect><circle cx="200" cy="200" r="22" fill="#FFF6E9"></circle>
-<rect x="264" y="152" width="96" height="96" rx="24" fill="#FFFFFF"></rect><path d="M288 222l18-28 14 18 10-12 16 22z" fill="#C79BFF"></path>
-<circle cx="230" cy="180" r="70" fill="#80C4E9" fill-opacity=".25" stroke="#80C4E9" stroke-width="14"></circle><line x1="280" y1="230" x2="330" y2="280" stroke="#80C4E9" stroke-width="22" stroke-linecap="round"></line>
+<div style="flex:1 1 420px;min-width:0;background:#0F2433;border-radius:36px;aspect-ratio:5/4;display:flex;align-items:center;justify-content:center" class="lp">
+<svg viewBox="0 0 400 320" class="lp-svg" role="img" aria-label="A phone map: a car moves up the road, a red traffic jam appears ahead, and a question mark pops up: how did it know?" style="width:86%;height:auto">
+<rect x="128" y="22" width="144" height="278" rx="26" fill="#0E0E12"/>
+<rect x="136" y="34" width="128" height="254" rx="18" fill="#FFF6E9"/>
+<g stroke="#EADFCB" stroke-width="12" stroke-linecap="round"><path d="M136 96h128M136 200h128M172 34v254"/></g>
+<path d="M228 288V34" stroke="#D9CCB4" stroke-width="22"/>
+<path d="M228 280V40" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 10"/>
+<rect class="a" x="217" y="70" width="22" height="70" rx="6" fill="#E5484D" style="animation-name:dJam;transform-origin:center bottom"/>
+<g class="a" style="animation-name:dCar"><circle cx="228" cy="246" r="13" fill="#80C4E9" stroke="#FFFFFF" stroke-width="4"/><path d="M228 236l6 12h-12z" fill="#071A26"/></g>
+<g class="a" style="animation-name:dPill"><rect x="140" y="42" width="120" height="30" rx="15" fill="#1F1530"/><circle cx="155" cy="57" r="5" fill="#E5484D"/><text x="207" y="62" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="12" fill="#FFF6E9">Jam ahead +6 min</text></g>
+<g class="a" style="animation-name:dQ;transform-origin:center"><circle cx="318" cy="96" r="38" fill="#FF7F3E"/><text x="318" y="114" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="52" fill="#1F0C02">?</text></g>
+<g class="a" style="animation-name:dQ;transform-origin:center;animation-delay:.25s"><rect x="40" y="210" width="78" height="34" rx="17" fill="#7F00FF"/><text x="79" y="232" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#FFFFFF">How?!</text></g>
 </svg>
 </div>
 <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
@@ -194,6 +222,13 @@ h1,h2,h3,p{margin:0}
 <h3 style="font-family:Nunito,sans-serif;font-weight:800;font-size:26px;line-height:1.25">Spot the AI hiding in everyday life.</h3>
 <p style="font-size:18px;line-height:1.6;color:#A1A1AA">Each case file starts with something kids already use, like the app that picks their next video. Before anything is explained, they make their own guess: how did it decide?</p>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span style="background:#80C4E9;color:#071A26;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px">Their guess comes first</span></div>
+<div data-section="teaser_case" style="margin-top:10px;background:#FFF6E9;color:#1F1530;border-radius:22px;padding:22px 22px 18px;box-shadow:0 6px 0 #80C4E9;max-width:460px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="background:#1F1530;color:#FFF6E9;border-radius:999px;padding:5px 12px;font-weight:800;font-size:12px;letter-spacing:.06em">COMING SOON · CASE FILE</span><span aria-hidden="true" style="font-size:20px">📍</span></div>
+<p style="font-family:Nunito,sans-serif;font-weight:900;font-size:21px;line-height:1.3">How does the map know there's a traffic jam ahead, before you can see it?</p>
+<p style="font-size:16px;line-height:1.5;color:#4A3D5C;margin-top:6px">Nobody is standing on the road. Nobody phoned it in.</p>
+<div aria-hidden="true" style="filter:blur(5px);user-select:none;pointer-events:none;font-size:16px;line-height:1.55;color:#4A3D5C;margin-top:8px">Clue 1: Thousands of phones are on that road right now, and each one is moving at its own speed. Clue 2: When lots of them slow down in the same place at the same time, something is going on. Clue 3: The app has seen this exact road on hundreds of evenings before.</div>
+<p style="display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #EADFCB;font-weight:700;font-size:14px;color:#4A3D5C"><span aria-hidden="true">🔒</span>3 clues inside. Can you crack it?</p>
+</div>
 </div>
 </div>
 <div style="display:flex;flex-wrap:wrap-reverse;align-items:center;gap:48px">
@@ -203,28 +238,47 @@ h1,h2,h3,p{margin:0}
 <p style="font-size:18px;line-height:1.6;color:#A1A1AA">Kids test their guess by building a small version of the AI with real choices from their own family. Then they break it on purpose and see what went wrong. Nobody hands them the answer.</p>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span style="background:#17171C;border:1px solid #2E2E38;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px">1 · Guess</span><span style="background:#17171C;border:1px solid #2E2E38;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px">2 · Build</span><span style="background:#FF7F3E;color:#1F0C02;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px">3 · Break</span><span style="background:#17171C;border:1px solid #2E2E38;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px">4 · Explain</span></div>
 </div>
-<div style="flex:1 1 420px;min-width:0;background:#2E1608;border-radius:36px;aspect-ratio:5/4;display:flex;align-items:center;justify-content:center">
-<svg viewBox="0 0 400 320" style="width:86%;height:auto" aria-hidden="true">
-<rect x="50" y="50" width="300" height="220" rx="28" fill="#6B2E10"></rect><rect x="50" y="42" width="300" height="220" rx="28" fill="#FFFFFF"></rect>
-<circle cx="96" cy="94" r="20" fill="#80C4E9"></circle><rect x="128" y="86" width="80" height="16" rx="8" fill="#17171C"></rect>
-<path d="M236 94l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#FF7F3E"></path><path d="M276 94l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#FF7F3E"></path><path d="M316 94l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#DADAE0"></path>
-<circle cx="96" cy="160" r="20" fill="#C79BFF"></circle><rect x="128" y="152" width="64" height="16" rx="8" fill="#17171C"></rect>
-<path d="M236 160l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#FF7F3E"></path><path d="M276 160l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#DADAE0"></path><path d="M316 160l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#DADAE0"></path>
-<rect x="76" y="210" width="248" height="34" rx="17" fill="#FF7F3E"></rect><path d="M180 214l14 12-10 4 14 12" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<div style="flex:1 1 420px;min-width:0;background:#2E1608;border-radius:36px;aspect-ratio:5/4;display:flex;align-items:center;justify-content:center" class="lp">
+<svg viewBox="0 0 400 320" class="lp-svg" role="img" aria-label="A child rates cartoons with stars, the app makes a wrong guess, the card cracks with an oops, then a lightbulb appears" style="width:86%;height:auto">
+<g class="a" style="animation-name:eShake;transform-origin:center">
+<rect x="70" y="40" width="260" height="236" rx="24" fill="#FFFFFF"/>
+<circle cx="108" cy="84" r="16" fill="#80C4E9"/><rect x="134" y="76" width="70" height="14" rx="7" fill="#1F1530"/>
+<path d="M240 76l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ECE6DA"/><path d="M266 76l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ECE6DA"/><path d="M292 76l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ECE6DA"/><path class="a" style="animation-name:eS1;transform-origin:center" d="M240 76l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#FF7F3E"/><path class="a" style="animation-name:eS2;transform-origin:center" d="M266 76l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#FF7F3E"/><path class="a" style="animation-name:eS3;transform-origin:center" d="M292 76l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#FF7F3E"/>
+<circle cx="108" cy="134" r="16" fill="#C79BFF"/><rect x="134" y="126" width="56" height="14" rx="7" fill="#1F1530"/>
+<path d="M240 126l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ECE6DA"/><path d="M266 126l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ECE6DA"/><path d="M292 126l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ECE6DA"/><path class="a" style="animation-name:eS1;transform-origin:center" d="M240 126l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#FF7F3E"/>
+<g class="a" style="animation-name:eGuess"><rect x="80" y="176" width="240" height="74" rx="16" fill="#FFF6E9"/>
+<text x="200" y="204" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#6B5B82">The app guesses:</text>
+<text x="200" y="230" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="#1F1530">You'll love the 1-star one!</text></g>
+<path class="a" d="M200 40l-10 40 18 26-16 34 12 30" stroke="#1F1530" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="120" stroke-dashoffset="0" pathLength="120" style="animation-name:eCrack"/>
+</g>
+<g class="a" style="animation-name:eOops;transform-origin:center"><rect x="262" y="14" width="104" height="44" rx="22" fill="#FF7F3E"/><text x="314" y="43" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="22" fill="#1F0C02">Oops!</text></g>
+<g class="a" style="animation-name:eBulb;transform-origin:center"><circle cx="54" cy="64" r="26" fill="#FFF6E9"/><path d="M54 48a12 12 0 0 0-7 22v6h14v-6a12 12 0 0 0-7-22z" fill="#FF7F3E"/><rect x="47" y="79" width="14" height="5" rx="2" fill="#1F1530"/><path d="M54 30v-8M28 64h-8M88 64h-8M36 44l-6-6M72 44l6-6" stroke="#FFF6E9" stroke-width="4" stroke-linecap="round"/></g>
 </svg>
 </div>
 </div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
-<div style="flex:1 1 420px;min-width:0;background:#1E0B3D;border-radius:36px;aspect-ratio:5/4;display:flex;align-items:center;justify-content:center">
-<svg viewBox="0 0 400 320" style="width:86%;height:auto" aria-hidden="true">
-<rect x="92" y="58" width="216" height="220" rx="28" fill="#FFFFFF" transform="rotate(-4 200 168)"></rect>
-<rect x="114" y="84" width="80" height="14" rx="7" fill="#7F00FF" transform="rotate(-4 200 168)"></rect>
-<rect x="114" y="112" width="170" height="20" rx="10" fill="#17171C" transform="rotate(-4 200 168)"></rect>
-<rect x="114" y="140" width="130" height="20" rx="10" fill="#17171C" transform="rotate(-4 200 168)"></rect>
-<rect x="114" y="186" width="172" height="62" rx="16" fill="#FFF6E9" transform="rotate(-4 200 168)"></rect>
-<rect x="130" y="204" width="110" height="10" rx="5" fill="#17171C" transform="rotate(-4 200 168)"></rect><rect x="130" y="222" width="76" height="10" rx="5" fill="#B4B4BC" transform="rotate(-4 200 168)"></rect>
-<path d="M330 70l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#FF7F3E"></path><path d="M70 210l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#80C4E9"></path><path d="M64 80l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#C79BFF"></path>
-<rect x="250" y="34" width="110" height="40" rx="20" fill="#FF7F3E" transform="rotate(6 305 54)"></rect><text x="305" y="60" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="17" fill="#1F0C02" transform="rotate(6 305 54)">Built by me!</text>
+<div style="flex:1 1 420px;min-width:0;background:#1E0B3D;border-radius:36px;aspect-ratio:5/4;display:flex;align-items:center;justify-content:center" class="lp">
+<svg viewBox="0 0 400 320" class="lp-svg" role="img" aria-label="A case card fills with the child's own words, a SOLVED stamp lands, and Spark bounces with confetti" style="width:86%;height:auto">
+<defs><radialGradient id="lpSpark" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E3D9FF"/><stop offset=".75" stop-color="#B8A6F2"/><stop offset="1" stop-color="#FF8B75"/></radialGradient></defs>
+<g transform="rotate(-3 180 160)">
+<rect x="50" y="46" width="250" height="220" rx="22" fill="#FFFFFF"/>
+<text x="76" y="86" font-family="Nunito,sans-serif" font-weight="900" font-size="13" letter-spacing="1.5" fill="#7F00FF">CASE FILE 01</text>
+<text x="76" y="112" font-family="Nunito,sans-serif" font-weight="900" font-size="19" fill="#1F1530">How does the app pick?</text>
+<rect x="68" y="130" width="214" height="96" rx="14" fill="#FFF6E9"/>
+<text x="84" y="166" font-family="Caveat,cursive" font-weight="700" font-size="25" fill="#2A1F3D">"It finds people with</text>
+<rect class="a cover" x="80" y="144" width="196" height="30" fill="#FFF6E9" style="animation-name:cType1"/>
+<text x="84" y="200" font-family="Caveat,cursive" font-weight="700" font-size="25" fill="#2A1F3D">taste like mine!"</text>
+<rect class="a cover" x="80" y="178" width="196" height="30" fill="#FFF6E9" style="animation-name:cType2"/>
+<text x="76" y="250" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#8A7DA0">By Rocket_11</text>
+</g>
+<g class="a" style="animation-name:cStamp;transform-origin:center"><rect x="136" y="236" width="128" height="46" rx="10" fill="#FFFFFF" fill-opacity=".85" stroke="#7F00FF" stroke-width="5"/><text x="200" y="268" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="24" letter-spacing="2" fill="#7F00FF">SOLVED</text></g>
+<circle class="a" cx="343" cy="190" r="5" fill="#FF7F3E" style="animation-name:cConf;--x:-60px;--y:-80px;animation-delay:0s"/><circle class="a" cx="343" cy="190" r="4" fill="#80C4E9" style="animation-name:cConf;--x:40px;--y:-90px;animation-delay:0.05s"/><circle class="a" cx="343" cy="190" r="5" fill="#C79BFF" style="animation-name:cConf;--x:70px;--y:-40px;animation-delay:0.1s"/><circle class="a" cx="343" cy="190" r="4" fill="#FFF6E9" style="animation-name:cConf;--x:-80px;--y:-30px;animation-delay:0.08s"/><circle class="a" cx="343" cy="190" r="5" fill="#80C4E9" style="animation-name:cConf;--x:-20px;--y:-110px;animation-delay:0.12s"/><circle class="a" cx="343" cy="190" r="4" fill="#FF7F3E" style="animation-name:cConf;--x:60px;--y:-100px;animation-delay:0.04s"/>
+<g class="a" style="animation-name:cSpark"><g transform="translate(300 150) scale(.86)">
+<ellipse cx="50" cy="93" rx="22" ry="3.5" fill="#000" opacity=".25"/>
+<path d="M53 16 C72 14 86 28 85 48 C84 68 71 82 51 82 C31 82 16 70 16 50 C16 30 33 18 53 16 Z" fill="url(#lpSpark)"/>
+<path d="M37 46 Q41 42 45 46M55 46 Q59 42 63 46" stroke="#222" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<path d="M43 55 Q50 61 57 55" stroke="#222" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</g></g>
 </svg>
 </div>
 <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
@@ -442,6 +496,10 @@ h1,h2,h3,p{margin:0}
     });
   });
 })();
+</script>
+<script>
+(function(){var t=document.querySelectorAll(".lp");if(!("IntersectionObserver" in window)){t.forEach(function(e){e.classList.add("play")});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("play",e.isIntersecting)})},{threshold:.35});t.forEach(function(e){io.observe(e)})})();
 </script>
 <script src="/welcome/analytics.js"></script>
 </body>
