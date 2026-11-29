@@ -12,6 +12,8 @@ const cartoonPicker: Brick = {
   caseFile: {
     sparkLine: "A new case file. Let's investigate.",
     picture: "phones",
+    // Captions are burned into the video, so no separate captions track.
+    video: { src: "/videos/case-01.mp4", poster: "/videos/case-01-poster.jpg" },
     paragraphs: [
       "It is Sunday morning. You finish watching a cartoon video on YouTube on the family phone.",
       "Before you can blink, YouTube shows the next one. And it is one you love!",
