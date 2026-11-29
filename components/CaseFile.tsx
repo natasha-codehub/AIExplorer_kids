@@ -5,7 +5,7 @@ import type { Brick } from "@/lib/bricks/types";
 import { Doodle, DoodleStrip, PinkDoodle, StoryPicture } from "./art";
 import { play } from "@/lib/sfx";
 import { log } from "@/lib/log";
-import { Cta, MissionHead, SparkSays } from "./ui";
+import { Cta, HearIt, MissionHead, SparkSays } from "./ui";
 
 const SKIP_AFTER_MS = 30_000;
 
@@ -151,6 +151,20 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
         </div>
         {pick !== null && <span className="pop" style={{ fontSize: 14 }}>{c.guessReply}</span>}
       </div>
+
+      {/* After the guess: a small card that names what the app was doing, before the build. */}
+      {pick !== null && c.explain && (
+        <div className="card pop" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div className="doodle-row" style={{ alignItems: "center", gap: 8 }}>
+            <PinkDoodle kind="bulb" size={28} />
+            <span className="serif" style={{ fontWeight: 600, fontSize: 19, flex: 1 }}>{c.explain.title}</span>
+            <HearIt text={[c.explain.title, ...c.explain.lines].join(" ")} label="Hear what the app was doing" />
+          </div>
+          {c.explain.lines.map((l, i) => (
+            <p key={l} style={{ margin: 0, fontWeight: i === c.explain!.lines.length - 1 ? 600 : 400 }}>{l}</p>
+          ))}
+        </div>
+      )}
 
       <Cta push onClick={go}>Let&apos;s build and explore</Cta>
     </div>
