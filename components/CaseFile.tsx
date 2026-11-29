@@ -161,12 +161,28 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
             <HearIt text={[c.explain.title, ...c.explain.lines].join(" ")} label="Hear what the app was doing" />
           </div>
           {c.explain.lines.map((l, i) => (
-            <p key={l} style={{ margin: 0, fontWeight: i === c.explain!.lines.length - 1 ? 600 : 400 }}>{l}</p>
+            <p key={l} style={{ margin: 0, fontWeight: i === c.explain!.lines.length - 1 ? 600 : 400 }}>
+              {withHighlight(l, c.explain!.highlight)}
+            </p>
           ))}
         </div>
       )}
 
       <Cta push onClick={go}>Let&apos;s build and explore</Cta>
     </div>
+  );
+}
+
+// Marks one word (the new word the kid learns) with a soft highlight.
+function withHighlight(line: string, word?: string) {
+  if (!word) return line;
+  const at = line.indexOf(word);
+  if (at < 0) return line;
+  return (
+    <>
+      {line.slice(0, at)}
+      <mark style={{ background: "#E4F4A8", color: "inherit", fontWeight: 700, padding: "0 4px", borderRadius: 4 }}>{word}</mark>
+      {line.slice(at + word.length)}
+    </>
   );
 }
