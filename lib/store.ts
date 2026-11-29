@@ -42,7 +42,7 @@ export type StoredEvent = {
 
 /* ---------- Supabase (Postgres) ---------- */
 
-function supabaseConfig() {
+export function supabaseConfig() {
   // Forgiving clean-up: trims spaces and quotes, adds https:// if missing,
   // and drops a trailing /rest/v1 or slash.
   const clean = (v?: string) => (v ?? "").trim().replace(/^["']|["']$/g, "").trim();
@@ -59,7 +59,7 @@ function supabaseConfig() {
 }
 
 // New sb_ keys go on the apikey header only. Legacy JWT keys also go on Authorization.
-function sbHeaders(key: string): Record<string, string> {
+export function sbHeaders(key: string): Record<string, string> {
   return key.startsWith("sb_") ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` };
 }
 

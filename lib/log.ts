@@ -24,7 +24,20 @@ export type EventName =
   | "teach_input"
   | "brick_finished"
   | "share_click"
-  | "sound_toggle";
+  | "sound_toggle"
+  | "gate_shown"
+  | "signin_started"
+  | "parent_signed_in"
+  | "consent_given"
+  | "feedback_shown"
+  | "feedback_enjoy"
+  | "feedback_submitted"
+  | "app_opened"
+  | "feedback_case1"
+  | "next_case_tap"
+  | "feedback_learned"
+  | "continue_intent"
+  | "price_pick";
 
 export type LogProps = {
   brickId?: string;
