@@ -75,7 +75,7 @@ export default function FeedbackCard({ brickId }: { brickId: string }) {
       {step === "enjoy" && (
         <>
           <span className="label muted">QUICK QUESTION FOR YOU</span>
-          <span className="serif" style={{ fontWeight: 600, fontSize: 21, lineHeight: 1.25 }}>Are you enjoying AI Explorer?</span>
+          <span className="serif" style={{ fontWeight: 600, fontSize: 21, lineHeight: 1.25 }}>Are you enjoying AI Investigator?</span>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
             {ENJOY.map((o) => (
               <button key={o.v} className="choice" onClick={() => { play("tap"); setAns({ ...ans, enjoying: o.v }); log("feedback_enjoy", { brickId, choice: o.v }); setStep("learned"); }}

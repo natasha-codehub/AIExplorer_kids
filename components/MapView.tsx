@@ -25,7 +25,6 @@ export default function MapView() {
   const router = useRouter();
   const [done, setDone] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
-  const [askOpen, setAskOpen] = useState(false);
   // Case file 02 needs a grown-up to sign in (when the gate is on and no one has yet).
   const [needsParent, setNeedsParent] = useState(false);
   // Shuffle each world's doodles once per visit, so they feel scattered.
@@ -141,12 +140,15 @@ export default function MapView() {
           <Doodle kind="lock" size={28} />
           <div className="serif" style={{ fontWeight: 600, fontSize: 21, lineHeight: 1.25 }}>Your free expedition ends here</div>
           <div className="muted" style={{ fontSize: 15, lineHeight: 1.45 }}>Finish AI Foundations. Then a grown-up can open the other three worlds.</div>
-          <button className="cta outline" onClick={() => setAskOpen((v) => !v)}>Ask a grown-up</button>
-          {askOpen && (
-            <p className="pop" style={{ margin: 0, fontSize: 14, lineHeight: 1.45 }}>
-              The other worlds are still being built. For now, explore AI Foundations for free.
-            </p>
-          )}
+          <button
+            className="cta outline"
+            onClick={() => {
+              log("ask_grownup_tap", { on: needsParent });
+              router.push("/grown-up?next=/map");
+            }}
+          >
+            Ask a grown-up
+          </button>
         </div>
       </div>
 

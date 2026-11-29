@@ -23,7 +23,7 @@ export default function Complete({ brick, line, minutes }: { brick: Brick; line:
     log("share_click", { brickId: brick.id, mode: typeof nav.share === "function" ? "native" : "copy" });
     if (nav.share) {
       try {
-        await nav.share({ title: "AI Explorer", text, url });
+        await nav.share({ title: "AI Investigator", text, url });
         return;
       } catch (e) {
         if ((e as Error)?.name === "AbortError") return; // they closed the share sheet

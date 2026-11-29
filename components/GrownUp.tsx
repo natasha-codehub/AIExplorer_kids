@@ -97,7 +97,7 @@ export default function GrownUp({ next }: { next: string }) {
       {step === "ask" && (
         <>
           <div className="center" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <h1 style={{ fontSize: 28, lineHeight: 1.15 }}>Case file 02 needs a grown-up</h1>
+            <h1 style={{ fontSize: 28, lineHeight: 1.15 }}>{next.startsWith("/brick/") ? "Case file 02 needs a grown-up" : "Time to ask a grown-up"}</h1>
             <p className="muted" style={{ margin: 0, fontSize: 16, lineHeight: 1.5 }}>
               Hand the phone to a parent for one minute.
             </p>
@@ -146,7 +146,7 @@ export default function GrownUp({ next }: { next: string }) {
             <label className="row" style={{ alignItems: "flex-start", gap: 12, fontSize: 15, lineHeight: 1.5, cursor: "pointer" }}>
               <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ width: 22, height: 22, marginTop: 2, flex: "none" }} />
               <span>
-                I am this child&apos;s parent or guardian. I agree that AI Explorer saves my child&apos;s nickname and our feedback answers.
+                I am this child&apos;s parent or guardian. I agree that AI Investigator saves my child&apos;s nickname and our feedback answers.
                 It is never sold. I can ask for it to be deleted at any time.
               </span>
             </label>
