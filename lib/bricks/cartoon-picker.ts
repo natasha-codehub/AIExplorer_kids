@@ -25,6 +25,7 @@ const cartoonPicker: Brick = {
     guessReply: "Good guess. Let's build it and find out.",
     explain: {
       title: "So what was the app doing?",
+      highlight: "recommender",
       lines: [
         "YouTube has a helper inside it called a recommender. It doesn't read minds.",
         "It's like a friend who notices things. It looks for patterns: things that happen again and again.",
