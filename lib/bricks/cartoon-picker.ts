@@ -23,6 +23,16 @@ const cartoonPicker: Brick = {
     guessTitle: "How did the app choose?",
     guesses: ["It reads your mind", "It looks at what you watch"],
     guessReply: "Good guess. Let's build it and find out.",
+    explain: {
+      title: "So what was the app doing?",
+      lines: [
+        "YouTube has a helper inside it called a recommender. It doesn't read minds.",
+        "It's like a friend who notices things. It looks for patterns: things that happen again and again.",
+        "It sees what you watch, what you finish, and what you skip.",
+        "Then it guesses what you'll like next.",
+        "How does it make a good guess? Let's build one and find out.",
+      ],
+    },
   },
 
   prototype: {
