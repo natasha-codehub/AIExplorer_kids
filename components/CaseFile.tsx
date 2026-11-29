@@ -92,7 +92,10 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
             preload="metadata"
             poster={c.video.poster}
             style={{ display: "block", width: "100%", background: "#222222" }}
-            onPlay={() => window.speechSynthesis?.cancel()}
+            onPlay={() => {
+              window.speechSynthesis?.cancel();
+              log("play_story_video", { brickId: brick.id });
+            }}
           >
             <source src={c.video.src} type="video/mp4" />
             {c.video.captions && <track kind="captions" src={c.video.captions} srcLang="en" label="English" default />}
@@ -106,7 +109,8 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
         )}
       </div>
 
-      {canSpeak && (
+      {/* With a video, the video is the audio. No second "Listen" button. */}
+      {canSpeak && !c.video && (
         <button className="listen" onClick={listen} aria-pressed={speaking}>
           <span className="dot">
             {speaking ? (
