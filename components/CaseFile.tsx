@@ -14,6 +14,9 @@ const SKIP_AFTER_MS = 30_000;
 export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () => void }) {
   const c = brick.caseFile;
   const [pick, setPick] = useState<number | null>(null);
+  // The first guess is required before the build.
+  const guessRef = useRef<HTMLDivElement | null>(null);
+  const [nudge, setNudge] = useState(false);
   const [canSkip, setCanSkip] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [canSpeak, setCanSpeak] = useState(false);
@@ -63,6 +66,12 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
   }
 
   function go() {
+    if (pick === null) {
+      // No guess yet: take the kid to the question instead of moving on.
+      setNudge(true);
+      guessRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     if (canSpeak) window.speechSynthesis.cancel();
     onDone();
   }
@@ -136,7 +145,7 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
 
       <DoodleStrip kinds={["question", "bulb", "lens", "stars"]} />
 
-      <div className="card lilac" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <div ref={guessRef} className="card lilac" style={{ display: "flex", flexDirection: "column", gap: 10, outline: nudge && pick === null ? "2px solid #8B5CF6" : undefined }}>
         <div className="doodle-row">
           <span className="label" style={{ color: "#5B33C9" }}>YOUR FIRST GUESS</span>
           <PinkDoodle kind="loop" size={36} />
@@ -144,7 +153,7 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
         <span className="serif" style={{ fontWeight: 600, fontSize: 19 }}>{c.guessTitle}</span>
         <div className="row" style={{ gap: 8 }}>
           {c.guesses.map((g, i) => (
-            <button key={g} className={`guess ${pick === i ? "on" : ""}`} aria-pressed={pick === i} onClick={() => { play("tap"); setPick(i); log("first_guess", { brickId: brick.id, choice: g, step: i }); }}>
+            <button key={g} className={`guess ${pick === i ? "on" : ""}`} aria-pressed={pick === i} onClick={() => { play("tap"); setPick(i); setNudge(false); log("first_guess", { brickId: brick.id, choice: g, step: i }); }}>
               {g}
             </button>
           ))}
@@ -168,7 +177,12 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
         </div>
       )}
 
-      <Cta push onClick={go}>Let&apos;s build and explore</Cta>
+      {pick === null && (
+        <p className={nudge ? "pop" : undefined} style={{ margin: "0 0 -4px", textAlign: "center", fontSize: 14, fontWeight: nudge ? 700 : 500, color: nudge ? "#5B33C9" : "#57534E" }}>
+          Pick your first guess to continue.
+        </p>
+      )}
+      <Cta push onClick={go} aria-disabled={pick === null} style={pick === null ? { opacity: 0.45 } : undefined}>Let&apos;s build and explore</Cta>
     </div>
   );
 }
