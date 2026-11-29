@@ -12,6 +12,7 @@ const airQuality: Brick = {
   caseFile: {
     sparkLine: "Case file 02. Let's investigate.",
     picture: "school",
+    video: { src: "/videos/case-02.mp4", poster: "/videos/case-02-poster.jpg" },
     paragraphs: [
       "Meera's school has sports day tomorrow. She is looking forward to it. She has practised her race for weeks.",
       "Last year, sports day was cancelled. The air was too smoky to run.",
