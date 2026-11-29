@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Aibit, Doodle } from "./art";
 import { Cta } from "./ui";
-import { api, getChild, getToken, saveChild, saveSession, sessionFromHash, signOut, type Child } from "@/lib/grownup";
+import { api, gateStatus, getChild, getToken, saveChild, saveSession, sessionFromHash, signOut, type Child } from "@/lib/grownup";
 import { log } from "@/lib/log";
 
 type Step = "loading" | "ask" | "consent" | "error";
 
 // The "ask a grown-up" screen before case file 02:
-// 1. Sign in with Google. 2. Tick consent and pick the child's nickname. 3. Back to the mission.
+// 1. Sign in with email (or Google, when switched on). 2. Tick consent and pick the child's nickname. 3. Back to the mission.
 export default function GrownUp({ next }: { next: string }) {
   const router = useRouter();
   const [step, setStep] = useState<Step>("loading");
@@ -19,8 +19,64 @@ export default function GrownUp({ next }: { next: string }) {
   const [nick, setNick] = useState("");
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState("");
+  const [google, setGoogle] = useState(false);
+  const [mode, setMode] = useState<"signup" | "signin">("signup");
+  const [email, setEmail] = useState("");
+  const [pw, setPw] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  // Signed in: check consent, then continue or ask for nickname and consent.
+  async function afterSignIn() {
+    const r = await api<{ ok: boolean; consented: boolean; child: Child | null }>("/api/family");
+    if (!r.ok || !r.data) {
+      if (r.status === 401) signOut();
+      setStep(r.status === 401 ? "ask" : "error");
+      return;
+    }
+    if (r.data.consented && r.data.child) {
+      saveChild(r.data.child);
+      router.replace(next);
+      return;
+    }
+    setNick(getChild()?.nickname ?? "");
+    setStep("consent");
+  }
+
+  async function emailSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setMsg("");
+    log("signin_started", { mode: mode === "signup" ? "email_signup" : "email_signin" });
+    const r = await fetch("/api/auth/email", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode, email, password: pw }),
+    });
+    const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string; access_token?: string; refresh_token?: string; expires_in?: number };
+    if (!r.ok || !j.ok || !j.access_token || !j.refresh_token) {
+      setBusy(false);
+      const m: Record<string, string> = {
+        exists: "This email already has an account. Tap \"I already have an account\" and sign in.",
+        wrong: "That email and password don't match. Please try again.",
+        bad_email: "Please check the email address.",
+        bad_password: "Use a password of at least 8 characters.",
+        slow_down: "Too many tries. Please wait a minute and try again.",
+        check_email: "Almost there! We've emailed you a link. Tap it, then come back here and choose \"I already have an account\".",
+        confirm: "Please confirm your email first. Check your inbox for our link, then sign in.",
+      };
+      setMsg(m[j.error ?? ""] ?? "Sign-in did not work. Please try again, or message us on WhatsApp.");
+      return;
+    }
+    saveSession({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in ?? 3600) * 1000 });
+    log("parent_signed_in", { mode: mode === "signup" ? "email_signup" : "email_signin" });
+    setPw("");
+    await afterSignIn();
+    setBusy(false);
+  }
 
   useEffect(() => {
+    gateStatus().then((s) => setGoogle(s.google));
     (async () => {
       // Coming back from Google: the session is in the address.
       const fromHash = sessionFromHash();
@@ -40,23 +96,12 @@ export default function GrownUp({ next }: { next: string }) {
         setStep("ask");
         return;
       }
-      const r = await api<{ ok: boolean; consented: boolean; child: Child | null }>("/api/family");
-      if (!r.ok || !r.data) {
-        if (r.status === 401) signOut();
-        setStep(r.status === 401 ? "ask" : "error");
-        return;
-      }
-      if (r.data.consented && r.data.child) {
-        saveChild(r.data.child);
-        router.replace(next);
-        return;
-      }
-      setNick(getChild()?.nickname ?? "");
-      setStep("consent");
+      await afterSignIn();
     })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [next, router]);
 
-  function google() {
+  function googleSignIn() {
     log("signin_started", { mode: "google" });
     window.location.href = `/api/auth/start?next=${encodeURIComponent(next)}`;
   }
@@ -102,25 +147,43 @@ export default function GrownUp({ next }: { next: string }) {
               Hand the phone to a parent for one minute.
             </p>
           </div>
-          <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10, borderRadius: 20 }}>
-            <p className="serif" style={{ margin: 0, fontWeight: 600, fontSize: 19 }}>Hi grown-up!</p>
-            <p style={{ margin: 0, fontSize: 15, lineHeight: 1.5 }}>Sign in to unlock case file 02. It takes a minute.</p>
-            <ul style={{ margin: 0, paddingLeft: 20, fontSize: 15, lineHeight: 1.6 }}>
-              <li>No password. Just your Google account.</li>
-              <li>Your child only picks a nickname.</li>
-              <li>We never sell your data. Ask us and we delete it.</li>
-            </ul>
-          </div>
+          <form onSubmit={emailSubmit} className="card" style={{ display: "flex", flexDirection: "column", gap: 12, borderRadius: 20 }}>
+            <p className="serif" style={{ margin: 0, fontWeight: 600, fontSize: 19 }}>
+              {mode === "signup" ? "Hi grown-up! Create your free account" : "Welcome back, grown-up"}
+            </p>
+            <p className="muted" style={{ margin: 0, fontSize: 14, lineHeight: 1.45 }}>
+              Use your own email. Your child only picks a nickname.
+            </p>
+            <label htmlFor="em" style={{ fontWeight: 600, fontSize: 14 }}>Your email</label>
+            <input id="em" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com"
+              style={{ height: 50, borderRadius: 12, border: "1.5px solid #D4D3CE", padding: "0 14px", fontSize: 16, fontFamily: "inherit", marginTop: -6 }} />
+            <label htmlFor="pw" style={{ fontWeight: 600, fontSize: 14 }}>{mode === "signup" ? "Choose a password" : "Password"}</label>
+            <input id="pw" type="password" required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={pw} onChange={(e) => setPw(e.target.value)} placeholder="At least 8 characters"
+              style={{ height: 50, borderRadius: 12, border: "1.5px solid #D4D3CE", padding: "0 14px", fontSize: 16, fontFamily: "inherit", marginTop: -6 }} />
+            <button className="cta" type="submit" disabled={busy}>{busy ? "Please wait..." : mode === "signup" ? "Create account" : "Sign in"}</button>
+            <button type="button" onClick={() => { setMode(mode === "signup" ? "signin" : "signup"); setMsg(""); }}
+              style={{ background: "none", border: 0, color: "#5B33C9", fontWeight: 600, fontSize: 15, cursor: "pointer", padding: 6 }}>
+              {mode === "signup" ? "I already have an account" : "New here? Create an account"}
+            </button>
+          </form>
           {msg && <div className="note pop">{msg}</div>}
-          <button className="cta" onClick={google} style={{ gap: 10, background: "#FFFFFF", color: "#222222", border: "1.5px solid #222222" }}>
-            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
-              <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z" />
-              <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
-              <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
-              <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z" />
-            </svg>
-            Continue with Google
-          </button>
+          {google && (
+            <>
+              <div className="center muted" style={{ fontSize: 14 }}>or</div>
+              <button className="cta" onClick={google ? googleSignIn : undefined} style={{ gap: 10, background: "#FFFFFF", color: "#222222", border: "1.5px solid #222222" }}>
+                <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+                  <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z" />
+                  <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+                  <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+                  <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z" />
+                </svg>
+                Continue with Google
+              </button>
+            </>
+          )}
+          <p className="center muted" style={{ fontSize: 13, margin: 0, lineHeight: 1.5 }}>
+            We never sell your data. Ask us and we delete it. <a href="/privacy" style={{ color: "inherit" }}>Privacy</a>
+          </p>
           <Link href="/map" className="center muted" style={{ fontSize: 15 }}>Not now, back to the map</Link>
         </>
       )}
@@ -146,7 +209,7 @@ export default function GrownUp({ next }: { next: string }) {
             <label className="row" style={{ alignItems: "flex-start", gap: 12, fontSize: 15, lineHeight: 1.5, cursor: "pointer" }}>
               <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ width: 22, height: 22, marginTop: 2, flex: "none" }} />
               <span>
-                I am this child&apos;s parent or guardian. I agree that AI Investigator saves my child&apos;s nickname and our feedback answers.
+                I am this child&apos;s parent or guardian. I agree that AI Investigator saves my email address, my child&apos;s nickname and our feedback answers.
                 It is never sold. I can ask for it to be deleted at any time.
               </span>
             </label>

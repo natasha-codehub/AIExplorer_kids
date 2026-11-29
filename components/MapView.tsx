@@ -118,14 +118,6 @@ export default function MapView() {
           <span className="muted" style={{ fontSize: 13 }}>{doneCount} of 16</span>
         </div>
 
-        {doneCount > 0 && (
-          <div className="card lilac row" style={{ gap: 12, borderRadius: 18, padding: "10px 14px" }}>
-            <Spark stage={1} mood="love" size={46} />
-            <span style={{ fontSize: 14, lineHeight: 1.4 }}>
-              <b>Spark took in {doneCount === 1 ? "your first discovery" : `${doneCount} discoveries`}.</b> Finish AI Foundations and it gets its colours.
-            </span>
-          </div>
-        )}
 
         <div className="row muted" style={{ justifyContent: "center", gap: 8, fontSize: 13 }}>
           <svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><path d="M7 1 V17 M2 12 L7 18 L12 12" fill="none" stroke="#57534E" strokeWidth="1.5" strokeDasharray="1 4" strokeLinecap="round" /></svg>
