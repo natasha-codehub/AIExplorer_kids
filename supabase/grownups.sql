@@ -5,6 +5,7 @@
 -- One row per grown-up who gave consent. The Google login itself lives in auth.users.
 create table if not exists public.parents (
   id uuid primary key references auth.users(id) on delete cascade,
+  email text,
   consent_at timestamptz not null,
   consent_version text not null,
   created_at timestamptz not null default now()
@@ -49,3 +50,6 @@ revoke all on public.feedback_summary from anon, authenticated;
 
 -- To delete a family when they ask: Supabase > Authentication > Users > delete the user.
 -- Their parents, children and feedback rows are removed with it.
+
+-- v2 (29 Nov): keep the parent's email on the parents row too, for easy reading.
+alter table public.parents add column if not exists email text;
