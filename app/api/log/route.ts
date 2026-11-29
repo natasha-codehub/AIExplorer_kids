@@ -13,7 +13,7 @@ const EVENTS = new Set([
   "sneak_peek_answered", "nav_clicked", "landing_page_exited",
   // Grown-up sign-in and feedback (case file 02)
   "gate_shown", "signin_started", "parent_signed_in", "consent_given", "feedback_shown", "feedback_enjoy", "feedback_submitted",
-  "app_opened", "feedback_case1", "next_case_tap", "feedback_learned", "continue_intent", "price_pick", "ask_grownup_tap", "info_page_viewed",
+  "app_opened", "feedback_case1", "next_case_tap", "feedback_learned", "continue_intent", "price_pick", "ask_grownup_tap", "info_page_viewed", "feedback_required_tap",
 ]);
 const BRICK_IDS = new Set(BRICKS.map((b) => b.id));
 
