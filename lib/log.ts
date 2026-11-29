@@ -12,6 +12,7 @@ export type EventName =
   | "screen_time"
   | "first_guess"
   | "listen_story"
+  | "play_story_video"
   | "hear_tap"
   | "rating_done"
   | "family_mode"
