@@ -39,7 +39,7 @@ export async function POST(req: Request) {
   const p = await rest("parents?on_conflict=id", {
     method: "POST",
     prefer: "resolution=merge-duplicates,return=minimal",
-    body: JSON.stringify({ id: user.id, consent_at: new Date().toISOString(), consent_version: CONSENT_VERSION }),
+    body: JSON.stringify({ id: user.id, email: user.email, consent_at: new Date().toISOString(), consent_version: CONSENT_VERSION }),
   });
   if (!p.ok) return NextResponse.json({ ok: false }, { status: 500 });
 
