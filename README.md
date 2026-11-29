@@ -174,3 +174,12 @@ lib/store.ts              Logs, Redis, Google Sheet webhook
 lib/progress.ts           On-device memory: welcome seen, missions solved
 public/fonts/             DM Sans and Fraunces (SIL Open Font License)
 ```
+
+## Grown-up sign-in before case file 02 (added 29 Nov 2026)
+
+- Case file 02 (`gated: true` in `lib/bricks/air-quality.ts`) asks a parent to sign in first. Case file 01 stays open.
+- Parents sign in with **email and password** (Supabase Auth keeps the password; the app never stores it). Google sign-in shows too when `GOOGLE_LOGIN=on`.
+- After sign-in: one consent box and a child nickname. Saved in Supabase tables `parents` (with the parent's email), `children` and `feedback` (`supabase/grownups.sql`).
+- After case file 01: one question for the kid. After case file 02: enjoyed, learned, keep exploring, and a fair monthly price. No payment is taken.
+- Switches in Vercel: `PARENT_LOGIN=on` turns the gate on. `GOOGLE_LOGIN=on` shows the Google button. Remove them and redeploy to switch off.
+- Footer pages live at `/privacy`, `/help`, `/mission` and `/contact` (static files in `public/welcome/`).
