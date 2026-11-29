@@ -16,7 +16,7 @@ const FACES = [
 
 // One question after case file 01, then a nudge to case file 02.
 // Anonymous: saved as an event only (no sign-in needed).
-export default function QuickFeedback({ brickId }: { brickId: string }) {
+export default function QuickFeedback({ brickId, onDone }: { brickId: string; onDone?: () => void }) {
   const [answer, setAnswer] = useState<string | null>(null);
   const [needsParent, setNeedsParent] = useState(false);
   const next = BRICKS.find((b) => b.gated && b.id !== brickId);
@@ -30,6 +30,7 @@ export default function QuickFeedback({ brickId }: { brickId: string }) {
     play("tap");
     setAnswer(v);
     log("feedback_case1", { brickId, choice: v });
+    onDone?.();
   }
 
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { play } from "@/lib/sfx";
 import { log } from "@/lib/log";
 import { Cta } from "./ui";
@@ -13,6 +13,16 @@ import QuickFeedback from "./QuickFeedback";
 // grown-up, and a way to share the free link with a friend.
 export default function Complete({ brick, line, minutes }: { brick: Brick; line: string; minutes: number }) {
   const [shareMsg, setShareMsg] = useState<string | null>(null);
+  // The feedback questions must be answered before leaving this screen.
+  const [answered, setAnswered] = useState(false);
+  const [nudge, setNudge] = useState(false);
+  const fbRef = useRef<HTMLDivElement>(null);
+  function needAnswer() {
+    play("tap");
+    setNudge(true);
+    log("feedback_required_tap", { brickId: brick.id });
+    fbRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
   const verb = brick.prototype.mode === "family" ? "picks" : "guesses";
   useEffect(() => play("win"), []);
 
@@ -71,7 +81,9 @@ export default function Complete({ brick, line, minutes }: { brick: Brick; line:
         <p className="muted" style={{ margin: "2px 0 0" }}>Then tell them how the app {verb}.</p>
       </div>
 
-      {brick.gated ? <FeedbackCard brickId={brick.id} /> : <QuickFeedback brickId={brick.id} />}
+      <div ref={fbRef} style={{ borderRadius: 24, outline: nudge && !answered ? "3px solid #8B5CF6" : undefined, outlineOffset: 2 }}>
+        {brick.gated ? <FeedbackCard brickId={brick.id} onDone={() => setAnswered(true)} /> : <QuickFeedback brickId={brick.id} onDone={() => setAnswered(true)} />}
+      </div>
 
       <DoodleStrip kinds={["stars", "chart", "bulb", "dots"]} />
 
@@ -84,7 +96,16 @@ export default function Complete({ brick, line, minutes }: { brick: Brick; line:
       </div>
       {shareMsg && <div className="note pop" style={{ wordBreak: "break-all" }}>{shareMsg}</div>}
 
-      <Cta push href="/map">Back to the map</Cta>
+      {answered ? (
+        <Cta push href="/map">Back to the map</Cta>
+      ) : (
+        <>
+          <p className={nudge ? "pop" : undefined} style={{ margin: "0 0 -4px", textAlign: "center", fontSize: 14, fontWeight: nudge ? 700 : 500, color: nudge ? "#5B33C9" : "#57534E" }}>
+            Answer the quick question above to continue.
+          </p>
+          <Cta push onClick={needAnswer} aria-disabled={true} style={{ opacity: 0.45 }}>Back to the map</Cta>
+        </>
+      )}
     </div>
   );
 }

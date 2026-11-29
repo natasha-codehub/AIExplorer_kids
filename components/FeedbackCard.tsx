@@ -34,7 +34,7 @@ type Step = "enjoy" | "learned" | "continue" | "price" | "thanks";
 // 1. kid: did you enjoy it?  2. grown-up: did they learn something?
 // 3. grown-up: should they keep exploring?  4. if yes: what feels fair?
 // No payment is taken. This only records the intent.
-export default function FeedbackCard({ brickId }: { brickId: string }) {
+export default function FeedbackCard({ brickId, onDone }: { brickId: string; onDone?: () => void }) {
   const [show, setShow] = useState(false);
   const [step, setStep] = useState<Step>("enjoy");
   const [ans, setAns] = useState<{ enjoying?: string; learned?: string; wantsMore?: string }>({});
@@ -44,11 +44,20 @@ export default function FeedbackCard({ brickId }: { brickId: string }) {
 
   useEffect(() => {
     isUnlocked().then((u) => {
-      if (!u) return;
+      if (!u) {
+        onDone?.(); // no grown-up signed in: nothing to ask, don't block the way out
+        return;
+      }
       setShow(true);
       log("feedback_shown", { brickId, on: true });
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [brickId]);
+
+  useEffect(() => {
+    if (step === "thanks") onDone?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
 
   if (!show) return null;
 

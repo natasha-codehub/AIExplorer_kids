@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Aibit, Doodle } from "./art";
 import { Cta } from "./ui";
-import { api, gateStatus, getChild, getToken, saveChild, saveSession, sessionFromHash, signOut, type Child } from "@/lib/grownup";
+import { api, gateStatus, getChild, getToken, isUnlocked, saveChild, saveSession, sessionFromHash, signOut, type Child } from "@/lib/grownup";
 import { log } from "@/lib/log";
 
 type Step = "loading" | "ask" | "consent" | "error";
@@ -90,6 +90,12 @@ export default function GrownUp({ next }: { next: string }) {
         saveSession(fromHash);
         history.replaceState(null, "", window.location.pathname + window.location.search);
         log("parent_signed_in", { mode: "google" });
+      }
+
+      // Already signed in on this phone: never ask again, go straight on.
+      if (!fromHash && (await isUnlocked())) {
+        router.replace(next);
+        return;
       }
 
       if (!(await getToken())) {

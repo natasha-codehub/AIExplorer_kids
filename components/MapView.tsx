@@ -27,6 +27,8 @@ export default function MapView() {
   const [toast, setToast] = useState<string | null>(null);
   // Case file 02 needs a grown-up to sign in (when the gate is on and no one has yet).
   const [needsParent, setNeedsParent] = useState(false);
+  // A grown-up has already signed in on this phone.
+  const [signedIn, setSignedIn] = useState(false);
   // Shuffle each world's doodles once per visit, so they feel scattered.
   const [seed, setSeed] = useState(0);
   useLayoutEffect(() => setSeed(Math.floor(Math.random() * 1000)), []);
@@ -38,8 +40,11 @@ export default function MapView() {
     const d = doneMissions();
     setDone(d);
     (async () => {
-      const lock = (await gateEnabled()) && !(await isUnlocked());
+      const on = await gateEnabled();
+      const unlocked = on && (await isUnlocked());
+      const lock = on && !unlocked;
       setNeedsParent(lock);
+      setSignedIn(unlocked);
       log("map_view", { count: d.length, on: lock });
     })();
   }, []);
@@ -136,16 +141,21 @@ export default function MapView() {
             className="cta outline"
             onClick={async () => {
               const on = await gateEnabled();
-              log("ask_grownup_tap", { on });
-              // Sign-in on: go to the grown-up screen. Off: say the worlds are still being built.
-              if (on) router.push("/grown-up?next=/map");
+              const already = on && (await isUnlocked());
+              log("ask_grownup_tap", { on, target: already ? "signed_in" : on ? "sign_in" : "off" });
+              // Not signed in yet: go to the grown-up screen. Already signed in: never ask again.
+              if (on && !already) router.push("/grown-up?next=/map");
               else {
-                setToast("The other worlds are still being built. For now, explore AI Foundations for free.");
-                setTimeout(() => setToast(null), 3200);
+                setToast(
+                  already
+                    ? "A grown-up is already signed in. The other worlds are still being built, and they'll open here first."
+                    : "The other worlds are still being built. For now, explore AI Foundations for free."
+                );
+                setTimeout(() => setToast(null), 3600);
               }
             }}
           >
-            Ask a grown-up
+            {signedIn ? "Grown-up signed in ✓" : "Ask a grown-up"}
           </button>
         </div>
       </div>
