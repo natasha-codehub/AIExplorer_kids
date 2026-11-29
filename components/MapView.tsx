@@ -6,9 +6,10 @@ import { Aibit, Contours, Doodle, MODULE_DOODLES, PinkDoodle, Spark, type Doodle
 import { BRICKS } from "@/lib/bricks";
 import { doneMissions, markWelcomed } from "@/lib/progress";
 import { deviceId, log } from "@/lib/log";
+import { gateEnabled, isUnlocked } from "@/lib/grownup";
 
 type MState = "done" | "current" | "open" | "soon" | "locked" | "hidden";
-type Mission = { kind: string; title: string; brickId?: string; state: MState };
+type Mission = { kind: string; title: string; brickId?: string; state: MState; grownUp?: boolean };
 type World = { n: number; name: string; sub: string; doodle: DoodleKind; accent: string; open: boolean; veiled: boolean; reward: string; missions: Mission[]; sprinkle?: PinkKind[] };
 
 const ICON: Record<string, DoodleKind> = { LEARN: "sparkle", "CASE FILE": "magnifier", EXPLORE: "telescope", "FIND THE HIDDEN AI": "compass" };
@@ -25,6 +26,8 @@ export default function MapView() {
   const [done, setDone] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [askOpen, setAskOpen] = useState(false);
+  // Case file 02 needs a grown-up to sign in (when the gate is on and no one has yet).
+  const [needsParent, setNeedsParent] = useState(false);
   // Shuffle each world's doodles once per visit, so they feel scattered.
   const [seed, setSeed] = useState(0);
   useLayoutEffect(() => setSeed(Math.floor(Math.random() * 1000)), []);
@@ -35,7 +38,11 @@ export default function MapView() {
     deviceId();
     const d = doneMissions();
     setDone(d);
-    log("map_view", { count: d.length });
+    (async () => {
+      const lock = (await gateEnabled()) && !(await isUnlocked());
+      setNeedsParent(lock);
+      log("map_view", { count: d.length, on: lock });
+    })();
   }, []);
 
   const built = BRICKS.filter((b) => b.week === 1);
@@ -48,6 +55,7 @@ export default function MapView() {
       title: b.mapTitle,
       brickId: b.id,
       state: (done.includes(b.id) ? "done" : b.id === nextBrick?.id ? "current" : "open") as MState,
+      grownUp: Boolean(b.gated) && needsParent && !done.includes(b.id),
     })),
     { kind: "EXPLORE", title: "How does your keyboard guess words?", state: "soon" },
     { kind: "FIND THE HIDDEN AI", title: "Find 5 AIs hiding at home", state: "soon" },
@@ -236,11 +244,16 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
                 borderColor: m.state === "done" ? PINK : undefined,
               }}
               disabled={!clickable}
-              aria-label={`${m.kind}: ${m.title}${m.state === "done" ? " (solved)" : m.state === "soon" ? " (coming soon)" : dim ? " (locked)" : ""}`}
+              aria-label={`${m.kind}: ${m.title}${m.state === "done" ? " (solved)" : m.state === "soon" ? " (coming soon)" : dim ? " (locked)" : m.grownUp ? " (a grown-up signs in first)" : ""}`}
               onClick={() => onTap(m)}
             >
               <Doodle kind={icon} ink={ink} size={22} />
             </button>
+            {m.grownUp && (
+              <div aria-hidden="true" style={{ position: "absolute", left: `calc(${pct(p.x)} + ${size / 2 - 16}px)`, top: p.y - size / 2 - 6, width: 24, height: 24, borderRadius: "50%", background: "#FFFFFF", border: "1.5px solid #222222", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 }}>
+                <Doodle kind="lock" size={13} />
+              </div>
+            )}
             {m.state === "done" && (
               <div style={{ position: "absolute", left: `calc(${pct(p.x)} + ${size / 2 - 10}px)`, top: p.y - size / 2 - 18 }}>
                 <Doodle kind="flag" accent={PINK} size={26} />
@@ -264,6 +277,7 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
                 {m.kind}
                 {m.state === "soon" ? " · SOON" : ""}
               </div>
+              {m.grownUp && <div className="k" style={{ color: "#6D28D9" }}>GROWN-UP SIGN-IN</div>}
               {clickable ? (
                 <button className="t" onClick={() => onTap(m)}>{m.title}</button>
               ) : (

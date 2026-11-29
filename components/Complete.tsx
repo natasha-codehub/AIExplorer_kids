@@ -6,6 +6,8 @@ import { log } from "@/lib/log";
 import { Cta } from "./ui";
 import type { Brick } from "@/lib/bricks/types";
 import { Doodle, DoodleStrip, PinkDoodle, Spark } from "./art";
+import FeedbackCard from "./FeedbackCard";
+import QuickFeedback from "./QuickFeedback";
 
 // After "Exploration Complete": the solved case file card, a line for the
 // grown-up, and a way to share the free link with a friend.
@@ -68,6 +70,8 @@ export default function Complete({ brick, line, minutes }: { brick: Brick; line:
         <p style={{ margin: 0, fontWeight: 700, fontSize: 18 }}>Show this to your mum or dad. 👀</p>
         <p className="muted" style={{ margin: "2px 0 0" }}>Then tell them how the app {verb}.</p>
       </div>
+
+      {brick.gated ? <FeedbackCard brickId={brick.id} /> : <QuickFeedback brickId={brick.id} />}
 
       <DoodleStrip kinds={["stars", "chart", "bulb", "dots"]} />
 

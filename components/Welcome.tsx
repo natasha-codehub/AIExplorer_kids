@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Aibit, Contours, Doodle, Spark, type DoodleKind } from "./art";
 import { deviceId, log, rememberFamily, rememberSource, rememberWeek } from "@/lib/log";
 import { hasWelcomed, markWelcomed } from "@/lib/progress";
+import { gateEnabled, isUnlocked } from "@/lib/grownup";
 
 const MOVES: { icon: DoodleKind; title: string; sub: string; bg: string }[] = [
   { icon: "magnifier", title: "Open the case file", sub: "A short story from your own life", bg: "#FFF4CC" },
@@ -14,26 +15,39 @@ const MOVES: { icon: DoodleKind; title: string; sub: string; bg: string }[] = [
 ];
 
 const WORLDS: [string, string, boolean][] = [
-  ["AI Foundations", "How AI learns from examples. Free.", true],
+  ["AI Foundations", "How AI learns from examples. Free to start.", true],
   ["Prompting", "How to talk to AI", false],
   ["Creative AI", "How AI makes pictures and music", false],
   ["AI Agents", "AI that does jobs for you", false],
 ];
 
-export default function Welcome({ weekParam, from, family }: { weekParam: string | null; from: string | null; family: string | null }) {
+export default function Welcome({ weekParam, from, family, landingSrc = null }: { weekParam: string | null; from: string | null; family: string | null; landingSrc?: string | null }) {
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [ready, setReady] = useState(false);
+  const [gateOn, setGateOn] = useState(false);
 
   useEffect(() => {
     if (weekParam) rememberWeek(weekParam);
     if (from) rememberSource(from);
     rememberFamily(family);
     deviceId();
-    // Kids who have already met Aibit go straight to the map.
-    if (hasWelcomed()) router.replace("/map");
-    else setReady(true);
-  }, [weekParam, from, family, router]);
+    gateEnabled().then(setGateOn);
+    (async () => {
+      // From the landing page: always meet Aibit and Spark again,
+      // unless a grown-up has already signed in on this phone.
+      if (landingSrc) {
+        const signedIn = await isUnlocked();
+        log("app_opened", { target: landingSrc, on: signedIn });
+        if (signedIn) router.replace("/map");
+        else setReady(true);
+        return;
+      }
+      // Other links: kids who have already met Aibit go straight to the map.
+      if (hasWelcomed()) router.replace("/map");
+      else setReady(true);
+    })();
+  }, [weekParam, from, family, landingSrc, router]);
 
   function openMap() {
     log("welcome_step", { step, target: step < 3 ? "skip" : "map" });
@@ -121,12 +135,14 @@ export default function Welcome({ weekParam, from, family }: { weekParam: string
           </div>
           <h1 className="pop" style={{ fontSize: 34, lineHeight: 1.15 }}>Ready, explorer?</h1>
           <div className="pop d1 chips" style={{ justifyContent: "center" }}>
-            {["Free", "No sign-up", "About 20 min"].map((t) => (
+            {["Free to start", "No sign-up", "About 20 min"].map((t) => (
               <span key={t} style={{ border: "1px solid #D4D3CE", borderRadius: 10, padding: "7px 14px", fontSize: 14, fontWeight: 600 }}>{t}</span>
             ))}
           </div>
           <p className="pop d2 muted" style={{ margin: 0, lineHeight: 1.5, maxWidth: 300 }}>
-            Your first world is free. Pick a mission on the map and start.
+            {gateOn
+              ? "Start with case file 01. For case file 02, a grown-up signs in for one minute."
+              : "Your first world is free. Pick a mission on the map and start."}
           </p>
         </div>
       )}
