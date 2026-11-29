@@ -68,17 +68,19 @@ export async function getToken(): Promise<string | null> {
   }
 }
 
-// Is the grown-up gate switched on? Asked once per visit.
-let enabledCache: Promise<boolean> | null = null;
-export function gateEnabled(): Promise<boolean> {
-  if (!enabledCache) {
-    enabledCache = fetch("/api/auth/status", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : { enabled: false }))
-      .then((j: { enabled?: boolean }) => Boolean(j.enabled))
-      .catch(() => false);
+// Is the grown-up gate switched on, and is Google sign-in offered? Asked once per visit.
+type GateStatus = { enabled: boolean; google: boolean };
+let statusCache: Promise<GateStatus> | null = null;
+export function gateStatus(): Promise<GateStatus> {
+  if (!statusCache) {
+    statusCache = fetch("/api/auth/status", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((j: { enabled?: boolean; google?: boolean }) => ({ enabled: Boolean(j.enabled), google: Boolean(j.google) }))
+      .catch(() => ({ enabled: false, google: false }));
   }
-  return enabledCache;
+  return statusCache;
 }
+export const gateEnabled = () => gateStatus().then((s) => s.enabled);
 
 // Signed in, consent given and a nickname chosen.
 export async function isUnlocked(): Promise<boolean> {

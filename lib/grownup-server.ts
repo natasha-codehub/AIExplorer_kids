@@ -9,9 +9,14 @@ export function parentLoginEnabled(): boolean {
   return process.env.PARENT_LOGIN === "on" && Boolean(supabaseConfig());
 }
 
-export const CONSENT_VERSION = "v1-2026-11-29";
+// Google sign-in shows only when GOOGLE_LOGIN=on (after the Google consent screen is published).
+export function googleLoginEnabled(): boolean {
+  return parentLoginEnabled() && process.env.GOOGLE_LOGIN === "on";
+}
 
-export type SbUser = { id: string };
+export const CONSENT_VERSION = "v2-2026-11-29";
+
+export type SbUser = { id: string; email: string | null };
 
 // Checks the grown-up's access token with Supabase and returns their user id.
 export async function userFromRequest(req: Request): Promise<SbUser | null> {
@@ -25,8 +30,8 @@ export async function userFromRequest(req: Request): Promise<SbUser | null> {
     cache: "no-store",
   });
   if (!res.ok) return null;
-  const u = (await res.json()) as { id?: string };
-  return u.id ? { id: u.id } : null;
+  const u = (await res.json()) as { id?: string; email?: string };
+  return u.id ? { id: u.id, email: typeof u.email === "string" ? u.email.toLowerCase() : null } : null;
 }
 
 // Small PostgREST helper (server only, secret key).
