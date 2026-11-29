@@ -77,7 +77,8 @@ export type Brick = {
     guessReply: string;
     // Optional short "what was the app doing?" card, shown after the first guess
     // and before the build. Names the idea without giving away the method.
-    explain?: { title: string; lines: string[] };
+    // highlight: one word to mark in the lines (the new word the kid learns).
+    explain?: { title: string; lines: string[]; highlight?: string };
   };
   prototype: FamilyPrototype | PresetPrototype;
   test: {

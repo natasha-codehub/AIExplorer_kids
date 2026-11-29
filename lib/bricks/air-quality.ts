@@ -21,6 +21,16 @@ const airQuality: Brick = {
     guessTitle: "How did the app guess?",
     guesses: ["It can see the future", "It looks at past days like today"],
     guessReply: "Good guess. Let's build it and find out.",
+    explain: {
+      title: "So what was the app doing?",
+      highlight: "forecaster",
+      lines: [
+        "The weather app has a helper called a forecaster. It can't see the future.",
+        "But it remembers lots of past days: how windy it was, how smoky, how busy the roads were.",
+        "It looks for patterns: days like this one usually lead to air like that.",
+        "How does it make a good guess? Let's build one and find out.",
+      ],
+    },
   },
 
   prototype: {
