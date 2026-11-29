@@ -64,6 +64,8 @@ export type Brick = {
   mapKind: string; // "CASE FILE"
   mapTitle: string; // shown on the map
   toolWord: string; // "picker", "guesser"
+  // Needs a grown-up to sign in first (only when PARENT_LOGIN=on in Vercel).
+  gated?: boolean;
   caseFile: {
     sparkLine: string;
     picture: "phones" | "school";

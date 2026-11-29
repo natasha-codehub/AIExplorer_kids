@@ -8,6 +8,7 @@ const airQuality: Brick = {
   mapKind: "CASE FILE",
   mapTitle: "Will it be safe to play outside tomorrow?",
   toolWord: "guesser",
+  gated: true,
 
   caseFile: {
     sparkLine: "Case file 02. Let's investigate.",
