@@ -142,9 +142,15 @@ export default function MapView() {
           <div className="muted" style={{ fontSize: 15, lineHeight: 1.45 }}>Finish AI Foundations. Then a grown-up can open the other three worlds.</div>
           <button
             className="cta outline"
-            onClick={() => {
-              log("ask_grownup_tap", { on: needsParent });
-              router.push("/grown-up?next=/map");
+            onClick={async () => {
+              const on = await gateEnabled();
+              log("ask_grownup_tap", { on });
+              // Sign-in on: go to the grown-up screen. Off: say the worlds are still being built.
+              if (on) router.push("/grown-up?next=/map");
+              else {
+                setToast("The other worlds are still being built. For now, explore AI Foundations for free.");
+                setTimeout(() => setToast(null), 3200);
+              }
             }}
           >
             Ask a grown-up
