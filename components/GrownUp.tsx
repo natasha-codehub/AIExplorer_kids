@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Aibit, Doodle } from "./art";
+import { Aibit, Doodle, PinkDoodle, Spark } from "./art";
 import { Cta } from "./ui";
 import { api, gateStatus, getChild, getToken, isUnlocked, saveChild, saveSession, sessionFromHash, signOut, type Child } from "@/lib/grownup";
 import { log } from "@/lib/log";
@@ -13,6 +13,14 @@ type Step = "loading" | "ask" | "consent" | "error";
 
 // The "ask a grown-up" screen before case file 02:
 // 1. Sign in with email (or Google, when switched on). 2. Tick consent and pick the child's nickname. 3. Back to the mission.
+// [left %, delay s, colour, round] for a one-time confetti fall.
+const CONFETTI: [number, number, string, boolean][] = [
+  [6, 0, "#FFBF00", false], [14, 0.25, "#8B5CF6", true], [22, 0.1, "#E83E8C", false], [30, 0.4, "#C4E538", true],
+  [38, 0.05, "#FFBF00", true], [46, 0.3, "#E83E8C", false], [54, 0.15, "#8B5CF6", false], [62, 0.45, "#FFBF00", false],
+  [70, 0.2, "#C4E538", false], [78, 0.35, "#E83E8C", true], [86, 0.1, "#8B5CF6", false], [94, 0.3, "#FFBF00", true],
+  [10, 0.6, "#C4E538", false], [34, 0.7, "#8B5CF6", false], [58, 0.65, "#E83E8C", true], [82, 0.75, "#FFBF00", false],
+];
+
 export default function GrownUp({ next }: { next: string }) {
   const router = useRouter();
   const [step, setStep] = useState<Step>("loading");
@@ -145,9 +153,29 @@ export default function GrownUp({ next }: { next: string }) {
         <span />
       </div>
 
-      <div className="row" style={{ justifyContent: "center", paddingTop: 6 }}>
-        <div className="float"><Aibit size={84} /></div>
-      </div>
+      {step === "ask" && case1Done ? (
+        // Just solved Case File 01: celebrate first, then invite them on.
+        <div className="celebrate" role="status">
+          <div className="confetti" aria-hidden="true">
+            {CONFETTI.map(([left, delay, color, round], i) => (
+              <i key={i} style={{ left: `${left}%`, animationDelay: `${delay}s`, background: color, borderRadius: round ? "50%" : 2 }} />
+            ))}
+          </div>
+          <div className="row" style={{ justifyContent: "center", alignItems: "flex-end", gap: 2 }}>
+            <div className="float"><Aibit size={78} /></div>
+            <div className="float" style={{ animationDelay: ".6s" }}><Spark stage={1} mood="wow" size={60} /></div>
+          </div>
+          <div className="celebrate-line pop">
+            <PinkDoodle kind="burst" size={24} />
+            <span>Great detective work on Case File 01!</span>
+            <PinkDoodle kind="burst" size={24} />
+          </div>
+        </div>
+      ) : (
+        <div className="row" style={{ justifyContent: "center", paddingTop: 6 }}>
+          <div className="float"><Aibit size={84} /></div>
+        </div>
+      )}
 
       {step === "ask" && (
         <>
@@ -155,7 +183,7 @@ export default function GrownUp({ next }: { next: string }) {
             <h1 style={{ fontSize: 28, lineHeight: 1.15 }}>Want to keep your free journey going?</h1>
             <p className="muted" style={{ margin: 0, fontSize: 16, lineHeight: 1.5 }}>
               {case1Done
-                ? "You cracked Case File 01! Great job, Explorer. Case File 02 is waiting for you. To open the next one, ask a parent to log in."
+                ? "Case File 02 is waiting for you. To open the next one, ask a parent to log in."
                 : "Ask a parent to log in. It's free and takes one minute."}
             </p>
           </div>
