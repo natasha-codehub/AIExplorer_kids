@@ -34,8 +34,8 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
   const [micMsg, setMicMsg] = useState<string | null>(null);
   const [usedMic, setUsedMic] = useState(false);
   const recRef = useRef<Recog | null>(null);
-  // AI coach: on when this brick has a coach card and a grown-up is signed in.
-  // The server still decides (consent, limits, AI on/off) and falls back to a fixed line.
+  // Spark's coach: on when this brick has a coach card and AI_ENABLED=mock.
+  // The server still decides (limits, checks) and falls back to a fixed line.
   const [coachOn, setCoachOn] = useState(false);
   const [tries, setTries] = useState(0);
   const [nudge, setNudge] = useState<Nudge | null>(null);
@@ -52,9 +52,8 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
     (async () => {
       try {
         const r = await fetch("/api/ai/nudge", { cache: "no-store" });
-        const { mode } = (await r.json()) as { mode: "off" | "mock" | "live" };
-        if (mode === "mock") setCoachOn(true);
-        else if (mode === "live") setCoachOn(Boolean(await getToken()));
+        const { mode } = (await r.json()) as { mode: "off" | "mock" };
+        setCoachOn(mode === "mock");
       } catch {
         /* offline: fixed lines, as before */
       }
