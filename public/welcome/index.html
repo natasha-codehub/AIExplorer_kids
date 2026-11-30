@@ -50,6 +50,33 @@ h1,h2,h3,p{margin:0}
 .lp .cover{transform:scaleX(0);transform-origin:right center}
 @media (prefers-reduced-motion:reduce){.lp .a{animation:none!important}}
 </style>
+<style>
+.lp .a8{animation-duration:8s}
+@keyframes xCap1{0%,0%{opacity:0}2%,21%{opacity:1}23%,100%{opacity:0}}
+@keyframes xCap2{0%,23%{opacity:0}25%,49%{opacity:1}51%,100%{opacity:0}}
+@keyframes xCap3{0%,51%{opacity:0}53%,74%{opacity:1}76%,100%{opacity:0}}
+@keyframes xCap4{0%,76%{opacity:0}78%,96%{opacity:1}98%,100%{opacity:0}}
+@keyframes xChip1{0%,22%{background:#FF7F3E;color:#1F0C02;border-color:#FF7F3E}23%,100%{background:#17171C;color:#F5F5F7;border-color:#2E2E38}}
+@keyframes xChip2{0%,22%{background:#17171C;color:#F5F5F7;border-color:#2E2E38}23%,50%{background:#FF7F3E;color:#1F0C02;border-color:#FF7F3E}51%,100%{background:#17171C;color:#F5F5F7;border-color:#2E2E38}}
+@keyframes xChip3{0%,50%{background:#17171C;color:#F5F5F7;border-color:#2E2E38}51%,75%{background:#FF7F3E;color:#1F0C02;border-color:#FF7F3E}76%,100%{background:#17171C;color:#F5F5F7;border-color:#2E2E38}}
+@keyframes xChip4{0%,75%{background:#17171C;color:#F5F5F7;border-color:#2E2E38}76%,100%{background:#FF7F3E;color:#1F0C02;border-color:#FF7F3E}}
+@keyframes xThink{0%,1%{opacity:0;transform:scale(.6)}6%{opacity:1;transform:scale(1.06)}9%,20%{opacity:1;transform:scale(1)}23%,100%{opacity:0;transform:scale(.9)}}
+@keyframes xMachine{0%,21%{opacity:0;transform:translateY(16px)}26%,97%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes xT1{0%,23%{opacity:0;transform:translateX(-30px)}27%{opacity:1;transform:none}31%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateX(120px) scale(.5)}}
+@keyframes xT2{0%,26%{opacity:0;transform:translateX(-30px)}30%{opacity:1;transform:none}34%{opacity:1;transform:none}39%,100%{opacity:0;transform:translateX(120px) scale(.5)}}
+@keyframes xT3{0%,29%{opacity:0;transform:translateX(-30px)}33%{opacity:1;transform:none}37%{opacity:1;transform:none}42%,100%{opacity:0;transform:translateX(120px) scale(.5)}}
+@keyframes xM1{0%,35%{opacity:0}37%,97%{opacity:1}100%{opacity:0}}
+@keyframes xM2{0%,38%{opacity:0}40%,97%{opacity:1}100%{opacity:0}}
+@keyframes xM3{0%,41%{opacity:0}43%,97%{opacity:1}100%{opacity:0}}
+@keyframes xGood{0%,43%{opacity:0;transform:scale(.4)}46%{opacity:1;transform:scale(1.1)}48%,50%{opacity:1;transform:scale(1)}53%,100%{opacity:0;transform:scale(1)}}
+@keyframes xNew{0%,51%{opacity:0;transform:translateX(-30px)}55%{opacity:1;transform:none}59%{transform:translateX(10px)}62%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes xBad{0%,63%{opacity:0;transform:scale(.4)}66%{opacity:1;transform:scale(1.12)}68%,96%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes xShake{0%,63%,74%,100%{transform:rotate(0)}65%{transform:rotate(-5deg)}67%{transform:rotate(5deg)}69%{transform:rotate(-4deg)}71%{transform:rotate(3deg)}}
+@keyframes xOops{0%,64%{opacity:0;transform:scale(.3) rotate(-10deg)}68%{opacity:1;transform:scale(1.15) rotate(8deg)}71%,75%{opacity:1;transform:scale(1) rotate(8deg)}78%,100%{opacity:0}}
+@keyframes xBulb{0%,76%{opacity:0;transform:translateY(12px) scale(.5)}81%{opacity:1;transform:scale(1.1)}84%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes xGlow{0%,77%{opacity:0}82%,96%{opacity:1}100%{opacity:0}}
+@keyframes xArrows{0%,23%{opacity:0}27%,96%{opacity:1}100%{opacity:0}}
+</style>
 </head>
 <body>
 <div style="font-family:'Nunito Sans',system-ui,sans-serif;color:#F5F5F7;background:#0A0A0C;width:100%;overflow:hidden">
@@ -232,28 +259,52 @@ h1,h2,h3,p{margin:0}
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span style="background:#80C4E9;color:#071A26;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px">Their guess comes first</span></div>
 </div>
 </div>
-<div style="display:flex;flex-wrap:wrap-reverse;align-items:center;gap:48px">
+<div style="display:flex;flex-wrap:wrap-reverse;align-items:center;gap:48px" class="lp">
 <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
 <span style="font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(44px,5vw,64px);color:#FF7F3E;letter-spacing:-.03em">Experiment.</span>
 <h3 style="font-family:Nunito,sans-serif;font-weight:800;font-size:26px;line-height:1.25">Build it. Break it. Work out why.</h3>
-<p style="font-size:18px;line-height:1.6;color:#A1A1AA">Kids test their guess by building a small version of the AI with real choices from their own family. Then they break it on purpose and see what went wrong. Nobody hands them the answer.</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span style="background:#17171C;border:1px solid #2E2E38;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px">1 · Guess</span><span style="background:#17171C;border:1px solid #2E2E38;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px">2 · Build</span><span style="background:#FF7F3E;color:#1F0C02;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px">3 · Break</span><span style="background:#17171C;border:1px solid #2E2E38;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px">4 · Explain</span></div>
+<p style="font-size:18px;line-height:1.6;color:#A1A1AA">Kids test their guess by building a small version of the AI, then finding what breaks it. Seeing what went wrong is where the idea clicks. They learn by doing, not by being told.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span class="a a8" style="animation-name:xChip1;background:#17171C;color:#F5F5F7;border:1px solid #2E2E38;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px">1 · Guess</span><span class="a a8" style="animation-name:xChip2;background:#17171C;color:#F5F5F7;border:1px solid #2E2E38;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px">2 · Build</span><span class="a a8" style="animation-name:xChip3;background:#FF7F3E;color:#1F0C02;border:1px solid #FF7F3E;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px">3 · Break</span><span class="a a8" style="animation-name:xChip4;background:#17171C;color:#F5F5F7;border:1px solid #2E2E38;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px">4 · Explain</span></div>
 </div>
-<div style="flex:1 1 420px;min-width:0;background:#2E1608;border-radius:36px;aspect-ratio:5/4;display:flex;align-items:center;justify-content:center" class="lp">
-<svg viewBox="0 0 400 320" class="lp-svg" role="img" aria-label="A child rates cartoons with stars, the app makes a wrong guess, the card cracks with an oops, then a lightbulb appears" style="width:86%;height:auto">
-<g class="a" style="animation-name:eShake;transform-origin:center">
-<rect x="70" y="40" width="260" height="236" rx="24" fill="#FFFFFF"/>
-<circle cx="108" cy="84" r="16" fill="#80C4E9"/><rect x="134" y="76" width="70" height="14" rx="7" fill="#1F1530"/>
-<path d="M240 76l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ECE6DA"/><path d="M266 76l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ECE6DA"/><path d="M292 76l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ECE6DA"/><path class="a" style="animation-name:eS1;transform-origin:center" d="M240 76l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#FF7F3E"/><path class="a" style="animation-name:eS2;transform-origin:center" d="M266 76l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#FF7F3E"/><path class="a" style="animation-name:eS3;transform-origin:center" d="M292 76l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#FF7F3E"/>
-<circle cx="108" cy="134" r="16" fill="#C79BFF"/><rect x="134" y="126" width="56" height="14" rx="7" fill="#1F1530"/>
-<path d="M240 126l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ECE6DA"/><path d="M266 126l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ECE6DA"/><path d="M292 126l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ECE6DA"/><path class="a" style="animation-name:eS1;transform-origin:center" d="M240 126l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#FF7F3E"/>
-<g class="a" style="animation-name:eGuess"><rect x="80" y="176" width="240" height="74" rx="16" fill="#FFF6E9"/>
-<text x="200" y="204" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#6B5B82">The app guesses:</text>
-<text x="200" y="230" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="#1F1530">You'll love the 1-star one!</text></g>
-<path class="a" d="M200 40l-10 40 18 26-16 34 12 30" stroke="#1F1530" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="120" stroke-dashoffset="0" pathLength="120" style="animation-name:eCrack"/>
+<div style="flex:1 1 420px;min-width:0;background:#2E1608;border-radius:36px;aspect-ratio:5/4;display:flex;align-items:center;justify-content:center">
+<svg viewBox="0 0 400 320" class="lp-svg" role="img" aria-label="Four steps. Guess: does it learn from what I like? Build: three dino shows go into a mini AI, and it suggests another dino show. Break: a cooking fan comes in, and it still says dino. Oops. Why: it only knows what it was shown." style="width:92%;height:auto">
+<g class="a a8" style="animation-name:xThink;transform-origin:center">
+<rect x="48" y="52" width="304" height="66" rx="33" fill="#FFF6E9"/>
+<circle cx="120" cy="132" r="10" fill="#FFF6E9"/><circle cx="104" cy="152" r="6" fill="#FFF6E9"/>
+<text x="200" y="80" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#B9521F">MY GUESS</text>
+<text x="200" y="103" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="17" fill="#1F0C02">Does it learn from what I like?</text>
+<circle cx="92" cy="196" r="26" fill="#C68642"/><path d="M66 192c0-20 14-30 28-30 16 0 26 10 26 26-8-6-18-10-30-8-10 2-18 6-24 12z" fill="#1F1530"/>
+<circle cx="84" cy="200" r="3" fill="#1F1530"/><circle cx="100" cy="200" r="3" fill="#1F1530"/><path d="M86 210q6 4 12 0" stroke="#1F1530" stroke-width="2.6" fill="none" stroke-linecap="round"/>
 </g>
-<g class="a" style="animation-name:eOops;transform-origin:center"><rect x="262" y="14" width="104" height="44" rx="22" fill="#FF7F3E"/><text x="314" y="43" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="22" fill="#1F0C02">Oops!</text></g>
-<g class="a" style="animation-name:eBulb;transform-origin:center"><circle cx="54" cy="64" r="26" fill="#FFF6E9"/><path d="M54 48a12 12 0 0 0-7 22v6h14v-6a12 12 0 0 0-7-22z" fill="#FF7F3E"/><rect x="47" y="79" width="14" height="5" rx="2" fill="#1F1530"/><path d="M54 30v-8M28 64h-8M88 64h-8M36 44l-6-6M72 44l6-6" stroke="#FFF6E9" stroke-width="4" stroke-linecap="round"/></g>
+<g class="a a8" style="animation-name:xArrows;"><path d="M134 128h14m-6-6 6 6-6 6" stroke="#8A6B55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M252 128h12m-6-6 6 6-6 6" stroke="#8A6B55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="a a8" style="animation-name:xMachine;"><g class="a a8" style="animation-name:xShake;transform-origin:center bottom">
+<line x1="200" y1="72" x2="200" y2="86" stroke="#C79BFF" stroke-width="4"/><circle cx="200" cy="68" r="6" fill="#FF7F3E"/>
+<rect x="152" y="86" width="96" height="96" rx="20" fill="#7F00FF"/>
+<rect x="164" y="98" width="72" height="34" rx="9" fill="#1E0B3D"/>
+<circle cx="186" cy="115" r="6" fill="#80C4E9"/><circle cx="214" cy="115" r="6" fill="#80C4E9"/>
+<rect class="a a8" style="animation-name:xGlow;" x="160" y="138" width="80" height="24" rx="8" fill="#FFF6E9" fill-opacity=".25" stroke="#FFF6E9" stroke-width="2"/>
+<circle class="a a8" style="animation-name:xM1;" cx="180" cy="150" r="6" fill="#3DBE6B"/><circle class="a a8" style="animation-name:xM2;" cx="200" cy="150" r="6" fill="#3DBE6B"/><circle class="a a8" style="animation-name:xM3;" cx="220" cy="150" r="6" fill="#3DBE6B"/>
+<text x="200" y="176" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="12" letter-spacing="1.5" fill="#FFFFFF">MINI AI</text>
+</g></g>
+<g class="a a8" style="animation-name:xT1;"><rect x="12" y="82" width="118" height="34" rx="11" fill="#FFF6E9"/><circle cx="30" cy="99" r="8" fill="#3DBE6B"/><text x="44" y="104" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#1F0C02">Dino <tspan fill="#FF7F3E">★★★</tspan></text></g>
+<g class="a a8" style="animation-name:xT2;"><rect x="12" y="120" width="118" height="34" rx="11" fill="#FFF6E9"/><circle cx="30" cy="137" r="8" fill="#3DBE6B"/><text x="44" y="142" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#1F0C02">Dino <tspan fill="#FF7F3E">★★★</tspan></text></g>
+<g class="a a8" style="animation-name:xT3;"><rect x="12" y="158" width="118" height="34" rx="11" fill="#FFF6E9"/><circle cx="30" cy="175" r="8" fill="#3DBE6B"/><text x="44" y="180" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#1F0C02">Dino <tspan fill="#FF7F3E">★★★</tspan></text></g>
+<g class="a a8" style="animation-name:xNew;"><rect x="12" y="120" width="118" height="34" rx="11" fill="#FF7F3E"/><circle cx="30" cy="137" r="8" fill="#FFF6E9"/><text x="44" y="142" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#1F0C02">Cooking fan</text></g>
+<g class="a a8" style="animation-name:xGood;transform-origin:center"><rect x="262" y="104" width="134" height="48" rx="14" fill="#80C4E9"/>
+<text x="274" y="124" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#0B3A55">IT SUGGESTS</text>
+<text x="274" y="143" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="#071A26">Dino Park</text>
+<circle cx="380" cy="128" r="10" fill="#3DBE6B"/><path d="M375 128l4 4 7-7" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="a a8" style="animation-name:xBad;transform-origin:center"><rect x="262" y="104" width="134" height="48" rx="14" fill="#E5484D"/>
+<text x="274" y="124" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#FFE3E3">IT SUGGESTS</text>
+<text x="274" y="143" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="#FFFFFF">Dino Park?!</text>
+<circle cx="380" cy="128" r="10" fill="#FFFFFF"/><path d="M376 124l8 8m0-8-8 8" stroke="#E5484D" stroke-width="3" stroke-linecap="round"/></g>
+<g class="a a8" style="animation-name:xOops;transform-origin:center"><rect x="250" y="40" width="92" height="38" rx="19" fill="#FF7F3E"/><text x="296" y="65" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="19" fill="#1F0C02">Oops!</text></g>
+<g class="a a8" style="animation-name:xBulb;transform-origin:center"><circle cx="96" cy="58" r="30" fill="#FFF6E9"/><path d="M96 40a13 13 0 0 0-8 23v6h16v-6a13 13 0 0 0-8-23z" fill="#FF7F3E"/><rect x="88" y="72" width="16" height="5" rx="2" fill="#1F1530"/><path d="M96 18v-8M60 58h-8M140 58h-8M70 32l-6-6M122 32l6-6" stroke="#FFF6E9" stroke-width="4" stroke-linecap="round"/></g>
+<rect x="14" y="258" width="372" height="48" rx="16" fill="#FFF6E9"/>
+<g class="a a8" style="animation-name:xCap1;"><circle cx="44" cy="282" r="15" fill="#FF7F3E"/><text x="44" y="288" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="#1F0C02">1</text><text x="70" y="288" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="#1F0C02">Guess: how does it choose?</text></g>
+<g class="a a8" style="animation-name:xCap2;"><circle cx="44" cy="282" r="15" fill="#80C4E9"/><text x="44" y="288" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="#1F0C02">2</text><text x="70" y="288" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="#1F0C02">Build: teach it with examples</text></g>
+<g class="a a8" style="animation-name:xCap3;"><circle cx="44" cy="282" r="15" fill="#E5484D"/><text x="44" y="288" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="#1F0C02">3</text><text x="70" y="288" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="#1F0C02">Break: show it something new</text></g>
+<g class="a a8" style="animation-name:xCap4;"><circle cx="44" cy="282" r="15" fill="#7F00FF"/><text x="44" y="288" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="#FFFFFF">4</text><text x="70" y="288" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="#1F0C02">Why? It only knows what it saw</text></g>
 </svg>
 </div>
 </div>
