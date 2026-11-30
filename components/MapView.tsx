@@ -270,6 +270,20 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
               </div>
             )}
             {cur && (
+              <button
+                type="button"
+                className="start-here"
+                aria-label={`Start here: ${m.title}`}
+                onClick={() => onTap(m)}
+                style={{ left: `calc(${pct(p.x)} - 52px)`, top: p.y + size / 2 + 2 }}
+              >
+                <svg className="start-arrow" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true">
+                  <path d="M11 1 L21 15 L1 15 Z" fill="#E83E8C" stroke="#222222" strokeWidth="1.5" strokeLinejoin="round" />
+                </svg>
+                <span className="start-pill">START HERE</span>
+              </button>
+            )}
+            {cur && (
               <div className="float" style={{ position: "absolute", left: p.s === "R" ? `calc(${pct(p.x)} - ${size / 2 + 34}px)` : `calc(${pct(p.x)} + ${size / 2 - 6}px)`, top: p.y - size / 2 - 30 }}>
                 <Aibit size={40} />
               </div>
