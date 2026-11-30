@@ -7,6 +7,7 @@ import { Aibit, Doodle } from "./art";
 import { Cta } from "./ui";
 import { api, gateStatus, getChild, getToken, isUnlocked, saveChild, saveSession, sessionFromHash, signOut, type Child } from "@/lib/grownup";
 import { log } from "@/lib/log";
+import { doneMissions } from "@/lib/progress";
 
 type Step = "loading" | "ask" | "consent" | "error";
 
@@ -24,6 +25,9 @@ export default function GrownUp({ next }: { next: string }) {
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
   const [busy, setBusy] = useState(false);
+  const [case1Done, setCase1Done] = useState(false);
+
+  useEffect(() => { setCase1Done(doneMissions().includes("cartoon-picker")); }, []);
 
   // Signed in: check consent, then continue or ask for nickname and consent.
   async function afterSignIn() {
@@ -57,15 +61,15 @@ export default function GrownUp({ next }: { next: string }) {
     if (!r.ok || !j.ok || !j.access_token || !j.refresh_token) {
       setBusy(false);
       const m: Record<string, string> = {
-        exists: "This email already has an account. Tap \"I already have an account\" and sign in.",
+        exists: "This email already has an account. Tap \"I already have an account\" and log in.",
         wrong: "That email and password don't match. Please try again.",
         bad_email: "Please check the email address.",
         bad_password: "Use a password of at least 8 characters.",
         slow_down: "Too many tries. Please wait a minute and try again.",
         check_email: "Almost there! We've emailed you a link. Tap it, then come back here and choose \"I already have an account\".",
-        confirm: "Please confirm your email first. Check your inbox for our link, then sign in.",
+        confirm: "Please confirm your email first. Check your inbox for our link, then log in.",
       };
-      setMsg(m[j.error ?? ""] ?? "Sign-in did not work. Please try again, or message us on WhatsApp.");
+      setMsg(m[j.error ?? ""] ?? "Log-in did not work. Please try again, or message us on WhatsApp.");
       return;
     }
     saveSession({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in ?? 3600) * 1000 });
@@ -82,7 +86,7 @@ export default function GrownUp({ next }: { next: string }) {
       const fromHash = sessionFromHash();
       if (fromHash === "error") {
         history.replaceState(null, "", window.location.pathname + window.location.search);
-        setMsg("Sign-in did not finish. Please try again.");
+        setMsg("Log-in did not finish. Please try again.");
         setStep("ask");
         return;
       }
@@ -137,7 +141,7 @@ export default function GrownUp({ next }: { next: string }) {
     <div className="screen" style={{ gap: 16 }}>
       <div className="mhead">
         <Link href="/map">← Map</Link>
-        <span className="kicker">FOR GROWN-UPS</span>
+        <span className="kicker">FOR PARENTS</span>
         <span />
       </div>
 
@@ -148,17 +152,19 @@ export default function GrownUp({ next }: { next: string }) {
       {step === "ask" && (
         <>
           <div className="center" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <h1 style={{ fontSize: 28, lineHeight: 1.15 }}>{next.startsWith("/brick/") ? "Case file 02 needs a grown-up" : "Time to ask a grown-up"}</h1>
+            <h1 style={{ fontSize: 28, lineHeight: 1.15 }}>Want to keep your free journey going?</h1>
             <p className="muted" style={{ margin: 0, fontSize: 16, lineHeight: 1.5 }}>
-              Hand the phone to a parent for one minute.
+              {case1Done
+                ? "You cracked Case File 01! Great job, Explorer. Case File 02 is waiting for you. To open the next one, ask a parent to log in."
+                : "Ask a parent to log in. It's free and takes one minute."}
             </p>
           </div>
           <form onSubmit={emailSubmit} className="card" style={{ display: "flex", flexDirection: "column", gap: 12, borderRadius: 20 }}>
             <p className="serif" style={{ margin: 0, fontWeight: 600, fontSize: 19 }}>
-              {mode === "signup" ? "Hi grown-up! Create your free account" : "Welcome back, grown-up"}
+              {mode === "signup" ? "Hi! Create your free parent account" : "Welcome back"}
             </p>
             <p className="muted" style={{ margin: 0, fontSize: 14, lineHeight: 1.45 }}>
-              Use your own email. Your child only picks a nickname.
+              {case1Done ? "Your child just found out how apps guess what we like. Log in so they can keep exploring." : "Log in so your child can keep exploring."} Use your own email. Your child only picks a nickname.
             </p>
             <label htmlFor="em" style={{ fontWeight: 600, fontSize: 14 }}>Your email</label>
             <input id="em" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com"
@@ -166,7 +172,7 @@ export default function GrownUp({ next }: { next: string }) {
             <label htmlFor="pw" style={{ fontWeight: 600, fontSize: 14 }}>{mode === "signup" ? "Choose a password" : "Password"}</label>
             <input id="pw" type="password" required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={pw} onChange={(e) => setPw(e.target.value)} placeholder="At least 8 characters"
               style={{ height: 50, borderRadius: 12, border: "1.5px solid #D4D3CE", padding: "0 14px", fontSize: 16, fontFamily: "inherit", marginTop: -6 }} />
-            <button className="cta" type="submit" disabled={busy}>{busy ? "Please wait..." : mode === "signup" ? "Create account" : "Sign in"}</button>
+            <button className="cta" type="submit" disabled={busy}>{busy ? "Please wait..." : mode === "signup" ? "Create free account" : "Log in"}</button>
             <button type="button" onClick={() => { setMode(mode === "signup" ? "signin" : "signup"); setMsg(""); }}
               style={{ background: "none", border: 0, color: "#5B33C9", fontWeight: 600, fontSize: 15, cursor: "pointer", padding: 6 }}>
               {mode === "signup" ? "I already have an account" : "New here? Create an account"}

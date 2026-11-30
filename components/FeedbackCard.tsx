@@ -99,7 +99,7 @@ export default function FeedbackCard({ brickId, onDone }: { brickId: string; onD
 
       {step === "learned" && (
         <>
-          <span className="label muted">NOW HAND THE PHONE TO A GROWN-UP</span>
+          <span className="label muted">NOW HAND THE PHONE TO A PARENT</span>
           <span className="serif" style={{ fontWeight: 600, fontSize: 21, lineHeight: 1.25 }}>Did {nick} learn something new?</span>
           {LEARNED.map((o) => (
             <button key={o.v} className="choice" style={btn} onClick={() => { play("tap"); setAns({ ...ans, learned: o.v }); log("feedback_learned", { brickId, choice: o.v }); setStep("continue"); }}>
@@ -111,7 +111,7 @@ export default function FeedbackCard({ brickId, onDone }: { brickId: string; onD
 
       {step === "continue" && (
         <>
-          <span className="label muted">FOR THE GROWN-UP</span>
+          <span className="label muted">FOR THE PARENT</span>
           <span className="serif" style={{ fontWeight: 600, fontSize: 21, lineHeight: 1.25 }}>Should {nick} keep exploring?</span>
           <span style={{ fontSize: 15, lineHeight: 1.5 }}>
             AI Foundations was the free first world. Three more are on the way: Prompting, Creative AI and AI Agents, with new case files and Spark growing all the way.

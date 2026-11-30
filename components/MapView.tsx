@@ -136,7 +136,7 @@ export default function MapView() {
         <div className="card center" style={{ borderRadius: 22, padding: 18, display: "flex", flexDirection: "column", gap: 12, alignItems: "center" }}>
           <Doodle kind="lock" size={28} />
           <div className="serif" style={{ fontWeight: 600, fontSize: 21, lineHeight: 1.25 }}>Your free expedition ends here</div>
-          <div className="muted" style={{ fontSize: 15, lineHeight: 1.45 }}>Finish AI Foundations. Then a grown-up can open the other three worlds.</div>
+          <div className="muted" style={{ fontSize: 15, lineHeight: 1.45 }}>Finish AI Foundations. Then a parent can open the other three worlds.</div>
           <button
             className="cta outline"
             onClick={async () => {
@@ -148,14 +148,14 @@ export default function MapView() {
               else {
                 setToast(
                   already
-                    ? "A grown-up is already signed in. The other worlds are still being built, and they'll open here first."
+                    ? "A parent is already logged in. The other worlds are still being built, and they'll open here first."
                     : "The other worlds are still being built. For now, explore AI Foundations for free."
                 );
                 setTimeout(() => setToast(null), 3600);
               }
             }}
           >
-            {signedIn ? "Grown-up signed in ✓" : "Ask a grown-up"}
+            {signedIn ? "Parent logged in ✓" : "Ask a parent"}
           </button>
         </div>
       </div>
@@ -254,7 +254,7 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
                 borderColor: m.state === "done" ? PINK : undefined,
               }}
               disabled={!clickable}
-              aria-label={`${m.kind}: ${m.title}${m.state === "done" ? " (solved)" : m.state === "soon" ? " (coming soon)" : dim ? " (locked)" : m.grownUp ? " (a grown-up signs in first)" : ""}`}
+              aria-label={`${m.kind}: ${m.title}${m.state === "done" ? " (solved)" : m.state === "soon" ? " (coming soon)" : dim ? " (locked)" : m.grownUp ? " (a parent logs in first)" : ""}`}
               onClick={() => onTap(m)}
             >
               <Doodle kind={icon} ink={ink} size={22} />
@@ -287,7 +287,7 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
                 {m.kind}
                 {m.state === "soon" ? " · SOON" : ""}
               </div>
-              {m.grownUp && <div className="k" style={{ color: "#6D28D9" }}>GROWN-UP SIGN-IN</div>}
+              {m.grownUp && <div className="k" style={{ color: "#6D28D9" }}>PARENT LOG-IN</div>}
               {clickable ? (
                 <button className="t" onClick={() => onTap(m)}>{m.title}</button>
               ) : (

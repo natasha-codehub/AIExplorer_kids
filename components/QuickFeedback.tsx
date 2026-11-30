@@ -55,7 +55,7 @@ export default function QuickFeedback({ brickId, onDone }: { brickId: string; on
             <>
               <span style={{ fontSize: 15, lineHeight: 1.45 }}>
                 Next up: <b>{next.mapTitle}</b>
-                {needsParent ? " A grown-up signs in for one minute to unlock it." : ""}
+                {needsParent ? " A parent logs in for one minute to unlock it." : ""}
               </span>
               <Link
                 href={`/brick/${next.id}`}
@@ -63,7 +63,7 @@ export default function QuickFeedback({ brickId, onDone }: { brickId: string; on
                 onClick={() => log("next_case_tap", { brickId: next.id, on: needsParent })}
                 style={{ textDecoration: "none" }}
               >
-                {needsParent ? "Ask a grown-up to unlock it" : "Start case file " + next.caseNo}
+                {needsParent ? "Ask a parent to unlock it" : "Start case file " + next.caseNo}
               </Link>
             </>
           )}
