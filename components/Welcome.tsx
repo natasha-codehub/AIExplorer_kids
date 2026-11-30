@@ -164,7 +164,7 @@ export default function Welcome({ weekParam, from, family, landingSrc = null }: 
           </div>
 
           <p className="center muted" style={{ margin: 0, fontSize: 14 }}>
-            Free to start · No sign-up · About 20 min
+            Free to start · No sign-up
             {gateOn && <><br />Case file 02 needs a grown-up to sign in for a minute.</>}
           </p>
         </div>
