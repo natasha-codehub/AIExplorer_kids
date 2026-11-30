@@ -61,6 +61,8 @@
       actions++;
       var src = (href.split("src=")[1] || "").split("&")[0];
       send("explore_clicked", { target: clean(src) || "unknown", value: maxDepth });
+    } else if (/^\/(parents|schools)\b/.test(href)) {
+      send("nav_clicked", { target: clean(href.slice(1)) });
     } else if (href.charAt(0) === "#" && href.length > 1) {
       send("nav_clicked", { target: clean(href.slice(1)) });
     }
