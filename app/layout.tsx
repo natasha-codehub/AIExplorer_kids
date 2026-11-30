@@ -3,11 +3,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "AI Investigator: Find the hidden AI",
-  description: "A free 20-minute mission for kids. Build a small AI idea yourself and find out how apps guess.",
+  description: "Free, bite-sized missions for young curious minds. Build a small AI idea yourself and find out how apps guess.",
   robots: { index: false, follow: false },
   openGraph: {
     title: "AI Investigator: Find the hidden AI",
-    description: "A free 20-minute mission for kids. Build a small AI idea yourself and find out how apps guess.",
+    description: "Free, bite-sized missions for young curious minds. Build a small AI idea yourself and find out how apps guess.",
   },
 };
 
