@@ -56,6 +56,27 @@ export type PresetPrototype = PrototypeBase & {
   saysWhy: (match: string, answer: string) => string;
 };
 
+// The "brick card" the AI coach reads before it answers the kid at Teach Spark.
+// The AI never shows keyIdea or giveAway words to the kid. They are there so it
+// can check his line and point at the gap without saying the answer.
+export type CoachCard = {
+  keyIdea: string; // the idea in one line, for the AI only
+  mustHave: string[]; // 2 or 3 points a good line covers
+  giveAway: string[]; // words the AI must never say (checked in code too)
+  samples: { kid: string; verdict: "got_it" | "partly" | "not_yet"; reply: string }[];
+  fallback: string; // warm line shown when the AI is off, slow or fails a check
+  // Mock mode (AI_ENABLED=mock): a rule-based stand-in for the AI, no key needed.
+  // One keyword list, praise line and question per must-have point, same order.
+  mock?: {
+    keywords: string[][];
+    praise: string[];
+    ask: string[];
+    gotIt: string;
+    offTopic: string;
+    topicWords: string[]; // words that show he is talking about this brick at all
+  };
+};
+
 export type Brick = {
   id: string;
   week: 1 | 2;
@@ -95,6 +116,10 @@ export type Brick = {
     correctId: string;
     right: string;
     wrong: string;
+    // Hint ladder (optional). 1st wrong try: tryAgain, no hint. 2nd: `wrong`.
+    // 3rd and after: closerHint. Never the answer.
+    tryAgain?: string;
+    closerHint?: string;
   };
   teach: {
     prompt: string;
@@ -102,4 +127,6 @@ export type Brick = {
     hint: string;
     cardTitle: string;
   };
+  // Turns on the AI nudge at Teach Spark (only with a consented grown-up and AI_ENABLED=on).
+  coach?: CoachCard;
 };
