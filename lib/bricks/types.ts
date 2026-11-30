@@ -127,6 +127,6 @@ export type Brick = {
     hint: string;
     cardTitle: string;
   };
-  // Turns on the AI nudge at Teach Spark (only with a consented grown-up and AI_ENABLED=on).
+  // Turns on Spark's nudge at Teach Spark (with AI_ENABLED=mock).
   coach?: CoachCard;
 };
