@@ -194,6 +194,9 @@ export default function GrownUp({ next }: { next: string }) {
             <label htmlFor="em" style={{ fontWeight: 600, fontSize: 14 }}>Your email</label>
             <input id="em" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com"
               style={{ height: 50, borderRadius: 12, border: "1.5px solid #D4D3CE", padding: "0 14px", fontSize: 16, fontFamily: "inherit", marginTop: -6 }} />
+            <p style={{ margin: "-4px 0 0", fontSize: 13, color: "#57534E", lineHeight: 1.45 }}>
+              We&apos;ll also use this email to send you a short weekly report on your child&apos;s discoveries.
+            </p>
             <label htmlFor="pw" style={{ fontWeight: 600, fontSize: 14 }}>{mode === "signup" ? "Choose a password" : "Password"}</label>
             <input id="pw" type="password" required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={pw} onChange={(e) => setPw(e.target.value)} placeholder="At least 8 characters"
               style={{ height: 50, borderRadius: 12, border: "1.5px solid #D4D3CE", padding: "0 14px", fontSize: 16, fontFamily: "inherit", marginTop: -6 }} />
@@ -246,7 +249,7 @@ export default function GrownUp({ next }: { next: string }) {
             <label className="row" style={{ alignItems: "flex-start", gap: 12, fontSize: 15, lineHeight: 1.5, cursor: "pointer" }}>
               <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ width: 22, height: 22, marginTop: 2, flex: "none" }} />
               <span>
-                I am this child&apos;s parent or guardian. I agree that AI Investigator saves my email address, my child&apos;s nickname and our feedback answers.
+                I am this child&apos;s parent or guardian. I agree that AI Investigator saves my email address, my child&apos;s nickname and our feedback answers, and sends me a short weekly email about what my child explored. I can stop it any time.
                 It is never sold. I can ask for it to be deleted at any time.
               </span>
             </label>
