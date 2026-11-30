@@ -163,9 +163,6 @@ export default function GrownUp({ next }: { next: string }) {
             <p className="serif" style={{ margin: 0, fontWeight: 600, fontSize: 19 }}>
               {mode === "signup" ? "Hi! Create your free parent account" : "Welcome back"}
             </p>
-            <p className="muted" style={{ margin: 0, fontSize: 14, lineHeight: 1.45 }}>
-              {case1Done ? "Your child just found out how apps guess what we like. Log in so they can keep exploring." : "Log in so your child can keep exploring."} Use your own email. Your child only picks a nickname.
-            </p>
             <label htmlFor="em" style={{ fontWeight: 600, fontSize: 14 }}>Your email</label>
             <input id="em" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com"
               style={{ height: 50, borderRadius: 12, border: "1.5px solid #D4D3CE", padding: "0 14px", fontSize: 16, fontFamily: "inherit", marginTop: -6 }} />
