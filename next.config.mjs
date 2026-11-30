@@ -12,6 +12,8 @@ const nextConfig = {
       { source: "/help", destination: "/welcome/help.html" },
       { source: "/mission", destination: "/welcome/mission.html" },
       { source: "/contact", destination: "/welcome/contact.html" },
+      { source: "/parents", destination: "/welcome/parents.html" },
+      { source: "/schools", destination: "/welcome/schools.html" },
     ];
   },
 };
