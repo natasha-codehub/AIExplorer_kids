@@ -1,29 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Aibit, Contours, Doodle, Spark, type DoodleKind } from "./art";
 import { deviceId, log, rememberFamily, rememberSource, rememberWeek } from "@/lib/log";
 import { hasWelcomed, markWelcomed } from "@/lib/progress";
 import { gateEnabled, isUnlocked } from "@/lib/grownup";
 
-const MOVES: { icon: DoodleKind; title: string; sub: string; bg: string }[] = [
-  { icon: "magnifier", title: "Open the case file", sub: "A short story from your own life", bg: "#FFF4CC" },
-  { icon: "telescope", title: "Build a prototype", sub: "Make the AI idea yourself", bg: "#EFE9FF" },
-  { icon: "compass", title: "Test it", sub: "Find where it goes wrong", bg: "#F3FAD9" },
-  { icon: "sparkle", title: "Teach Spark", sub: "Say what you found out", bg: "#FDE8F2" },
+// Screen 2 is a short reel: one big picture at a time, about a second each.
+const SLIDE_MS = 1000;
+const MAP_MS = 1800; // the map slide has a little more to look at
+const MOVES: { icon: DoodleKind; title: string; bg: string; accent: string }[] = [
+  { icon: "magnifier", title: "Open a case file", bg: "#FFF4CC", accent: "#FFBF00" },
+  { icon: "telescope", title: "Build it yourself", bg: "#EFE9FF", accent: "#8B5CF6" },
+  { icon: "compass", title: "Test it. Try to break it.", bg: "#F3FAD9", accent: "#C4E538" },
+  { icon: "sparkle", title: "Teach Spark", bg: "#FDE8F2", accent: "#E83E8C" },
 ];
-
-const WORLDS: [string, string, boolean][] = [
-  ["AI Foundations", "How AI learns from examples. Free to start.", true],
-  ["Prompting", "How to talk to AI", false],
-  ["Creative AI", "How AI makes pictures and music", false],
-  ["AI Agents", "AI that does jobs for you", false],
-];
+const WORLDS = ["Foundations", "Prompting", "Creative AI", "AI Agents"];
+const SLIDES = MOVES.length + 1;
 
 export default function Welcome({ weekParam, from, family, landingSrc = null }: { weekParam: string | null; from: string | null; family: string | null; landingSrc?: string | null }) {
   const router = useRouter();
   const [step, setStep] = useState(0);
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchX = useRef<number | null>(null);
   const [ready, setReady] = useState(false);
   const [gateOn, setGateOn] = useState(false);
 
@@ -49,8 +50,28 @@ export default function Welcome({ weekParam, from, family, landingSrc = null }: 
     })();
   }, [weekParam, from, family, landingSrc, router]);
 
+  // Auto-play the reel on screen 2. Stops if the kid asks for less motion,
+  // pauses for a moment when they tap or swipe.
+  useEffect(() => {
+    if (step !== 1 || paused) return;
+    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setSlide((n) => (n + 1) % SLIDES), slide === SLIDES - 1 ? MAP_MS : SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [step, slide, paused]);
+
+  useEffect(() => {
+    if (!paused) return;
+    const t = setTimeout(() => setPaused(false), 4000);
+    return () => clearTimeout(t);
+  }, [paused, slide]);
+
+  function goTo(n: number) {
+    setPaused(true);
+    setSlide((n + SLIDES) % SLIDES);
+  }
+
   function openMap() {
-    log("welcome_step", { step, target: step < 3 ? "skip" : "map" });
+    log("welcome_step", { step, target: step < 1 ? "skip" : "map", mode: "w2" });
     markWelcomed();
     router.push("/map");
   }
@@ -61,8 +82,8 @@ export default function Welcome({ weekParam, from, family, landingSrc = null }: 
     <div className="screen" style={{ padding: "48px 22px 28px", gap: 18 }}>
       <Contours variant="welcome" />
       <div className="row" style={{ justifyContent: "space-between" }}>
-        <div className="row" style={{ gap: 6 }} aria-label={`Step ${step + 1} of 4`}>
-          {[0, 1, 2, 3].map((i) => (
+        <div className="row" style={{ gap: 6 }} aria-label={`Step ${step + 1} of 2`}>
+          {[0, 1].map((i) => (
             <div key={i} style={{ height: 4, borderRadius: 2, width: i === step ? 28 : 12, background: i <= step ? "#222222" : "#D6D5D0" }} />
           ))}
         </div>
@@ -86,72 +107,74 @@ export default function Welcome({ weekParam, from, family, landingSrc = null }: 
       )}
 
       {step === 1 && (
-        <div key="s1" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <h1 className="pop" style={{ fontSize: 32, lineHeight: 1.15 }}>One mission, four moves</h1>
-          <p className="pop muted" style={{ margin: "0 0 4px" }}>About 20 minutes. No tests. No marks.</p>
-          {MOVES.map((m, i) => (
-            <div key={m.title} className={`card pop d${i + 1} row`} style={{ gap: 14, borderRadius: 18 }}>
-              <div style={{ width: 46, height: 46, flex: "none", borderRadius: "50%", background: m.bg, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Doodle kind={m.icon} size={24} />
-              </div>
-              <div>
-                <div className="serif" style={{ fontWeight: 600, fontSize: 19 }}>{m.title}</div>
-                <div className="muted" style={{ fontSize: 14 }}>{m.sub}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+        <div key="s1" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <h1 className="pop" style={{ fontSize: 32, lineHeight: 1.15 }}>Your adventure</h1>
 
-      {step === 2 && (
-        <div key="s2" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <h1 className="pop" style={{ fontSize: 32, lineHeight: 1.15 }}>A map with four worlds</h1>
-          <p className="pop muted" style={{ margin: "0 0 4px", lineHeight: 1.45 }}>Each world opens up as you explore. Spark changes in every one.</p>
-          <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: 14, paddingLeft: 4 }}>
-            <svg width="40" height="230" viewBox="0 0 40 230" aria-hidden="true" style={{ position: "absolute", left: 4, top: 20 }}>
-              <path d="M20 0 V210" stroke="#222222" strokeWidth="1.8" strokeDasharray="1 9" strokeLinecap="round" fill="none" />
-            </svg>
-            {WORLDS.map(([name, sub, open], i) => (
-              <div key={name} className={`pop d${i + 1} row`} style={{ gap: 14 }}>
-                <div className="num" style={{ background: open ? "#FFBF00" : "#FFFFFF", borderStyle: open ? "solid" : "dashed", borderColor: open ? "#222222" : "#A8A29E", color: open ? "#222222" : "#57534E", fontSize: 15 }}>
-                  0{i + 1}
-                </div>
-                <div style={{ flex: 1, background: "#FFFFFF", border: `1px solid ${open ? "#D4D3CE" : "#E6E5E0"}`, borderRadius: 16, padding: "10px 14px" }}>
-                  <div className="serif" style={{ fontWeight: 600, fontSize: 18, color: open ? "#222222" : "#57534E" }}>{name}</div>
-                  <div className="muted" style={{ fontSize: 13 }}>{sub}</div>
-                </div>
+          <div
+            className="reel"
+            aria-roledescription="carousel"
+            aria-label="What you will do"
+            onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+            onTouchEnd={(e) => {
+              if (touchX.current === null) return;
+              const dx = e.changedTouches[0].clientX - touchX.current;
+              touchX.current = null;
+              if (Math.abs(dx) > 40) goTo(slide + (dx < 0 ? 1 : -1));
+            }}
+          >
+            {slide < MOVES.length ? (
+              <div key={`m${slide}`} className="reel-slide pop" style={{ background: MOVES[slide].bg }}>
+                <div className="reel-step">Move {slide + 1} of 4</div>
+                <div className="float"><Doodle kind={MOVES[slide].icon} accent={MOVES[slide].accent} size={96} /></div>
+                <div className="serif reel-title">{MOVES[slide].title}</div>
               </div>
+            ) : (
+              <div key="map" className="reel-slide pop" style={{ background: "#FFFFFF" }}>
+                <div className="reel-step">The map</div>
+                <div className="serif reel-title" style={{ marginTop: 0 }}>4 worlds to explore</div>
+                <div className="worlds">
+                  <svg className="worlds-path" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M20 10 H280" stroke="#222222" strokeWidth="1.8" strokeDasharray="1 8" strokeLinecap="round" fill="none" />
+                  </svg>
+                  {WORLDS.map((w, i) => (
+                    <div key={w} className={`world pop d${i + 1}`}>
+                      <div className={i === 0 ? "world-dot open" : "world-dot"}>
+                        {i === 0 ? <Doodle kind="flag" accent="#FFBF00" size={22} /> : <Doodle kind="lock" ink="#A8A29E" size={18} />}
+                      </div>
+                      <div className="world-name" style={{ color: i === 0 ? "#222222" : "#78716C" }}>{w}</div>
+                    </div>
+                  ))}
+                </div>
+                <div className="reel-note">World 1 is free. Start there!</div>
+              </div>
+            )}
+          </div>
+
+          <div className="row" style={{ justifyContent: "center", gap: 8 }}>
+            {Array.from({ length: SLIDES }, (_, i) => (
+              <button
+                key={i}
+                aria-label={i < MOVES.length ? `Move ${i + 1}` : "The map"}
+                aria-current={i === slide}
+                onClick={() => goTo(i)}
+                className="reel-dot"
+                style={{ width: i === slide ? 22 : 8, background: i === slide ? "#222222" : "#D6D5D0" }}
+              />
             ))}
           </div>
-        </div>
-      )}
 
-      {step === 3 && (
-        <div key="s3" className="center" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18, paddingTop: 30 }}>
-          <div style={{ position: "relative" }}>
-            <div style={{ position: "absolute", left: -30, top: 6 }}><Doodle kind="sparkle" accent="#8B5CF6" size={20} /></div>
-            <div style={{ position: "absolute", right: -34, top: 40 }}><Doodle kind="flag" accent="#FFBF00" size={26} /></div>
-            <div className="float"><Doodle kind="compass" accent="#FFBF00" size={110} /></div>
-          </div>
-          <h1 className="pop" style={{ fontSize: 34, lineHeight: 1.15 }}>Ready, explorer?</h1>
-          <div className="pop d1 chips" style={{ justifyContent: "center" }}>
-            {["Free to start", "No sign-up", "About 20 min"].map((t) => (
-              <span key={t} style={{ border: "1px solid #D4D3CE", borderRadius: 10, padding: "7px 14px", fontSize: 14, fontWeight: 600 }}>{t}</span>
-            ))}
-          </div>
-          <p className="pop d2 muted" style={{ margin: 0, lineHeight: 1.5, maxWidth: 300 }}>
-            {gateOn
-              ? "Start with case file 01. For case file 02, a grown-up signs in for one minute."
-              : "Your first world is free. Pick a mission on the map and start."}
+          <p className="center muted" style={{ margin: 0, fontSize: 14 }}>
+            Free to start · No sign-up · About 20 min
+            {gateOn && <><br />Case file 02 needs a grown-up to sign in for a minute.</>}
           </p>
         </div>
       )}
 
       <div className="push">
-        {step < 3 ? (
-          <button className="cta" onClick={() => { log("welcome_step", { step }); setStep(step + 1); }}>{step === 0 ? "Show me" : "Next"}</button>
+        {step === 0 ? (
+          <button className="cta" onClick={() => { log("welcome_step", { step, mode: "w2" }); setStep(1); setSlide(0); }}>Show me</button>
         ) : (
-          <button className="cta" onClick={openMap}>Open the map</button>
+          <button className="cta marigold ready-cta" onClick={openMap}>Ready, explorer? Let&apos;s go →</button>
         )}
       </div>
     </div>
