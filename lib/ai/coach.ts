@@ -5,7 +5,6 @@
 // anything that fails, times out or is over a limit gets the brick's fixed line.
 
 import type { Brick, CoachCard } from "@/lib/bricks/types";
-import { callModel, defaultModel, provider, providerKey } from "./llm";
 
 export const PROMPT_VERSION = "coach-v1-2026-11-30";
 export const MAX_TRIES = 2; // nudges per line. After that only the fixed line.
@@ -13,15 +12,10 @@ const MAX_LINE = 300;
 const MAX_WORDS = 45;
 const TIMEOUT_MS = 3000;
 
-// USD per million tokens. Update if the model or prices change.
+// The mock bills nothing. It logs what Claude Haiku 5.5 would have cost (USD per
+// million tokens, Nov 2026), so the cost read-out is ready for a real model later.
 const PRICES: Record<string, { in: number; out: number; cacheRead: number; cacheWrite: number }> = {
-  "claude-haiku-5-5": { in: 0.1, out: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
-  "claude-sonnet-5-5": { in: 2, out: 10, cacheRead: 0.1, cacheWrite: 2.5 },
-  // Mock mode bills nothing, but logs what Haiku 5.5 would have cost.
   "mock-haiku-5-5": { in: 0.1, out: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
-  // Gemini paid-tier list prices. The free tier costs nothing, but Google may use its data.
-  "gemini-2.5-flash-lite": { in: 0.1, out: 0.4, cacheRead: 0.01, cacheWrite: 0 },
-  "gemini-2.5-flash": { in: 0.3, out: 2.5, cacheRead: 0.03, cacheWrite: 0 },
 };
 
 export type Verdict = "got_it" | "partly" | "not_yet" | "off_topic" | "needs_grownup";
@@ -38,26 +32,18 @@ export type CoachResult = {
   latencyMs?: number;
 };
 
-// AI_ENABLED=on (+ the provider's key): the real model.
-// AI_ENABLED=mock: a rule-based stand-in. No key, nothing leaves our server,
-// but the same checks, limits, logs and eval run, so the experience is the same.
-export type AiMode = "off" | "mock" | "live";
+// AI_ENABLED=mock: Spark's coach runs on rules in each brick's coach.mock card.
+// No AI key, no cost, nothing goes to any outside AI company.
+// Anything else (or unset): the fixed lines, exactly as before.
+export type AiMode = "off" | "mock";
 export function aiMode(): AiMode {
-  if (process.env.AI_ENABLED === "on" && providerKey()) return "live";
-  if (process.env.AI_ENABLED === "mock") return "mock";
-  return "off";
+  return process.env.AI_ENABLED === "mock" ? "mock" : "off";
 }
 export function aiEnabled(): boolean {
-  return aiMode() !== "off";
+  return aiMode() === "mock";
 }
 export function aiModel(): string {
-  return aiMode() === "mock" ? "mock-haiku-5-5" : process.env.AI_MODEL || defaultModel();
-}
-// Google's Gemini API terms bar services "directed towards or likely to be accessed by"
-// under-18s, on the free and the paid tier. So Gemini never answers a kid here.
-// It may run only in /api/ai/eval, on made-up test lines.
-export function providerAllowedForKids(): boolean {
-  return aiMode() === "mock" || provider() !== "gemini";
+  return "mock-haiku-5-5";
 }
 
 /* ---------- Input checks (plain code, before any AI call) ---------- */
@@ -92,6 +78,8 @@ export function inputFlags(line: string): string[] {
 }
 
 /* ---------- The prompt ---------- */
+// Not sent anywhere in mock mode. Kept as the coach's written rules (see the PRD),
+// and its length is used to log realistic token counts.
 
 export function systemPrompt(brick: Brick, card: CoachCard): string {
   const samples = card.samples
@@ -218,10 +206,9 @@ export async function coach(
   }
   if (line.split(/\s+/).filter(Boolean).length < 2) return fallback(card, "too_short", inFlags);
   if (tryNo > MAX_TRIES) return fallback(card, "max_tries", inFlags);
-  const mode = model.startsWith("mock") ? "mock" : aiMode();
-  if (mode === "off") return fallback(card, "ai_off", inFlags);
+  if (!model.startsWith("mock") && aiMode() === "off") return fallback(card, "ai_off", inFlags);
 
-  const raw = mode === "mock" ? await mockModel(brick, card, line, tryNo, opts.faults) : await liveModel(brick, card, line, tryNo, model);
+  const raw = await mockModel(brick, card, line, tryNo, opts.faults);
   if ("error" in raw) return { ...fallback(card, raw.error, inFlags), latencyMs: raw.latencyMs, model };
   const usage = { ...raw.usage, costUsd: cost(model, raw.usage) };
   const base = { usage, latencyMs: raw.latencyMs, model };
@@ -243,23 +230,6 @@ export async function coach(
     return { ...fallback(card, outFlags[0], [...inFlags, ...outFlags]), verdict: parsed.verdict, gap: parsed.gap, ...base };
   }
   return { ...parsed, source: "ai", flags: inFlags, ...base };
-}
-
-/* ---------- Live: the provider's model (lib/ai/llm.ts) ---------- */
-
-async function liveModel(brick: Brick, card: CoachCard, line: string, tryNo: number, model: string): Promise<Raw | RawError> {
-  const started = Date.now();
-  const res = await callModel({
-    model,
-    system: systemPrompt(brick, card),
-    user: `Try number: ${tryNo}\n<child_line>\n${line}\n</child_line>`,
-    maxTokens: 150,
-    temperature: 0.4,
-    timeoutMs: TIMEOUT_MS,
-    json: true,
-  });
-  const latencyMs = Date.now() - started;
-  return res.ok ? { text: res.text, usage: res.usage, latencyMs } : { error: res.reason, latencyMs };
 }
 
 /* ---------- Mock: a rule-based stand-in, no key ---------- */
