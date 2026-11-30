@@ -185,21 +185,19 @@ public/fonts/             DM Sans and Fraunces (SIL Open Font License)
 - Footer pages live at `/privacy`, `/help`, `/mission` and `/contact` (static files in `public/welcome/`).
 
 
-## AI coach at Teach Spark (optional, off by default)
+## Spark's coach at Teach Spark (mock mode, no AI key)
 
-At "Teach Spark", a signed-in kid taps **Tell Spark**. Spark reads his one line and gives one warm paragraph. It names what he got right and asks one small question about what is missing. It never says the answer. He can try again (up to 2 nudges) or tap **Exploration Complete** at any time. Spec: "AI Investigator: AI nudge and hint layer (spec v1)".
+At "Teach Spark", the kid taps **Tell Spark**. Spark reads his one line and gives one warm paragraph: it names what he got right and asks one small question about what is missing. It never says the answer. He can try again (up to 2 nudges) or tap **Exploration Complete** at any time. Spec and PRD: "AI Investigator PRD: Spark's one-line coach".
 
-- **Who gets it:** only kids whose grown-up signed in and gave consent (PARENT_LOGIN=on). Case file 01 without a sign-in and every fallback show the brick's fixed line.
-- **Checks:** before the call, emails, phone numbers and links are removed and bad words skip the AI. Worrying words never go to the AI: the kid sees a set "tell a grown-up you trust" line and you get an alert. After the call, a reply that leaks the answer, runs over 45 words, has no question, uses a banned word or asks for personal details is replaced with the fixed line. Over 3 seconds also gets the fixed line.
-- **Limits:** 150 output tokens, 300-character line, 2 nudges per line, AI_DAILY_LIMIT calls per grown-up per day. AI_ENABLED is the kill switch.
-- **Content:** each brick has a `coach` card in its file (key idea, must-have points, give-away words, sample replies, fixed line). The test step has a hint ladder: `tryAgain`, then `wrong`, then `closerHint`.
+Turn it on with `AI_ENABLED=mock` in Vercel. There is no AI model: Spark's reply comes from rules in each brick's `coach.mock` card (keywords per must-have point, a praise line and a question for each). Nothing goes to any outside AI company.
 
-**Try it with no key (mock mode).** Set `AI_ENABLED=mock` in Vercel. Spark's nudge then comes from rules in each brick's `coach.mock` card: keywords per must-have point, a praise line and a question for each. It waits 0.6 to 1.4 seconds like a real call, logs the tokens and cost Haiku would have billed, and goes through the same checks, limits, alerts and eval. Run the eval on it with `/api/ai/eval?key=ADMIN_KEY&mock=on`, and add `&faults=on` to make it time out or leak the answer on purpose and watch the fallbacks catch it. The mock can't read meaning, so it misses clever or messy lines that a model would get. Use it to test the experience, not the quality.
+- **Checks:** phone numbers, emails and links are removed first; bad words get a kind "try again"; worrying words never get coached: the kid sees a "tell a grown-up you trust" line and you get an alert. Every reply is checked for the answer (give-away words), 45 words, one question, banned words and personal questions; a fail shows the brick's fixed line. Over 3 seconds also shows the fixed line.
+- **Limits:** 300-character line, 2 nudges per line, `AI_DAILY_LIMIT` calls per account or device per day. Removing `AI_ENABLED` turns it all off.
+- **Privacy:** the kid's line is saved only for a signed-in grown-up who consented, and cleared after 30 days.
+- **Test it step:** a hint ladder: `tryAgain`, then `wrong`, then `closerHint`. Never the answer.
 
-Set up:
-1. Run `supabase/ai.sql` in Supabase > SQL Editor.
-2. In Vercel add `AI_ENABLED=on` and a key. Claude: `ANTHROPIC_API_KEY` (set a monthly spend limit in the Anthropic console). Gemini (`AI_PROVIDER=gemini`, `GEMINI_API_KEY`) works only in the eval, on made-up lines: Google's terms bar services likely to be used by under-18s, on the free and the paid tier, so the app never sends a kid's line to Gemini.
-3. Run the eval before turning it on for families: `/api/ai/eval?key=ADMIN_KEY&set=air-quality.tuning&judge=on`. Ship only when `pass` is true.
-4. **Before going live, update the privacy page and the consent notice.** Today both say the typed line never leaves the device and that children don't chat with outside AI tools. With the coach on, the typed line goes to the AI provider.
+Set up: run `supabase/ai.sql` in Supabase > SQL Editor, then set `AI_ENABLED=mock` in Vercel and redeploy.
 
-Watch it in Supabase: `ai_daily` (spend, fallbacks, flags, slow replies), `ai_verdicts` (verdict mix by brick), and the review queries at the end of `supabase/ai.sql`. In Mixpanel: `ai_nudge_shown` (attempt, verdict, source) and `hint_shown`.
+Eval: `/api/ai/eval?key=ADMIN_KEY` runs the labelled test set in `/evals` through the same code. Add `&faults=on` to make it time out or leak on purpose and check the fallbacks catch it.
+
+Watch it in Supabase: `ai_daily` (calls, fallbacks, flags, "Huh?" taps, slow replies, would-be cost), `ai_verdicts` (verdict mix by brick). In Mixpanel: `ai_nudge_shown`, `hint_shown`, `ai_nudge_feedback`.
