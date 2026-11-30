@@ -1,26 +1,23 @@
 import { NextResponse } from "next/server";
 import { getBrick } from "@/lib/bricks";
-import { aiMode, coach, fallback, PROMPT_VERSION, providerAllowedForKids, type CoachResult } from "@/lib/ai/coach";
+import { aiMode, coach, fallback, PROMPT_VERSION, type CoachResult } from "@/lib/ai/coach";
 import { isUuid, parentLoginEnabled, rest, userFromRequest } from "@/lib/grownup-server";
 import { supabaseConfig } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-// AI calls per grown-up account (or per device in mock mode) per day.
+// Coach calls per grown-up account (or per device) per day.
 const DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT || 20);
 const DEVICE = /^[A-Za-z0-9_-]{1,40}$/;
 
 // GET: which mode the coach is in, so the screen knows whether to show "Tell Spark".
 //   off  = fixed lines only (as before)
-//   mock = rule-based stand-in, no key, nothing leaves our server, works without sign-in
-//   live = the real model, only for a signed-in grown-up who gave consent
+//   mock = rule-based coach, no AI key, nothing leaves our server, works without sign-in
 export async function GET() {
-  const mode = aiMode();
-  const live = mode === "live" && providerAllowedForKids() && parentLoginEnabled();
-  return NextResponse.json({ mode: mode === "mock" ? "mock" : live ? "live" : "off", needsSignIn: mode !== "mock" });
+  return NextResponse.json({ mode: aiMode() });
 }
 
-// POST { brickId, line, tryNo, childId?, deviceId? } (+ the grown-up's Bearer token in live mode).
+// POST { brickId, line, tryNo, childId?, deviceId? } (+ the grown-up's Bearer token, if signed in).
 export async function POST(req: Request) {
   let b: Record<string, unknown> = {};
   try {
@@ -40,21 +37,19 @@ export async function POST(req: Request) {
 
   if (!brick.coach) return send(fallback(undefined, "no_card"));
   if (mode === "off") return send(fallback(brick.coach, "ai_off"));
-  if (!providerAllowedForKids()) return send(fallback(brick.coach, "provider_not_for_kids"));
 
-  // Consent. Live mode needs a signed-in grown-up with a parents row.
-  // Mock mode runs for everyone, but saves the kid's words only with consent.
+  // Consent: the coach runs for everyone, but the kid's words are saved only
+  // for a signed-in grown-up who gave consent.
   const user = parentLoginEnabled() ? await userFromRequest(req) : null;
   let consented = false;
   if (user) {
     const p = await rest(`parents?id=eq.${user.id}&select=id`);
     consented = p.ok && ((await p.json()) as unknown[]).length > 0;
   }
-  if (mode === "live" && !consented) return send(fallback(brick.coach, "no_consent"));
   const owner = consented && user ? `parent_id=eq.${user.id}` : deviceId ? `device_id=eq.${deviceId}` : null;
   const db = Boolean(supabaseConfig());
 
-  // Daily limit per grown-up (or per device in mock mode).
+  // Daily limit per grown-up (or per device).
   let used = 0;
   if (db && owner) {
     const since = new Date();
