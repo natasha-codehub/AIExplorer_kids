@@ -26,6 +26,7 @@ export default function TestIt({
   const items = brick.prototype.items;
   const [chosen, setChosen] = useState<string | null>(null);
   const [answered, setAnswered] = useState(false);
+  const [wrongTries, setWrongTries] = useState(0);
   const solved = chosen === t.correctId;
   const [minCompared, setMinCompared] = useState(1);
 
@@ -120,6 +121,12 @@ export default function TestIt({
             onClick={() => {
               setChosen(o.id);
               play(o.id === t.correctId ? "right" : "wrong");
+              if (o.id !== t.correctId) {
+                const n = wrongTries + 1;
+                setWrongTries(n);
+                // Hint ladder: try 1 = try again (no hint), try 2 = hint, try 3+ = closer hint.
+                if (t.tryAgain) log("hint_shown", { brickId: brick.id, attempt: n, value: n === 1 ? 0 : n === 2 ? 1 : 2 });
+              }
               if (!answered) {
                 setAnswered(true);
                 onFirstAnswer(o.id, o.id === t.correctId);
@@ -137,7 +144,9 @@ export default function TestIt({
         </div>
       )}
       {chosen && !solved && (
-        <div className="card pop" style={{ borderRadius: 16, padding: "12px 14px", fontSize: 15, lineHeight: 1.4 }}>{t.wrong}</div>
+        <div key={wrongTries} className="card pop" aria-live="polite" style={{ borderRadius: 16, padding: "12px 14px", fontSize: 15, lineHeight: 1.4 }}>
+          {!t.tryAgain ? t.wrong : wrongTries <= 1 ? t.tryAgain : wrongTries === 2 ? t.wrong : t.closerHint ?? t.wrong}
+        </div>
       )}
 
       {solved && (
