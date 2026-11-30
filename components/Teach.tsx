@@ -4,8 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import type { Brick } from "@/lib/bricks/types";
 import { Doodle, DoodleStrip, PinkDoodle, Spark } from "./art";
 import { play } from "@/lib/sfx";
-import { log } from "@/lib/log";
+import { deviceId, log } from "@/lib/log";
 import { Cta, HearIt, MissionHead } from "./ui";
+import { getChild, getToken } from "@/lib/grownup";
+
+type Nudge = { reply: string; verdict: string | null; confidence?: string | null; source: string; callId?: string | null };
+const MAX_TRIES = 2; // same as the server
 
 // Minimal types for the browser speech-to-text API (Chrome, Edge, Safari).
 type Recog = {
@@ -30,11 +34,80 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
   const [micMsg, setMicMsg] = useState<string | null>(null);
   const [usedMic, setUsedMic] = useState(false);
   const recRef = useRef<Recog | null>(null);
+  // Spark's coach: on when this brick has a coach card and AI_ENABLED=mock.
+  // The server still decides (limits, checks) and falls back to a fixed line.
+  const [coachOn, setCoachOn] = useState(false);
+  const [tries, setTries] = useState(0);
+  const [nudge, setNudge] = useState<Nudge | null>(null);
+  const [asking, setAsking] = useState(false);
+  const lastAsked = useRef("");
   const baseRef = useRef("");
   const words = text.trim().split(/\s+/).filter(Boolean).length;
   const heard = words >= 3;
 
   useEffect(() => () => recRef.current?.stop(), []);
+  const [rated, setRated] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!brick.coach) return;
+    (async () => {
+      try {
+        const r = await fetch("/api/ai/nudge", { cache: "no-store" });
+        const { mode } = (await r.json()) as { mode: "off" | "mock" };
+        setCoachOn(mode === "mock");
+      } catch {
+        /* offline: fixed lines, as before */
+      }
+    })();
+  }, [brick.coach]);
+
+  // "Say it another way" (low confidence) leaves him a try; everything else ends after MAX_TRIES.
+  const done = nudge && (nudge.verdict === "got_it" || nudge.source !== "ai" || tries >= MAX_TRIES);
+
+  function rate(helpful: boolean) {
+    if (rated !== null) return;
+    setRated(helpful);
+    log("ai_nudge_feedback", { brickId: brick.id, attempt: tries, choice: helpful ? "helped" : "huh" });
+    if (nudge?.callId) {
+      fetch("/api/ai/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ callId: nudge.callId, helpful }) }).catch(() => {});
+    }
+  }
+
+  async function tellSpark() {
+    recRef.current?.stop();
+    const line = text.trim();
+    // Same line twice in a row: show the last reply again, no new call.
+    if (nudge && line === lastAsked.current) return;
+    const tryNo = tries + 1;
+    setAsking(true);
+    let n: Nudge = { reply: brick.coach?.fallback ?? "Nice work, explorer.", verdict: null, source: "fallback" };
+    try {
+      const token = await getToken();
+      const r = await fetch("/api/ai/nudge", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        body: JSON.stringify({ brickId: brick.id, line, tryNo, childId: getChild()?.id, deviceId: deviceId() }),
+      });
+      if (r.ok) {
+        const j = (await r.json()) as Nudge;
+        if (j.reply) n = j;
+      }
+    } catch {
+      /* offline: keep the fixed line */
+    }
+    lastAsked.current = line;
+    setTries(tryNo);
+    setNudge(n);
+    setRated(null);
+    setAsking(false);
+    play(n.verdict === "got_it" ? "right" : "tap");
+    log("ai_nudge_shown", { brickId: brick.id, attempt: tryNo, choice: n.verdict ?? "none", mode: n.source, target: n.confidence ?? "none" });
+  }
+
+  function complete() {
+    recRef.current?.stop();
+    log("teach_input", { brickId: brick.id, mode: usedMic ? "mic" : "typed", count: words, on: hint, attempt: tries });
+    onFinish(text.trim());
+  }
 
   function toggleMic() {
     if (listening) {
@@ -98,7 +171,7 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
         </div>
         <span className="serif" style={{ fontWeight: 600, fontSize: 23, lineHeight: 1.25 }}>{t.prompt}</span>
         <span className="muted" style={{ fontSize: 15, lineHeight: 1.4 }}>{t.sub}</span>
-        {!hint ? (
+        {coachOn ? null : !hint ? (
           <button onClick={() => setHint(true)} style={{ alignSelf: "flex-start", background: "none", border: 0, padding: "4px 0", fontWeight: 600, fontSize: 15, textDecoration: "underline", cursor: "pointer" }}>
             Need a hint?
           </button>
@@ -117,10 +190,30 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
           <span className="serif" style={{ fontSize: 17 }}>Spark is listening...</span>
         </div>
       )}
-      {heard && !listening && (
+      {heard && !listening && !coachOn && (
         <div className="card mint pop row" style={{ alignItems: "flex-start", borderRadius: 18, padding: "12px 14px", fontSize: 15, lineHeight: 1.4 }}>
           <div style={{ flex: "none", paddingTop: 2 }}><Doodle kind="sparkle" accent="#FFBF00" size={18} /></div>
           <span><b>Spark says:</b> You explained it like a real explorer.</span>
+        </div>
+      )}
+      {coachOn && nudge && !listening && (
+        <div className={`card ${nudge.verdict === "got_it" ? "mint" : ""} pop row`} aria-live="polite" style={{ alignItems: "flex-start", borderRadius: 18, padding: "12px 14px", fontSize: 15, lineHeight: 1.45 }}>
+          <div style={{ flex: "none", paddingTop: 2 }}><Doodle kind="sparkle" accent="#FFBF00" size={18} /></div>
+          <span style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <span><b>Spark says:</b> {nudge.reply}</span>
+            {nudge.source === "ai" && (
+              <span className="row" style={{ gap: 8 }}>
+                {rated === null ? (
+                  <>
+                    <button className="chip" onClick={() => rate(true)} style={{ border: "1px solid #E5E5E0", background: "#fff", borderRadius: 10, padding: "4px 10px", fontSize: 14, cursor: "pointer" }}>That helped</button>
+                    <button className="chip" onClick={() => rate(false)} style={{ border: "1px solid #E5E5E0", background: "#fff", borderRadius: 10, padding: "4px 10px", fontSize: 14, cursor: "pointer" }}>Huh?</button>
+                  </>
+                ) : (
+                  <span className="muted" style={{ fontSize: 13 }}>{rated ? "Thanks, explorer!" : "Thanks. That helps Spark get better."}</span>
+                )}
+              </span>
+            )}
+          </span>
         </div>
       )}
       {micMsg && <div className="note">{micMsg}</div>}
@@ -135,9 +228,21 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
             <Doodle kind="mic" size={22} />
           </button>
         </div>
-        <Cta disabled={!heard} onClick={() => { recRef.current?.stop(); log("teach_input", { brickId: brick.id, mode: usedMic ? "mic" : "typed", count: words, on: hint }); onFinish(text.trim()); }}>
-          Exploration Complete
-        </Cta>
+{!coachOn ? (
+          <Cta disabled={!heard} onClick={complete}>Exploration Complete</Cta>
+        ) : done ? (
+          <Cta onClick={complete}>Exploration Complete</Cta>
+        ) : (
+          <>
+            <Cta disabled={!heard || asking || (!!nudge && text.trim() === lastAsked.current)} onClick={tellSpark}>
+              {asking ? "Spark is thinking..." : nudge ? "Tell Spark again" : "Tell Spark"}
+            </Cta>
+            {/* Never blocks: he can always finish. */}
+            <button onClick={complete} disabled={!heard} style={{ background: "none", border: 0, padding: "6px 0", fontWeight: 600, fontSize: 15, textDecoration: "underline", cursor: "pointer" }}>
+              I&apos;m done. Exploration Complete
+            </button>
+          </>
+        )}
       </div>
     </div>
   );

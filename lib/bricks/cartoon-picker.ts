@@ -95,6 +95,40 @@ const cartoonPicker: Brick = {
     correctId: "few",
     right: "One rating is one example. Too few examples make a bad guess.",
     wrong: "Nice try. Look again: how many shows did Tara rate?",
+    tryAgain: "Good thinking. Every answer tells us something. Try once more.",
+    closerHint: "Count Tara's stars. Then count your best match's stars. Who did your picker get to know better?",
+  },
+
+  coach: {
+    keyIdea: "The app finds people whose ratings look like yours, and suggests what they liked that you haven't seen. With too few ratings, the match is just luck.",
+    mustHave: [
+      "It compares my ratings with other people's ratings",
+      "It finds the person with taste most like mine (matching)",
+      "It suggests what that person liked that I haven't seen",
+    ],
+    giveAway: ["taste like mine", "taste like yours", "people like me", "people like you", "too few examples", "closest match", "best match"],
+    samples: [
+      { kid: "youtube shows what i like", verdict: "partly", reply: "Yes, it learns what you like. Now think about your picker. Whose stars did it look at to choose a show for you?" },
+      { kid: "it finds someone who rates shows like me and shows me their favourite", verdict: "got_it", reply: "You explained the whole picker. You found the pattern YouTube uses. Great detective work!" },
+      { kid: "i dont know", verdict: "not_yet", reply: "That's a fine place to start. Think back to your family's stars. Whose stars looked most like yours?" },
+    ],
+    fallback: "Nice work, explorer. You built a picker today. Say your line to a grown-up, too.",
+    mock: {
+      keywords: [
+        ["rating", "ratings", "rate", "rated", "stars", "star", "compare", "compares", "gave", "what i like", "what i watch", "learns"],
+        ["same", "similar", "like me", "like mine", "match", "taste", "someone who", "person who", "people who", "cousin", "sister", "brother", "family"],
+        ["favourite", "favorite", "haven't seen", "not seen", "new show", "suggest", "recommend", "shows me", "they liked", "they like", "their show"],
+      ],
+      praise: ["Yes, it looks at people's stars.", "Yes, it finds someone a lot like you.", "Yes, it shows you something new."],
+      ask: [
+        "Now think about your picker. Whose stars did it look at?",
+        "Out of your family, who did your picker choose, and why them?",
+        "Once it found that person, how did it choose a show for you?",
+      ],
+      gotIt: "You explained the whole picker. You found the pattern YouTube uses. Great detective work!",
+      offTopic: "Ha, fun thought! For now, back to your picker. How did it choose a show for you?",
+      topicWords: ["youtube", "app", "show", "shows", "cartoon", "cartoons", "video", "videos", "picker", "pick", "watch", "likes", "like"],
+    },
   },
 
   teach: {

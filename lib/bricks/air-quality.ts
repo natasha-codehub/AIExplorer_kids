@@ -88,6 +88,40 @@ const airQuality: Brick = {
     correctId: "few",
     right: "One number is one example. Too few examples make a bad guess.",
     wrong: "Nice try. Look again: how many things did the rushed note write down?",
+    tryAgain: "Good thinking. Every answer tells us something. Try once more.",
+    closerHint: "Count the numbers on the rushed note. Then count them on Tuesday. Which one would you trust more?",
+  },
+
+  coach: {
+    keyIdea: "The app finds past days that look like today, and uses what happened next as its guess. With too few examples, the guess can be bad.",
+    mustHave: [
+      "It looks at past days (it remembers data from before)",
+      "It finds the day most like today (matching)",
+      "It uses what happened after that day as the guess",
+    ],
+    giveAway: ["most like today", "what happened next", "what happened after", "too few examples", "closest match", "past days like today"],
+    samples: [
+      { kid: "it looks at old days", verdict: "partly", reply: "Yes, it remembers old days. Now think about your guesser. Which old day did you pick, and why that one?" },
+      { kid: "it finds a day like today and sees what the air was the next day", verdict: "got_it", reply: "You explained the whole guesser. You found the pattern a weather app uses. Great detective work!" },
+      { kid: "the app is smart", verdict: "not_yet", reply: "It does seem smart! But it can't see the future. When you built your guesser, what did you look at first?" },
+    ],
+    fallback: "Nice work, explorer. You built a guesser today. Say your line to a grown-up, too.",
+    mock: {
+      keywords: [
+        ["old day", "old days", "past", "before", "yesterday", "last week", "remember", "notes", "data", "purane", "previous", "earlier"],
+        ["same", "similar", "like today", "match", "closest", "most like", "looks like", "jaisa", "alike"],
+        ["next day", "after", "tomorrow", "what happened", "agle din", "copies", "following day", "guesses", "same air"],
+      ],
+      praise: ["Yes, it remembers old days.", "Yes, it looks for a day like today.", "Yes, it uses what came after to make a guess."],
+      ask: [
+        "Now think about your guesser. Where did its notes come from?",
+        "Which old day did your guesser pick, and why that one?",
+        "Once you found that day, how did you get tomorrow's guess?",
+      ],
+      gotIt: "You explained the whole guesser. You found the pattern a weather app uses. Great detective work!",
+      offTopic: "Ha, fun thought! For now, back to your guesser. How did it guess tomorrow's air?",
+      topicWords: ["air", "smoke", "wind", "traffic", "weather", "app", "guess", "guesser", "pollution", "forecast", "future", "predict", "satellite", "satellites"],
+    },
   },
 
   teach: {
