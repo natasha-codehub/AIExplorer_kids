@@ -99,6 +99,33 @@ h1,h2,h3,p{margin:0}
 .lpx .sc{opacity:0}.lpx .sc4{opacity:1}
 @media (prefers-reduced-motion:reduce){.lpx .chip{animation:none!important}}
 </style>
+<style>
+.lpc .a{animation-duration:12s}
+@keyframes cs1{0%,22%{opacity:1}25%,100%{opacity:0}}
+@keyframes cs2{0%,24%{opacity:0}27%,47%{opacity:1}50%,100%{opacity:0}}
+@keyframes cs3{0%,49%{opacity:0}52%,72%{opacity:1}75%,100%{opacity:0}}
+@keyframes cs4{0%,74%{opacity:0}77%,97%{opacity:1}100%{opacity:0}}
+@keyframes cc1{0%,22%{background:#80C4E9;color:#071A26;border-color:#80C4E9}25%,100%{background:#17171C;color:#F5F5F7;border-color:#2E2E38}}
+@keyframes cc2{0%,24%,50%,100%{background:#17171C;color:#F5F5F7;border-color:#2E2E38}27%,47%{background:#80C4E9;color:#071A26;border-color:#80C4E9}}
+@keyframes cc3{0%,49%,75%,100%{background:#17171C;color:#F5F5F7;border-color:#2E2E38}52%,72%{background:#80C4E9;color:#071A26;border-color:#80C4E9}}
+@keyframes cc4{0%,74%{background:#17171C;color:#F5F5F7;border-color:#2E2E38}77%,97%{background:#80C4E9;color:#071A26;border-color:#80C4E9}100%{background:#17171C;color:#F5F5F7;border-color:#2E2E38}}
+@keyframes cw1{0%,3%{transform:scaleX(1)}11%,100%{transform:scaleX(0)}}
+@keyframes cw2{0%,11%{transform:scaleX(1)}19%,100%{transform:scaleX(0)}}
+@keyframes cNod{0%,12%,22%,100%{transform:translateY(0)}15%{transform:translateY(-8px)}18%{transform:translateY(0)}20%{transform:translateY(-5px)}}
+@keyframes cHeart{0%,13%{opacity:0;transform:translateY(6px) scale(.4)}17%,22%{opacity:1;transform:none}25%,100%{opacity:0}}
+@keyframes cFly{0%,26%{opacity:1;transform:translate(0,0) scale(1)}34%{opacity:1;transform:translate(-10px,96px) scale(.9)}37%,100%{opacity:0;transform:translate(-10px,96px) scale(.9)}}
+@keyframes cLand{0%,34%{opacity:0}37%,100%{opacity:1}}
+@keyframes cSign{0%,39%{transform:scaleX(1)}45%,100%{transform:scaleX(0)}}
+@keyframes cStamp2{0%,53%{opacity:0;transform:scale(2.4) rotate(-12deg)}57%{opacity:1;transform:scale(.92) rotate(-12deg)}60%,100%{opacity:1;transform:scale(1) rotate(-12deg)}}
+@keyframes cBoing{0%,58%,72%,100%{transform:translateY(0)}61%{transform:translateY(-26px)}64%{transform:translateY(0)}67%{transform:translateY(-14px)}70%{transform:translateY(0)}}
+@keyframes cBurst{0%,57%{opacity:0;transform:translate(0,0) scale(.3)}60%{opacity:1}70%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}
+@keyframes cShare{0%,62%{opacity:0;transform:translateY(10px)}66%,100%{opacity:1;transform:none}}
+@keyframes cCardL{0%,76%{opacity:0;transform:translateX(-30px) rotate(-6deg)}81%,100%{opacity:1;transform:rotate(-6deg)}}
+@keyframes cCardR{0%,79%{opacity:0;transform:translateX(30px) rotate(5deg)}84%,100%{opacity:1;transform:rotate(5deg)}}
+.lpc .sc{opacity:0}.lpc .sc4{opacity:1}
+.lpc .wcover{transform:scaleX(0);transform-origin:right center}
+@media (prefers-reduced-motion:reduce){.lpc .chip{animation:none!important}}
+</style>
 </head>
 <body>
 <div style="font-family:'Nunito Sans',system-ui,sans-serif;color:#F5F5F7;background:#0A0A0C;width:100%;overflow:hidden">
@@ -378,36 +405,88 @@ h1,h2,h3,p{margin:0}
 </svg>
 </div>
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
-<div style="flex:1 1 420px;min-width:0;background:#1E0B3D;border-radius:36px;aspect-ratio:5/4;display:flex;align-items:center;justify-content:center" class="lp">
-<svg viewBox="0 0 400 320" class="lp-svg" role="img" aria-label="A case card fills with the child's own words, a SOLVED stamp lands, and Spark bounces with confetti" style="width:86%;height:auto">
-<defs><radialGradient id="lpSpark" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E3D9FF"/><stop offset=".75" stop-color="#B8A6F2"/><stop offset="1" stop-color="#FF8B75"/></radialGradient></defs>
-<g transform="rotate(-3 180 160)">
-<rect x="50" y="46" width="250" height="220" rx="22" fill="#FFFFFF"/>
-<text x="76" y="86" font-family="Nunito,sans-serif" font-weight="900" font-size="13" letter-spacing="1.5" fill="#7F00FF">CASE FILE 01</text>
-<text x="76" y="112" font-family="Nunito,sans-serif" font-weight="900" font-size="19" fill="#1F1530">How does the app pick?</text>
-<rect x="68" y="130" width="214" height="96" rx="14" fill="#FFF6E9"/>
-<text x="84" y="166" font-family="Caveat,cursive" font-weight="700" font-size="25" fill="#2A1F3D">"It finds people with</text>
-<rect class="a cover" x="80" y="144" width="196" height="30" fill="#FFF6E9" style="animation-name:cType1"/>
-<text x="84" y="200" font-family="Caveat,cursive" font-weight="700" font-size="25" fill="#2A1F3D">taste like mine!"</text>
-<rect class="a cover" x="80" y="178" width="196" height="30" fill="#FFF6E9" style="animation-name:cType2"/>
-<text x="76" y="250" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#8A7DA0">By Rocket_11</text>
-</g>
-<g class="a" style="animation-name:cStamp;transform-origin:center"><rect x="136" y="236" width="128" height="46" rx="10" fill="#FFFFFF" fill-opacity=".85" stroke="#7F00FF" stroke-width="5"/><text x="200" y="268" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="24" letter-spacing="2" fill="#7F00FF">SOLVED</text></g>
-<circle class="a" cx="343" cy="190" r="5" fill="#FF7F3E" style="animation-name:cConf;--x:-60px;--y:-80px;animation-delay:0s"/><circle class="a" cx="343" cy="190" r="4" fill="#80C4E9" style="animation-name:cConf;--x:40px;--y:-90px;animation-delay:0.05s"/><circle class="a" cx="343" cy="190" r="5" fill="#C79BFF" style="animation-name:cConf;--x:70px;--y:-40px;animation-delay:0.1s"/><circle class="a" cx="343" cy="190" r="4" fill="#FFF6E9" style="animation-name:cConf;--x:-80px;--y:-30px;animation-delay:0.08s"/><circle class="a" cx="343" cy="190" r="5" fill="#80C4E9" style="animation-name:cConf;--x:-20px;--y:-110px;animation-delay:0.12s"/><circle class="a" cx="343" cy="190" r="4" fill="#FF7F3E" style="animation-name:cConf;--x:60px;--y:-100px;animation-delay:0.04s"/>
-<g class="a" style="animation-name:cSpark"><g transform="translate(300 150) scale(.86)">
-<ellipse cx="50" cy="93" rx="22" ry="3.5" fill="#000" opacity=".25"/>
-<path d="M53 16 C72 14 86 28 85 48 C84 68 71 82 51 82 C31 82 16 70 16 50 C16 30 33 18 53 16 Z" fill="url(#lpSpark)"/>
-<path d="M37 46 Q41 42 45 46M55 46 Q59 42 63 46" stroke="#222" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-<path d="M43 55 Q50 61 57 55" stroke="#222" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:48px" class="lp lpc">
+<div style="flex:1 1 420px;min-width:0;border-radius:32px;overflow:hidden;box-shadow:0 10px 0 #7F00FF">
+<svg viewBox="0 0 400 320" class="lp-svg" role="img" aria-label="A four-step story. Explain: a child tells Spark in their own words how the app picks videos, and Spark listens. Make: those words fly onto a case card, signed with the child's nickname. Solved: a SOLVED stamp lands, Spark bounces and the card can be shared. Theirs: two children's cards side by side, each in different words." style="width:100%;height:auto;display:block">
+<defs><radialGradient id="cSparkG" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E3D9FF"/><stop offset=".78" stop-color="#B8A6F2"/><stop offset="1" stop-color="#FF8B75"/></radialGradient></defs>
+<rect width="400" height="320" fill="#80C4E9"/>
+<circle cx="340" cy="40" r="70" fill="#A6D6F0"/><circle cx="40" cy="250" r="60" fill="#A6D6F0"/>
+
+<g class="a sc sc1" style="animation-name:cs1">
+<rect x="18" y="16" width="143" height="34" rx="17" fill="#7F00FF"/><text x="34" y="39" font-family="Nunito,sans-serif" font-weight="900" font-size="16" letter-spacing="1" fill="#FFFFFF">1 · EXPLAIN</text>
+<rect x="20" y="70" width="236" height="100" rx="24" fill="#FFFFFF" stroke="#1F1530" stroke-width="3"/><path d="M60 168l-6 26 30-26" fill="#FFFFFF" stroke="#1F1530" stroke-width="3" stroke-linejoin="round"/><path d="M58 166h28" stroke="#FFFFFF" stroke-width="5"/>
+<text x="38" y="112" font-family="Caveat,cursive" font-weight="700" font-size="25" fill="#2A1F3D">"It finds kids who like</text>
+<rect class="a wcover" x="34" y="90" width="216" height="30" fill="#FFFFFF" style="animation-name:cw1"/>
+<text x="38" y="146" font-family="Caveat,cursive" font-weight="700" font-size="25" fill="#2A1F3D">the same shows as me!"</text>
+<rect class="a wcover" x="34" y="124" width="216" height="30" fill="#FFFFFF" style="animation-name:cw2"/>
+<g transform="translate(22 192)"><circle cx="26" cy="26" r="26" fill="#8D5524"/><path d="M0 24c0-18 12-26 26-26 16 0 26 10 26 24-8-7-17-10-28-9-10 1-18 5-24 11z" fill="#1F1530"/><circle cx="18" cy="30" r="3" fill="#1F1530"/><circle cx="34" cy="30" r="3" fill="#1F1530"/><path d="M20 40q6 5 12 0" stroke="#1F1530" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g class="a" style="animation-name:cNod"><g transform="translate(268 110) scale(1.15)">
+<ellipse cx="50" cy="94" rx="24" ry="4" fill="#1F1530" opacity=".18"/>
+<path d="M53 16 C72 14 86 28 85 48 C84 68 71 82 51 82 C31 82 16 70 16 50 C16 30 33 18 53 16 Z" fill="url(#cSparkG)" stroke="#B8A6F2" stroke-width="1.5"/>
+<ellipse cx="34" cy="30" rx="9" ry="5" fill="#FFFFFF" opacity=".85" transform="rotate(-25 34 30)"/>
+<path d="M37 46 Q41 42 45 46M55 46 Q59 42 63 46" stroke="#222" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+<path d="M42 55 Q50 63 58 55" stroke="#222" stroke-width="2.8" fill="none" stroke-linecap="round"/>
 </g></g>
+<g class="a" style="animation-name:cHeart;transform-origin:center"><path d="M330 92c-5-9-18-6-16 4 2 7 16 15 16 15s14-8 16-15c2-10-11-13-16-4z" fill="#E5484D"/></g>
+<text x="326" y="250" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#1F1530">Spark is listening</text>
+<rect x="0" y="262" width="400" height="58" fill="#1F1530"/><text x="200" y="298" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#FFF6E9">Explain it in your own words</text>
+</g>
+
+<g class="a sc sc2" style="animation-name:cs2">
+<rect x="18" y="16" width="104" height="34" rx="17" fill="#FF7F3E"/><text x="34" y="39" font-family="Nunito,sans-serif" font-weight="900" font-size="16" letter-spacing="1" fill="#1F0C02">2 · MAKE</text>
+<g class="a" style="animation-name:cFly"><rect x="150" y="18" width="232" height="48" rx="18" fill="#FFFFFF" stroke="#1F1530" stroke-width="2.5"/><text x="166" y="49" font-family="Caveat,cursive" font-weight="700" font-size="20" fill="#2A1F3D">"It finds kids who like...</text></g>
+<g transform="rotate(-3 200 165)"><rect x="70" y="64" width="260" height="186" rx="20" fill="#FFFFFF" stroke="#1F1530" stroke-width="3"/>
+<text x="92" y="94" font-family="Nunito,sans-serif" font-weight="900" font-size="12" letter-spacing="1.5" fill="#7F00FF">CASE FILE 01</text>
+<text x="92" y="120" font-family="Nunito,sans-serif" font-weight="900" font-size="18" fill="#1F1530">How does the app pick?</text>
+<rect x="86" y="132" width="228" height="76" rx="14" fill="#FFF6E9"/>
+<g class="a" style="animation-name:cLand"><text x="100" y="164" font-family="Caveat,cursive" font-weight="700" font-size="23" fill="#2A1F3D">"It finds kids who like</text><text x="100" y="192" font-family="Caveat,cursive" font-weight="700" font-size="23" fill="#2A1F3D">the same shows as me!"</text></g>
+<text x="92" y="234" font-family="Caveat,cursive" font-weight="700" font-size="22" fill="#7F00FF">By Rocket_11</text>
+<rect class="a wcover" x="88" y="214" width="140" height="28" fill="#FFFFFF" style="animation-name:cSign"/></g>
+<rect x="0" y="262" width="400" height="58" fill="#1F1530"/><text x="200" y="298" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#FFF6E9">Turn it into your case card</text>
+</g>
+
+<g class="a sc sc3" style="animation-name:cs3">
+<rect x="18" y="16" width="130" height="34" rx="17" fill="#2BB673"/><text x="34" y="39" font-family="Nunito,sans-serif" font-weight="900" font-size="16" letter-spacing="1" fill="#062B18">3 · SOLVED</text>
+<g transform="rotate(-3 170 165)"><rect x="24" y="64" width="250" height="186" rx="20" fill="#FFFFFF" stroke="#1F1530" stroke-width="3"/>
+<text x="44" y="94" font-family="Nunito,sans-serif" font-weight="900" font-size="12" letter-spacing="1.5" fill="#7F00FF">CASE FILE 01</text>
+<text x="44" y="120" font-family="Nunito,sans-serif" font-weight="900" font-size="17" fill="#1F1530">How does the app pick?</text>
+<rect x="38" y="132" width="222" height="76" rx="14" fill="#FFF6E9"/>
+<text x="50" y="164" font-family="Caveat,cursive" font-weight="700" font-size="22" fill="#2A1F3D">"It finds kids who like</text><text x="50" y="192" font-family="Caveat,cursive" font-weight="700" font-size="22" fill="#2A1F3D">the same shows as me!"</text>
+<text x="44" y="234" font-family="Caveat,cursive" font-weight="700" font-size="22" fill="#7F00FF">By Rocket_11</text></g>
+<g class="a" style="animation-name:cStamp2;transform-origin:center"><rect x="170" y="206" width="106" height="42" rx="10" fill="#FFFFFF" fill-opacity=".92" stroke="#2BB673" stroke-width="5"/><text x="223" y="235" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" letter-spacing="2" fill="#178A52">SOLVED</text></g>
+<circle class="a" cx="300" cy="160" r="6" fill="#FF7F3E" style="animation-name:cBurst;--x:-70px;--y:-70px"/><circle class="a" cx="300" cy="160" r="5" fill="#7F00FF" style="animation-name:cBurst;--x:50px;--y:-80px"/><circle class="a" cx="300" cy="160" r="6" fill="#FFF6E9" style="animation-name:cBurst;--x:80px;--y:-20px"/><circle class="a" cx="300" cy="160" r="5" fill="#FF7F3E" style="animation-name:cBurst;--x:-90px;--y:-10px"/><circle class="a" cx="300" cy="160" r="6" fill="#7F00FF" style="animation-name:cBurst;--x:-30px;--y:-100px"/><circle class="a" cx="300" cy="160" r="5" fill="#FFF6E9" style="animation-name:cBurst;--x:70px;--y:-90px"/>
+<g class="a" style="animation-name:cBoing"><g transform="translate(268 112) scale(1.1)">
+<ellipse cx="50" cy="94" rx="24" ry="4" fill="#1F1530" opacity=".18"/>
+<path d="M53 16 C72 14 86 28 85 48 C84 68 71 82 51 82 C31 82 16 70 16 50 C16 30 33 18 53 16 Z" fill="url(#cSparkG)" stroke="#B8A6F2" stroke-width="1.5"/>
+<ellipse cx="34" cy="30" rx="9" ry="5" fill="#FFFFFF" opacity=".85" transform="rotate(-25 34 30)"/>
+<path d="M37 46 Q41 42 45 46M55 46 Q59 42 63 46" stroke="#222" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+<path d="M42 55 Q50 63 58 55" stroke="#222" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+</g></g>
+<g class="a" style="animation-name:cShare"><rect x="286" y="70" width="100" height="36" rx="18" fill="#7F00FF"/><path d="M302 92l8-8m0 0h-6m6 0v6" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="93" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#FFFFFF">Share</text></g>
+<rect x="0" y="262" width="400" height="58" fill="#1F1530"/><text x="200" y="298" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#FFF6E9">Proof they figured it out</text>
+</g>
+
+<g class="a sc sc4" style="animation-name:cs4">
+<rect x="18" y="16" width="130" height="34" rx="17" fill="#FFF6E9"/><text x="34" y="39" font-family="Nunito,sans-serif" font-weight="900" font-size="16" letter-spacing="1" fill="#1F1530">4 · THEIRS</text>
+<g class="a" style="animation-name:cCardL;transform-origin:center"><rect x="18" y="72" width="178" height="162" rx="16" fill="#FFFFFF" stroke="#1F1530" stroke-width="2.5"/>
+<text x="32" y="96" font-family="Nunito,sans-serif" font-weight="900" font-size="11" letter-spacing="1.2" fill="#7F00FF">CASE FILE 01</text>
+<text x="32" y="124" font-family="Caveat,cursive" font-weight="700" font-size="20" fill="#2A1F3D">"It finds kids who</text>
+<text x="32" y="146" font-family="Caveat,cursive" font-weight="700" font-size="20" fill="#2A1F3D">like the same shows!"</text>
+<text x="32" y="222" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#8A7DA0">By Rocket_11</text></g>
+<g class="a" style="animation-name:cCardR;transform-origin:center"><rect x="204" y="72" width="178" height="162" rx="16" fill="#FFFFFF" stroke="#1F1530" stroke-width="2.5"/>
+<text x="218" y="96" font-family="Nunito,sans-serif" font-weight="900" font-size="11" letter-spacing="1.2" fill="#7F00FF">CASE FILE 01</text>
+<text x="218" y="124" font-family="Caveat,cursive" font-weight="700" font-size="20" fill="#2A1F3D">"It remembers what</text>
+<text x="218" y="146" font-family="Caveat,cursive" font-weight="700" font-size="20" fill="#2A1F3D">I watched before"</text>
+<text x="218" y="222" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#8A7DA0">By Mira_10</text></g>
+<rect x="0" y="262" width="400" height="58" fill="#1F1530"/><text x="200" y="298" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#FFF6E9">Same case. Their own words.</text>
+</g>
 </svg>
 </div>
 <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
 <span style="font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(44px,5vw,64px);color:#C79BFF;letter-spacing:-.03em">Create.</span>
 <h3 style="font-family:Nunito,sans-serif;font-weight:800;font-size:26px;line-height:1.25">Make something that's theirs.</h3>
-<p style="font-size:18px;line-height:1.6;color:#A1A1AA">They explain what they found to Spark, the app's little learner, and finish with a case card in their own words. Proof they didn't just watch. They figured it out.</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span style="background:#7F00FF;color:#FFFFFF;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px">Their words, their card</span></div>
+<p style="font-size:18px;line-height:1.6;color:#A1A1AA">They explain what they found to Spark in their own words, then turn it into a case card they can keep and share. Every child's card is different. Proof they didn't just watch. They figured it out.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span class="a chip" style="border:1px solid #2E2E38;background:#17171C;color:#F5F5F7;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;animation-name:cc1">1 · Explain</span><span class="a chip" style="border:1px solid #2E2E38;background:#17171C;color:#F5F5F7;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;animation-name:cc2">2 · Make</span><span class="a chip" style="border:1px solid #2E2E38;background:#17171C;color:#F5F5F7;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;animation-name:cc3">3 · Solved</span><span class="a chip" style="border:1px solid #2E2E38;background:#17171C;color:#F5F5F7;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;animation-name:cc4">4 · Theirs</span></div>
 </div>
 </div>
 </div>
