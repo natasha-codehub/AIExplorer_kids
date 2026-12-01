@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 const EVENTS = new Set([
   "welcome_step", "map_view", "mission_tap", "brick_started", "screen_time", "first_guess", "listen_story", "play_story_video",
-  "hear_tap", "rating_done", "family_mode", "fave_pick", "count_tap", "match_pick", "fail_answer", "fix_rule",
+  "hear_tap", "rating_done", "family_mode", "fave_pick", "count_tap", "match_pick", "tie_shown", "tie_choice", "fail_answer", "fix_rule",
   "teach_input", "brick_finished", "share_click", "sound_toggle",
   // Landing page (/welcome)
   "landing_page_viewed", "section_viewed", "page_scrolled", "explore_clicked", "whatsapp_clicked",

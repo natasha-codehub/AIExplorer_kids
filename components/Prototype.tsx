@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Brick, FamilyPrototype, Item, PresetPrototype, Row } from "@/lib/bricks/types";
 import { compare, smallestTotal, type Comparison, type Vec } from "@/lib/picker";
 import type { BuildResult } from "./BrickPlayer";
@@ -42,6 +42,8 @@ function FamilyFlow({ b, brickId, onDone }: { b: FamilyPrototype; brickId: strin
   const [people, setPeople] = useState<Row[]>([]);
   const [name, setName] = useState("");
   const [draft, setDraft] = useState<Vec>({});
+  // Back from a tie to change his own ratings: Done returns straight to the table.
+  const [fixing, setFixing] = useState(false);
 
   const answered = (v: Vec) => b.items.every((it) => v[it.id] !== undefined);
   const meRated = b.items.filter((it) => typeof me[it.id] === "number").length;
@@ -82,7 +84,7 @@ function FamilyFlow({ b, brickId, onDone }: { b: FamilyPrototype; brickId: strin
           <RateList items={b.items} values={me} onChange={setMe} notSeen={b.notSeenLabel} />
         </div>
         {answered(me) && meRated < 2 && <div className="note">Rate at least 2 shows with stars.</div>}
-        <Cta push disabled={!meReady} onClick={() => { log("rating_done", { brickId, rated: meRated, notSeen: b.items.length - meRated }); setStep({ k: "family" }); }}>Done</Cta>
+        <Cta push disabled={!meReady} onClick={() => { log("rating_done", { brickId, rated: meRated, notSeen: b.items.length - meRated }); if (fixing) { setFixing(false); setStep({ k: "table" }); } else setStep({ k: "family" }); }}>Done</Cta>
       </div>
     );
   }
@@ -148,6 +150,12 @@ function FamilyFlow({ b, brickId, onDone }: { b: FamilyPrototype; brickId: strin
           push
           disabled={!answered(draft)}
           onClick={() => {
+            if (fixing) {
+              setPeople((ps) => ps.map((p, i) => (i === step.n ? { ...p, values: { ...draft } as Row["values"] } : p)));
+              setFixing(false);
+              setStep({ k: "table" });
+              return;
+            }
             setPeople((ps) => [...ps, { id: `p${step.n}`, label: name, initial: name[0], color: COLORS[step.n % COLORS.length], values: { ...draft } as Row["values"] }]);
             setStep({ k: "fave", n: step.n });
           }}
@@ -209,6 +217,16 @@ function FamilyFlow({ b, brickId, onDone }: { b: FamilyPrototype; brickId: strin
       me={me}
       rows={people}
       onDone={onDone}
+      onChangeRatings={(idx, same) => {
+        setFixing(true);
+        if (same) {
+          // They gave identical stars: only one of them changing a rating can split them.
+          const n = idx[idx.length - 1];
+          setName(people[n].label);
+          setDraft({ ...people[n].values });
+          setStep({ k: "rate", n });
+        } else setStep({ k: "me" });
+      }}
       recommend={(match, all, comps, meVec) => {
         // 1. The match's top show from the list that the kid hasn't seen (3+ stars).
         // 2. Otherwise the match's "one more show I love" (not on the list).
@@ -274,6 +292,7 @@ function MatchStep({
   rows,
   onDone,
   recommend,
+  onChangeRatings,
 }: {
   brickId: string;
   p: FamilyPrototype | PresetPrototype;
@@ -281,6 +300,7 @@ function MatchStep({
   rows: Row[];
   onDone: (r: BuildResult) => void;
   recommend: (match: Row, all: Row[], comps: Comparison[], me: Vec) => Rec;
+  onChangeRatings?: (tied: number[], same: boolean) => void;
 }) {
   const [revealed, setRevealed] = useState(false);
   const [counted, setCounted] = useState(0); // rows whose DIFF has been counted so far
@@ -290,11 +310,27 @@ function MatchStep({
   const [attempts, setAttempts] = useState(0);
   const comps = useMemo(() => rows.map((r) => compare(me, r.values, p.items)), [rows, me, p.items]);
   const min = smallestTotal(comps);
+  // Two or more rows share the smallest DIFF: the picker can't tell them apart.
+  const tied = rows.map((_, i) => i).filter((i) => comps[i].compared > 0 && comps[i].total === min);
+  const tie = tied.length >= 2;
+  const tiedNames = tied.map((i) => rows[i].label).reduce((acc, n, i, a) => (i === 0 ? n : i === a.length - 1 ? `${acc} and ${n}` : `${acc}, ${n}`), "");
+  const [tieOk, setTieOk] = useState(false);
+  const key = (v: Vec) => p.items.map((it) => (typeof v[it.id] === "number" ? v[it.id] : "-")).join(",");
+  const sameStars = tie && tied.every((i) => key(rows[i].values) === key(rows[tied[0]].values));
+  const fixer = sameStars ? rows[tied[tied.length - 1]].label : null;
+  const tieLogged = useRef(false);
   const rec = match !== null ? recommend(rows[match], rows, comps, me) : null;
   const cols = `86px repeat(${p.items.length}, minmax(0, 1fr)) 44px`;
   const cell = (v: number | null | undefined) => (typeof v === "number" ? v : "-");
   const mine = p.meLabel === "You" ? "yours" : "today";
   const doneCounting = revealed && counted >= rows.length;
+
+  useEffect(() => {
+    if (doneCounting && tie && !tieLogged.current) {
+      tieLogged.current = true;
+      log("tie_shown", { brickId, count: tied.length, value: min });
+    }
+  }, [doneCounting, tie, tied.length, min, brickId]);
 
   // Count the rows one by one, with a tick, so kids see the numbers appear.
   useEffect(() => {
@@ -373,7 +409,25 @@ function MatchStep({
       {revealed && !doneCounting && (
         <p className="serif pop center" style={{ margin: 0, fontSize: 17 }}>Counting the gaps…</p>
       )}
-      {doneCounting && match === null && (
+      {doneCounting && match === null && tie && !tieOk && (
+        <div className="note pop" role="status" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <span className="serif" style={{ fontWeight: 600, fontSize: 20 }}>It&apos;s a tie!</span>
+          <span style={{ lineHeight: 1.45 }}>
+            {tiedNames} {tied.length === 2 ? "both have" : "all have"} a DIFF of {min}. Your picker can&apos;t tell who is more like {vsMe}.
+          </span>
+          {sameStars && <span style={{ lineHeight: 1.45 }}>They gave exactly the same stars, so nothing you change can split them.</span>}
+          <span style={{ lineHeight: 1.45, fontWeight: 600 }}>Real apps fix this with more ratings that are different from each other.</span>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {onChangeRatings && (
+              <Cta onClick={() => { log("tie_choice", { brickId, choice: sameStars ? "change_family" : "change_mine", count: tied.length }); onChangeRatings(tied, sameStars); }}>
+                {fixer ? `Ask ${fixer} to change a rating` : "Change one of my ratings"}
+              </Cta>
+            )}
+            <Cta className="outline" onClick={() => { log("tie_choice", { brickId, choice: "pick_anyway", count: tied.length }); setTieOk(true); }}>Pick one anyway</Cta>
+          </div>
+        </div>
+      )}
+      {doneCounting && match === null && (!tie || tieOk) && (
         <div className="card lilac pop" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div className="doodle-row">
             <span className="label" style={{ color: "#5B33C9" }}>STEP 2 OF 2 · PICK</span>
@@ -434,6 +488,11 @@ function MatchStep({
             <span className="serif" style={{ fontWeight: 600, fontSize: 22 }}>{rec.title}</span>
             <span style={{ fontSize: 15, lineHeight: 1.4 }}>{rec.why}</span>
           </div>
+          {tie && match !== null && tied.includes(match) && (
+            <div className="note pop" style={{ fontSize: 14 }}>
+              Your picker had to guess between {tiedNames}, so this pick is a coin toss.
+            </div>
+          )}
           <div className="card lilac pop d1 row" style={{ alignItems: "flex-start", borderRadius: 16, padding: "12px 14px", fontSize: 15, lineHeight: 1.4 }}>
             <div style={{ flex: "none", paddingTop: 2 }}><Doodle kind="sparkle" accent="#8B5CF6" size={18} /></div>
             <span><b>{p.patternBold}</b> {p.patternLine}</span>

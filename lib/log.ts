@@ -19,6 +19,8 @@ export type EventName =
   | "fave_pick"
   | "count_tap"
   | "match_pick"
+  | "tie_shown"
+  | "tie_choice"
   | "fail_answer"
   | "fix_rule"
   | "teach_input"
