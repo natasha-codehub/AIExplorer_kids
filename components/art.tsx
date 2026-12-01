@@ -2,8 +2,18 @@
 
 import { useId } from "react";
 
+// Hover (or tap) Aibit or Spark anywhere in the app and they say hello.
+function Hello({ tip, children }: { tip: string; children: React.ReactNode }) {
+  return (
+    <span className="buddy" data-tip={tip}>
+      {children}
+    </span>
+  );
+}
+
 export function Aibit({ size = 120 }: { size?: number }) {
   return (
+    <Hello tip="Hi, I'm Aibit!">
     <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label="Aibit, a friendly orange brick">
       <rect x="24" y="8" width="18" height="16" rx="5" fill="#E0A200" />
       <rect x="58" y="8" width="18" height="16" rx="5" fill="#E0A200" />
@@ -16,6 +26,7 @@ export function Aibit({ size = 120 }: { size?: number }) {
       <circle cx="78" cy="64" r="6" fill="#FF5C8A" opacity="0.45" />
       <path d="M38 66 Q50 78 62 66" stroke="#172033" strokeWidth="4.5" fill="none" strokeLinecap="round" />
     </svg>
+    </Hello>
   );
 }
 
@@ -35,6 +46,7 @@ export function Spark({ stage = 1, mood, size = 58 }: { stage?: 0 | 1 | 2 | 3; m
   const names = ["a tiny spark", "a glowing blob", "a heart-shaped blob", "a fully grown explorer"];
   const ink = { stroke: "#222222", strokeWidth: 2.6, fill: "none", strokeLinecap: "round" as const };
   return (
+    <Hello tip="Hi, I'm Spark!">
     <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={`Spark, ${names[stage]}`}>
       <defs>
         <radialGradient id={`p${uid}`} cx="38%" cy="32%" r="78%">
@@ -105,6 +117,7 @@ export function Spark({ stage = 1, mood, size = 58 }: { stage?: 0 | 1 | 2 | 3; m
         </g>
       )}
     </svg>
+    </Hello>
   );
 }
 

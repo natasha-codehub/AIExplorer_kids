@@ -247,7 +247,7 @@ function RateList({ items, values, onChange, notSeen }: { items: Item[]; values:
                 return (
                   <button key={n} className="star" role="radio" aria-checked={v === n} aria-label={`${n} star${n > 1 ? "s" : ""}`} onClick={() => { play("slide"); onChange({ ...values, [it.id]: n }); }}>
                     <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 3.4 L14.5 9.1 L20.4 9.5 L15.9 13.3 L17.4 19.4 L12.1 16 L6.5 19.2 L8.3 13.1 L3.7 9.3 L9.6 9 Z" fill={on ? "#FFBF00" : "none"} stroke={on ? "#C99600" : "#B9B0A0"} strokeWidth="1.4" strokeLinejoin="round" />
+                      <path d="M12 3.4 L14.5 9.1 L20.4 9.5 L15.9 13.3 L17.4 19.4 L12.1 16 L6.5 19.2 L8.3 13.1 L3.7 9.3 L9.6 9 Z" fill={on ? "#FFBF00" : "none"} stroke={on ? "#222222" : "#B9B0A0"} strokeWidth="1.4" strokeLinejoin="round" />
                     </svg>
                   </button>
                 );

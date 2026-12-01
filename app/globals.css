@@ -283,3 +283,23 @@ button.trow:hover { background: rgba(255,255,255,0.6); }
 .stepbar .done span { color: var(--ink); }
 .stepbar .now .seg { background: var(--violet); }
 .stepbar .now span { color: var(--violet-ink); font-weight: 800; }
+
+/* Aibit and Spark say hello on hover or tap */
+.buddy { position: relative; display: inline-block; line-height: 0; }
+.buddy::after { content: attr(data-tip); position: absolute; left: 50%; top: calc(100% + 6px); transform: translate(-50%, 4px); background: var(--ink); color: var(--white); font: 700 13px/1.2 var(--sans); white-space: nowrap; padding: 6px 10px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .15s ease, transform .15s ease; z-index: 20; }
+.buddy:hover::after, .buddy:active::after { opacity: 1; transform: translate(-50%, 0); }
+
+/* Case screens: anything that lights up when tapped gets a border in one of the
+   app's four colours (marigold, violet, pink, chartreuse). Fills stay as they are. */
+.chip.on { border: 2px solid var(--violet); }
+.choice.right { border: 2px solid var(--chartreuse); box-shadow: none; }
+.choice.wrong { border: 2px solid var(--pink); }
+.trow.best { box-shadow: inset 0 0 0 2px var(--chartreuse); }
+.trow.wrong { box-shadow: inset 0 0 0 2px var(--pink); }
+.trow.counting { box-shadow: inset 0 0 0 2px var(--marigold); }
+.card.mint { border: 2px solid var(--chartreuse); }
+.card.coral { border: 2px solid var(--pink); }
+.note.pop { border: 2px solid var(--marigold); }
+.iconbtn.live { box-shadow: inset 0 0 0 2px var(--pink); }
+.hearbtn.live { border: 2px solid var(--pink); }
+.bubble.spark.mint { border: 2px solid var(--chartreuse); }
