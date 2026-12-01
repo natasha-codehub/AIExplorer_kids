@@ -29,6 +29,8 @@ function SoundToggle() {
   );
 }
 
+const STEPS = ["Guess", "Build", "Break", "Explain"];
+
 export function MissionHead({ title, step, right }: { title: string; step: number; right?: React.ReactNode }) {
   return (
     <>
@@ -36,14 +38,21 @@ export function MissionHead({ title, step, right }: { title: string; step: numbe
         <Link href="/map" onClick={stopSpeaking}>← Map</Link>
         <span className="kicker">{title}</span>
         <span className="row" style={{ gap: 6 }}>
-          <span className="count">{right ?? `${step} of 4`}</span>
+          {right ? <span className="count">{right}</span> : <span className="count">Step {step} of 4</span>}
           <SoundToggle />
         </span>
       </div>
-      <div className="bars" aria-hidden="true">
-        {[1, 2, 3, 4].map((n) => (
-          <div key={n} className={n <= step ? "on" : ""} />
-        ))}
+      {/* The whole case at a glance: four moves, where you are, how many are left. */}
+      <div className="stepbar" aria-label={`Step ${step} of 4: ${STEPS[step - 1]}`} role="img">
+        {STEPS.map((name, i) => {
+          const n = i + 1;
+          return (
+            <div key={name} className={`st ${n < step ? "done" : n === step ? "now" : ""}`}>
+              <div className="seg" />
+              <span>{name}</span>
+            </div>
+          );
+        })}
       </div>
     </>
   );

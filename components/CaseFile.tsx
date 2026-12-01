@@ -86,9 +86,7 @@ export default function CaseFile({ brick, onDone }: { brick: Brick; onDone: () =
             <button onClick={go} style={{ background: "none", border: 0, fontSize: 15, fontWeight: 600, color: "#57534E", cursor: "pointer", padding: "8px 0" }}>
               Skip
             </button>
-          ) : (
-            "1 of 4"
-          )
+          ) : undefined
         }
       />
       <SparkSays>{c.sparkLine}</SparkSays>

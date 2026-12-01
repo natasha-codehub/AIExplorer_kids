@@ -18,6 +18,7 @@ const MOVES: { icon: DoodleKind; title: string; bg: string; accent: string }[] =
 ];
 const WORLDS = ["Foundations", "Prompting", "Creative AI", "AI Agents"];
 const SLIDES = MOVES.length + 1;
+const SHOW_WELCOME = false;
 
 export default function Welcome({ weekParam, from, family, landingSrc = null }: { weekParam: string | null; from: string | null; family: string | null; landingSrc?: string | null }) {
   const router = useRouter();
@@ -37,16 +38,14 @@ export default function Welcome({ weekParam, from, family, landingSrc = null }: 
     (async () => {
       // From the landing page: always meet Aibit and Spark again,
       // unless a grown-up has already signed in on this phone.
+      // The two welcome screens are switched off for now: everyone lands on the
+      // map, where "Start here" points at case file 01. (Kept below to bring back.)
       if (landingSrc) {
         const signedIn = await isUnlocked();
         log("app_opened", { target: landingSrc, on: signedIn });
-        if (signedIn) router.replace("/map");
-        else setReady(true);
-        return;
       }
-      // Other links: kids who have already met Aibit go straight to the map.
-      if (hasWelcomed()) router.replace("/map");
-      else setReady(true);
+      if (SHOW_WELCOME && !landingSrc && !hasWelcomed()) setReady(true);
+      else router.replace("/map");
     })();
   }, [weekParam, from, family, landingSrc, router]);
 
