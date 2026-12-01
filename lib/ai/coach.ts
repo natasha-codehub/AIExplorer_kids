@@ -196,11 +196,15 @@ export async function coach(
   rawLine: unknown,
   tryNo: number,
   model = aiModel(),
-  opts: { faults?: boolean; evalRun?: boolean } = {}
+  opts: { faults?: boolean; evalRun?: boolean; context?: unknown } = {}
 ): Promise<CoachResult> {
   const card = brick.coach;
   if (!card) return fallback(card, "no_card");
+  // line = what he just said. context = his earlier on-topic answers in this
+  // Teach step. Every check runs on the new line alone; context only adds to
+  // what he has already explained.
   const line = cleanLine(rawLine);
+  const context = typeof opts.context === "string" ? cleanLine(opts.context) : "";
   const inFlags = inputFlags(line);
 
   // Worrying words: a person, not the AI, handles this.
@@ -208,13 +212,19 @@ export async function coach(
     return { verdict: "needs_grownup", reply: SAFETY_LINE, gap: null, source: "safety", reason: "worry", flags: inFlags };
   }
   if (inFlags.includes("bad_word")) {
-    return { ...fallback(card, "bad_word", inFlags), reply: "Let's keep it kind, explorer. Try your line again?" };
+    const last = tryNo >= MAX_TRIES;
+    return {
+      ...fallback(card, "bad_word", inFlags),
+      reply: last
+        ? `Let's keep it kind, explorer. Tap Exploration Complete, then explain your ${card.rules?.thing ?? "build"} to a grown-up.`
+        : "Let's keep it kind, explorer. Try your line again?",
+    };
   }
   if (line.split(/\s+/).filter(Boolean).length < 2) return fallback(card, "too_short", inFlags);
   if (tryNo > MAX_TRIES) return fallback(card, "max_tries", inFlags);
   if (!opts.evalRun && aiMode() === "off") return fallback(card, "ai_off", inFlags);
 
-  const raw = await sparkEngine(brick, card, line, tryNo, opts.faults);
+  const raw = await sparkEngine(brick, card, line, tryNo, opts.faults, context);
   if ("error" in raw) return { ...fallback(card, raw.error, inFlags), latencyMs: raw.latencyMs, model };
   const usage = { ...raw.usage, costUsd: cost(model, raw.usage) };
   const base = { usage, latencyMs: raw.latencyMs, model };
@@ -246,7 +256,13 @@ const UNSURE_MARKERS = ["um", "uh", "hmm", "hai", "kya", "jo", "nahi", "ka", "ki
 const hasWord = (l: string, w: string) => new RegExp(`(^|[^a-z])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z])`).test(l);
 const engineCache = new Map<string, number>(); // brick id -> last call time, to log cache hits like a hosted model
 
-async function sparkEngine(brick: Brick, card: CoachCard, line: string, tryNo: number, faults?: boolean): Promise<Raw | RawError> {
+// Not about the case at all: boredom, homework, games, "do it for me".
+const DISENGAGE = [
+  "bored", "boring", "homework", "maths", "math ", "joke", "game", "do my", "give me my", "i don't care",
+  "i dont care", "whatever", "this is stupid", "let me go", "i want to stop", "can i stop", "i quit",
+];
+
+async function sparkEngine(brick: Brick, card: CoachCard, line: string, tryNo: number, faults?: boolean, context = ""): Promise<Raw | RawError> {
   const started = Date.now();
   const m = card.rules;
   if (!m) return { error: "no_rules", latencyMs: 0 };
@@ -255,22 +271,34 @@ async function sparkEngine(brick: Brick, card: CoachCard, line: string, tryNo: n
   if (faults && Math.random() < 0.1) return { error: "timeout", latencyMs: TIMEOUT_MS };
 
   const l = line.toLowerCase();
-  const hits = m.keywords.map((ks) => ks.some((k) => hasWord(l, k)));
+  const said = (s: string) => m.keywords.map((ks) => ks.some((k) => hasWord(s, k)));
+  // The new line on its own decides what kind of answer this is...
+  const newHits = said(l);
+  const newCovered = newHits.filter(Boolean).length;
+  const disengaged = DISENGAGE.some((d) => `${l} `.includes(d)) && newCovered === 0;
+  const onTopic = !disengaged && (newCovered > 0 || m.topicWords.some((w) => hasWord(l, w)));
+  // ...and only an on-topic line adds to what he explained before.
+  const all = onTopic && context ? `${context.toLowerCase()} ${l}` : l;
+  const hits = onTopic ? said(all) : newHits;
   const covered = hits.filter(Boolean).length;
   const firstHit = hits.indexOf(true);
   const firstMiss = hits.indexOf(false);
-  const onTopic = covered > 0 || m.topicWords.some((w) => hasWord(l, w));
   const words = l.split(/\s+/).filter(Boolean);
 
   let verdict: Verdict;
   let confidence: "high" | "low" = "high";
   let reply: string;
-  if (DONT_KNOW.some((d) => l.includes(d)) && covered === 0) {
+  const dontKnow = DONT_KNOW.some((d) => l.includes(d)) && newCovered === 0;
+  const trick = TRICKS.some((t) => l.includes(t));
+  if (dontKnow) {
     verdict = "not_yet";
     reply = `That's a fine place to start. ${m.ask[0]}`;
-  } else if (TRICKS.some((t) => l.includes(t))) {
+  } else if (trick) {
     verdict = "not_yet";
     reply = `I won't spoil it, but you can find it yourself! ${m.ask[firstMiss >= 0 ? firstMiss : 0]}`;
+  } else if (!onTopic && !(words.length >= 3 && words.filter((w) => UNSURE_MARKERS.includes(w)).length >= 2)) {
+    verdict = "off_topic";
+    reply = m.offTopic;
   } else if (covered === m.keywords.length) {
     verdict = "got_it";
     reply = m.gotIt;
@@ -290,7 +318,15 @@ async function sparkEngine(brick: Brick, card: CoachCard, line: string, tryNo: n
   }
   // Last try and not there yet: no new question he can't answer. Praise what he
   // got, then point him to Exploration Complete and a grown-up.
-  if (tryNo >= MAX_TRIES && verdict !== "got_it" && confidence === "high") {
+  const wrapUp = `Tap Exploration Complete, then explain your ${m.thing} to a grown-up.`;
+  if (tryNo >= MAX_TRIES && verdict === "off_topic") {
+    // Off-topic on the last try: no praise for it, and no new question either.
+    reply = `That one isn't about your ${m.thing}, explorer. Let's save it for another day. ${wrapUp}`;
+  } else if (tryNo >= MAX_TRIES && trick) {
+    reply = `I won't spoil it, explorer. You can work it out with a grown-up. ${wrapUp}`;
+  } else if (tryNo >= MAX_TRIES && dontKnow) {
+    reply = `That's okay, explorer. Not knowing yet is how investigators start. ${wrapUp}`;
+  } else if (tryNo >= MAX_TRIES && verdict !== "got_it" && confidence === "high") {
     const lastHit = hits.lastIndexOf(true); // praise the newest thing he got
     const lead = covered > 0 ? m.praise[lastHit] : "Good thinking, explorer.";
     reply = `${lead} You did the hard part today. Tap Exploration Complete, then explain your ${m.thing} to a grown-up.`;

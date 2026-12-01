@@ -41,7 +41,7 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
   const [tries, setTries] = useState(0);
   const [nudge, setNudge] = useState<Nudge | null>(null);
   const [asking, setAsking] = useState(false);
-  const lastAsked = useRef(""); // everything he has told Spark so far, as one line
+  const lastAsked = useRef(""); // his on-topic answers so far, as one line
   const baseRef = useRef("");
   const boxRef = useRef<HTMLTextAreaElement | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
@@ -87,7 +87,10 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
     if (!said) return;
     // His answer to Spark's question adds to what he said before, so Spark sees the
     // whole explanation. After "say it another way", the new line replaces the old one.
-    const line = (nudge && nudge.confidence !== "low" && lastAsked.current ? `${lastAsked.current} ${said}` : said).slice(0, 300);
+    // Spark checks the new answer on its own; earlier on-topic answers go along
+    // as context so they still count. (After "say it another way" there is none.)
+    const line = said.slice(0, 300);
+    const context = nudge && nudge.confidence !== "low" ? lastAsked.current : "";
     const tryNo = tries + 1;
     setThread((t) => [...t, { who: "kid", text: said }]);
     setText("");
@@ -98,7 +101,7 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
       const r = await fetch("/api/ai/nudge", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-        body: JSON.stringify({ brickId: brick.id, line, tryNo, childId: getChild()?.id, deviceId: deviceId() }),
+        body: JSON.stringify({ brickId: brick.id, line, context, tryNo, childId: getChild()?.id, deviceId: deviceId() }),
       });
       if (r.ok) {
         const j = (await r.json()) as Nudge;
@@ -107,7 +110,9 @@ export default function Teach({ brick, onFinish }: { brick: Brick; onFinish: (li
     } catch {
       /* offline: keep the fixed line */
     }
-    lastAsked.current = line;
+    // Only answers about the case count toward what he has explained.
+    const counted = n.source === "ai" && n.verdict !== "off_topic" && n.confidence !== "low";
+    if (counted) lastAsked.current = [context, line].filter(Boolean).join(" ").slice(0, 300);
     setTries(tryNo);
     setNudge(n);
     setThread((t) => [...t, { who: "spark", text: n.reply, nudge: n }]);

@@ -57,7 +57,7 @@ export async function POST(req: Request) {
     const c = await rest(`ai_calls?${owner}&ts=gte.${since.toISOString()}&source=eq.ai&select=id`, { method: "HEAD", prefer: "count=exact" }).catch(() => null);
     used = Number((c?.headers.get("content-range") || "").split("/")[1] || 0);
   }
-  const r = used >= DAILY_LIMIT ? fallback(brick.coach, "daily_limit") : await coach(brick, b.line, tryNo);
+  const r = used >= DAILY_LIMIT ? fallback(brick.coach, "daily_limit") : await coach(brick, b.line, tryNo, undefined, { context: b.context });
 
   // One row per call: cost, quality review, alerts. Kid words only with consent, kept 30 days.
   let callId: string | null = null;
