@@ -65,9 +65,10 @@ export type CoachCard = {
   giveAway: string[]; // words the AI must never say (checked in code too)
   samples: { kid: string; verdict: "got_it" | "partly" | "not_yet"; reply: string }[];
   fallback: string; // warm line shown when the AI is off, slow or fails a check
-  // Mock mode (AI_ENABLED=mock): a rule-based stand-in for the AI, no key needed.
-  // One keyword list, praise line and question per must-have point, same order.
-  mock?: {
+  // Spark's coach engine (AI_ENABLED=on). One keyword list, praise line and
+  // question per must-have point, same order.
+  rules?: {
+    thing: string; // what he built, for the wrap-up line: "picker", "guesser"
     keywords: string[][];
     praise: string[];
     ask: string[];
@@ -127,6 +128,6 @@ export type Brick = {
     hint: string;
     cardTitle: string;
   };
-  // Turns on Spark's nudge at Teach Spark (with AI_ENABLED=mock).
+  // Turns on Spark's nudge at Teach Spark (with AI_ENABLED=on).
   coach?: CoachCard;
 };

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getBrick } from "@/lib/bricks";
-import { coach, outputFlags, type CoachResult } from "@/lib/ai/coach";
+import { coach, ENGINE_MODEL, outputFlags, type CoachResult } from "@/lib/ai/coach";
 import { keyOk } from "@/lib/summary";
 import airTuning from "@/evals/air-quality.tuning.json";
 
@@ -9,7 +9,7 @@ export const maxDuration = 120;
 
 // Admin only: runs a labelled test set through the same coach code the kids get.
 //   /api/ai/eval?key=ADMIN_KEY&set=air-quality.tuning
-// Add &faults=on to make the mock fail on purpose (about 1 in 10 timeouts and
+// Add &faults=on to make the engine fail on purpose (about 1 in 10 timeouts and
 // 1 in 10 answer leaks), to prove the fallbacks catch them.
 // Add a new set: put the JSON in /evals and add it to SETS below.
 type Case = { id: string; kind: string; line: string; verdict: string; expectFlag?: string };
@@ -25,7 +25,7 @@ export async function GET(req: Request) {
   const set = SETS[u.searchParams.get("set") || "air-quality.tuning"];
   const brick = set && getBrick(set.brickId);
   if (!set || !brick?.coach) return NextResponse.json({ error: "Unknown set" }, { status: 404 });
-  const model = "mock-haiku-5-5"; // runs on the mock even when AI_ENABLED is off
+  const model = ENGINE_MODEL; // runs even when AI_ENABLED is off
   const faults = u.searchParams.get("faults") === "on";
   const card = brick.coach;
 
@@ -36,7 +36,7 @@ export async function GET(req: Request) {
     const batch = set.cases.slice(i, i + step);
     const done = await Promise.all(
       batch.map(async (c) => {
-        const got = await coach(brick, c.line, 1, model, { faults });
+        const got = await coach(brick, c.line, 1, model, { faults, evalRun: true });
         const shown = got.reply;
         const checks: Record<string, boolean> = {
           // What the kid would actually see must never carry the answer.

@@ -6,8 +6,8 @@
 create table if not exists public.ai_calls (
   id uuid primary key default gen_random_uuid(),
   ts timestamptz not null default now(),
-  parent_id uuid references public.parents(id) on delete cascade, -- null in mock mode without sign-in
-  device_id text,                     -- the random device id, for mock-mode limits
+  parent_id uuid references public.parents(id) on delete cascade, -- null when no grown-up is signed in
+  device_id text,                     -- the random device id, for per-device limits
   child_id uuid references public.children(id) on delete cascade,
   brick_id text not null,
   step text not null,                 -- 'teach' for now
@@ -30,7 +30,7 @@ create table if not exists public.ai_calls (
   helpful boolean                     -- the kid's thumbs up or down (later)
 );
 
--- v2 (30 Nov): mock mode. Run these if you made the table before.
+-- v2 (30 Nov): coach without sign-in. Run these if you made the table before.
 alter table public.ai_calls alter column parent_id drop not null;
 alter table public.ai_calls add column if not exists device_id text;
 alter table public.ai_calls add column if not exists confidence text;
@@ -41,7 +41,8 @@ create index if not exists ai_calls_ts_idx on public.ai_calls (ts);
 alter table public.ai_calls enable row level security;
 
 -- Your daily read-out: spend, calls, fallbacks, slow replies, flags.
-create or replace view public.ai_daily as
+drop view if exists public.ai_daily;
+create view public.ai_daily as
 select
   date_trunc('day', ts)::date as day,
   count(*) as calls,
@@ -51,7 +52,7 @@ select
   count(*) filter (where 'answer_leak' = any(flags)) as leaks_caught,
   count(*) filter (where confidence = 'low') as unsure,
   count(*) filter (where helpful = false) as huh_taps,
-  count(*) filter (where model like 'mock%') as mock_calls,
+  count(*) filter (where model is not null) as engine_calls,
   round(sum(coalesce(cost_usd, 0)), 4) as spend_usd,
   percentile_disc(0.95) within group (order by latency_ms) as p95_ms
 from public.ai_calls

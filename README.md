@@ -6,7 +6,7 @@ Built from `kids-ai-mvp-one-page-spec.md` (v1, 28 Nov 2026).
 
 ## What is in it
 
-The app follows the Kids AI mockups: Aibit the guide, Spark the companion, and a discovery map.
+The app follows the Kids AI designs: Aibit the guide, Spark the companion, and a discovery map.
 
 | Screen | What happens |
 |---|---|
@@ -185,18 +185,18 @@ public/fonts/             DM Sans and Fraunces (SIL Open Font License)
 - Footer pages live at `/privacy`, `/help`, `/mission` and `/contact` (static files in `public/welcome/`).
 
 
-## Spark's coach at Teach Spark (mock mode, no AI key)
+## Spark's coach at Teach Spark (no AI key needed)
 
 At "Teach Spark", the kid taps **Tell Spark**. Spark reads his one line and gives one warm paragraph: it names what he got right and asks one small question about what is missing. It never says the answer. He can try again (up to 2 nudges) or tap **Exploration Complete** at any time. Spec and PRD: "AI Investigator PRD: Spark's one-line coach".
 
-Turn it on with `AI_ENABLED=mock` in Vercel. There is no AI model: Spark's reply comes from rules in each brick's `coach.mock` card (keywords per must-have point, a praise line and a question for each). Nothing goes to any outside AI company.
+Turn it on with `AI_ENABLED=on` in Vercel. Spark's coach engine runs on our server, with no outside AI model: Spark's reply comes from rules in each brick's `coach.rules` card (keywords per must-have point, a praise line and a question for each). Nothing goes to any outside AI company.
 
 - **Checks:** phone numbers, emails and links are removed first; bad words get a kind "try again"; worrying words never get coached: the kid sees a "tell a grown-up you trust" line and you get an alert. Every reply is checked for the answer (give-away words), 45 words, one question, banned words and personal questions; a fail shows the brick's fixed line. Over 3 seconds also shows the fixed line.
 - **Limits:** 300-character line, 2 nudges per line, `AI_DAILY_LIMIT` calls per account or device per day. Removing `AI_ENABLED` turns it all off.
 - **Privacy:** the kid's line is saved only for a signed-in grown-up who consented, and cleared after 30 days.
 - **Test it step:** a hint ladder: `tryAgain`, then `wrong`, then `closerHint`. Never the answer.
 
-Set up: run `supabase/ai.sql` in Supabase > SQL Editor, then set `AI_ENABLED=mock` in Vercel and redeploy.
+Set up: run `supabase/ai.sql` in Supabase > SQL Editor, then set `AI_ENABLED=on` in Vercel and redeploy.
 
 Eval: `/api/ai/eval?key=ADMIN_KEY` runs the labelled test set in `/evals` through the same code. Add `&faults=on` to make it time out or leak on purpose and check the fallbacks catch it.
 

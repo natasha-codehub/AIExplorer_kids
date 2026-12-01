@@ -106,7 +106,8 @@ const airQuality: Brick = {
       { kid: "the app is smart", verdict: "not_yet", reply: "It does seem smart! But it can't see the future. When you built your guesser, what did you look at first?" },
     ],
     fallback: "Nice work, explorer. You built a guesser today. Say your line to a grown-up, too.",
-    mock: {
+    rules: {
+      thing: "guesser",
       keywords: [
         ["old day", "old days", "past", "before", "yesterday", "last week", "remember", "notes", "data", "purane", "previous", "earlier"],
         ["same", "similar", "like today", "match", "closest", "most like", "looks like", "jaisa", "alike"],

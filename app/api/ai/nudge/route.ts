@@ -12,7 +12,7 @@ const DEVICE = /^[A-Za-z0-9_-]{1,40}$/;
 
 // GET: which mode the coach is in, so the screen knows whether to show "Tell Spark".
 //   off  = fixed lines only (as before)
-//   mock = rule-based coach, no AI key, nothing leaves our server, works without sign-in
+//   on   = Spark's coach engine, no AI key, nothing leaves our server, works without sign-in
 export async function GET() {
   return NextResponse.json({ mode: aiMode() });
 }

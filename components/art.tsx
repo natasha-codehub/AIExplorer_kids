@@ -1,4 +1,4 @@
-// Aibit, Spark and the doodle icons, redrawn from the Kids AI mockups.
+// Aibit, Spark and the doodle icons, redrawn from the Kids AI designs.
 
 import { useId } from "react";
 
@@ -187,7 +187,7 @@ export function Doodle({
   );
 }
 
-// Soft contour lines in the background, like the mockups' map paper.
+// Soft contour lines in the background, like the designs' map paper.
 export function Contours({ variant = "top" }: { variant?: "top" | "welcome" }) {
   return (
     <svg className="contours" viewBox="0 0 390 460" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" fill="none" stroke="#E9E9E5" strokeWidth="1.2">

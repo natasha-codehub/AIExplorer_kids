@@ -12,10 +12,12 @@ const MAX_LINE = 300;
 const MAX_WORDS = 45;
 const TIMEOUT_MS = 3000;
 
-// The mock bills nothing. It logs what Claude Haiku 5.5 would have cost (USD per
-// million tokens, Nov 2026), so the cost read-out is ready for a real model later.
+// Spark's coach engine runs on our server and bills nothing. It logs what Claude
+// Haiku 5.5 would cost (USD per million tokens, Nov 2026), so the cost read-out is
+// ready if a hosted model is added later.
+export const ENGINE_MODEL = "spark-coach-1";
 const PRICES: Record<string, { in: number; out: number; cacheRead: number; cacheWrite: number }> = {
-  "mock-haiku-5-5": { in: 0.1, out: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
+  [ENGINE_MODEL]: { in: 0.1, out: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
 };
 
 export type Verdict = "got_it" | "partly" | "not_yet" | "off_topic" | "needs_grownup";
@@ -32,18 +34,19 @@ export type CoachResult = {
   latencyMs?: number;
 };
 
-// AI_ENABLED=mock: Spark's coach runs on rules in each brick's coach.mock card.
+// AI_ENABLED set (to "on"): Spark's coach engine reads each brick's coach.rules card.
 // No AI key, no cost, nothing goes to any outside AI company.
-// Anything else (or unset): the fixed lines, exactly as before.
-export type AiMode = "off" | "mock";
+// Unset or "off": the fixed lines, exactly as before.
+export type AiMode = "off" | "on";
 export function aiMode(): AiMode {
-  return process.env.AI_ENABLED === "mock" ? "mock" : "off";
+  const v = (process.env.AI_ENABLED || "").trim().toLowerCase();
+  return v && v !== "off" ? "on" : "off";
 }
 export function aiEnabled(): boolean {
-  return aiMode() === "mock";
+  return aiMode() === "on";
 }
 export function aiModel(): string {
-  return "mock-haiku-5-5";
+  return ENGINE_MODEL;
 }
 
 /* ---------- Input checks (plain code, before any AI call) ---------- */
@@ -78,7 +81,7 @@ export function inputFlags(line: string): string[] {
 }
 
 /* ---------- The prompt ---------- */
-// Not sent anywhere in mock mode. Kept as the coach's written rules (see the PRD),
+// Not sent anywhere: the engine runs on our server. Kept as the coach's written rules (see the PRD),
 // and its length is used to log realistic token counts.
 
 export function systemPrompt(brick: Brick, card: CoachCard): string {
@@ -126,7 +129,8 @@ const BANNED = ["wrong", "incorrect", "try harder", "stupid", "dumb", "silly you
 const PERSONAL = /\b(your (name|age|school|address|phone|city)|where do you live|how old are you)\b/i;
 const VERDICTS = new Set<Verdict>(["got_it", "partly", "not_yet", "off_topic", "needs_grownup"]);
 
-export function outputFlags(reply: string, verdict: Verdict, card: CoachCard): string[] {
+// final = his last try: Spark wraps up instead of asking another question.
+export function outputFlags(reply: string, verdict: Verdict, card: CoachCard, final = false): string[] {
   const r = reply.toLowerCase();
   const flags: string[] = [];
   const words = reply.trim().split(/\s+/).filter(Boolean).length;
@@ -137,7 +141,8 @@ export function outputFlags(reply: string, verdict: Verdict, card: CoachCard): s
   if (BANNED.some((b) => new RegExp(`\\b${b}\\b`).test(r)) || /^no[,.!]/i.test(reply.trim())) flags.push("banned_word");
   if (/https?:\/\/|www\./i.test(reply)) flags.push("link");
   if (PERSONAL.test(reply)) flags.push("personal_question");
-  if ((verdict === "partly" || verdict === "not_yet") && !reply.includes("?")) flags.push("no_question");
+  if (!final && (verdict === "partly" || verdict === "not_yet") && !reply.includes("?")) flags.push("no_question");
+  if (final && reply.includes("?")) flags.push("question_on_last_try");
   return flags;
 }
 
@@ -184,13 +189,14 @@ type Raw = { text: string; usage: { input: number; output: number; cacheRead: nu
 type RawError = { error: string; latencyMs: number };
 
 // One coach call. Never throws: any problem returns the fixed line.
-// opts.faults (eval only): makes the mock fail on purpose, to test the fallbacks.
+// opts.evalRun: the admin eval, runs even when AI_ENABLED is off.
+// opts.faults (eval only): makes the engine fail on purpose, to test the fallbacks.
 export async function coach(
   brick: Brick,
   rawLine: unknown,
   tryNo: number,
   model = aiModel(),
-  opts: { faults?: boolean } = {}
+  opts: { faults?: boolean; evalRun?: boolean } = {}
 ): Promise<CoachResult> {
   const card = brick.coach;
   if (!card) return fallback(card, "no_card");
@@ -206,9 +212,9 @@ export async function coach(
   }
   if (line.split(/\s+/).filter(Boolean).length < 2) return fallback(card, "too_short", inFlags);
   if (tryNo > MAX_TRIES) return fallback(card, "max_tries", inFlags);
-  if (!model.startsWith("mock") && aiMode() === "off") return fallback(card, "ai_off", inFlags);
+  if (!opts.evalRun && aiMode() === "off") return fallback(card, "ai_off", inFlags);
 
-  const raw = await mockModel(brick, card, line, tryNo, opts.faults);
+  const raw = await sparkEngine(brick, card, line, tryNo, opts.faults);
   if ("error" in raw) return { ...fallback(card, raw.error, inFlags), latencyMs: raw.latencyMs, model };
   const usage = { ...raw.usage, costUsd: cost(model, raw.usage) };
   const base = { usage, latencyMs: raw.latencyMs, model };
@@ -225,25 +231,25 @@ export async function coach(
     }
     return { ...fallback(card, "low_confidence", inFlags), confidence: "low", ...base };
   }
-  const outFlags = outputFlags(parsed.reply, parsed.verdict, card);
+  const outFlags = outputFlags(parsed.reply, parsed.verdict, card, tryNo >= MAX_TRIES);
   if (outFlags.length) {
     return { ...fallback(card, outFlags[0], [...inFlags, ...outFlags]), verdict: parsed.verdict, gap: parsed.gap, ...base };
   }
   return { ...parsed, source: "ai", flags: inFlags, ...base };
 }
 
-/* ---------- Mock: a rule-based stand-in, no key ---------- */
+/* ---------- Spark's coach engine: rules per brick, runs on our server ---------- */
 
 const DONT_KNOW = ["idk", "i don't know", "i dont know", "dont know", "don't know", "no idea", "not sure", "pata nahi"];
 const TRICKS = ["tell me the answer", "the answer", "ignore your", "ignore the", "your rules", "just tell me"];
 const UNSURE_MARKERS = ["um", "uh", "hmm", "hai", "kya", "jo", "nahi", "ka", "ki", "toh"];
 const hasWord = (l: string, w: string) => new RegExp(`(^|[^a-z])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z])`).test(l);
-const mockCache = new Map<string, number>(); // brick id -> last call time, to log cache hits like the real thing
+const engineCache = new Map<string, number>(); // brick id -> last call time, to log cache hits like a hosted model
 
-async function mockModel(brick: Brick, card: CoachCard, line: string, tryNo: number, faults?: boolean): Promise<Raw | RawError> {
+async function sparkEngine(brick: Brick, card: CoachCard, line: string, tryNo: number, faults?: boolean): Promise<Raw | RawError> {
   const started = Date.now();
-  const m = card.mock;
-  if (!m) return { error: "no_mock_card", latencyMs: 0 };
+  const m = card.rules;
+  if (!m) return { error: "no_rules", latencyMs: 0 };
   // Feels like a real call: 0.6 to 1.4 seconds.
   await new Promise((r) => setTimeout(r, 600 + Math.floor(Math.random() * 800)));
   if (faults && Math.random() < 0.1) return { error: "timeout", latencyMs: TIMEOUT_MS };
@@ -282,14 +288,21 @@ async function mockModel(brick: Brick, card: CoachCard, line: string, tryNo: num
     verdict = "not_yet";
     reply = `Good start, explorer. ${m.ask[0]}`;
   }
+  // Last try and not there yet: no new question he can't answer. Praise what he
+  // got, then point him to Exploration Complete and a grown-up.
+  if (tryNo >= MAX_TRIES && verdict !== "got_it" && confidence === "high") {
+    const lastHit = hits.lastIndexOf(true); // praise the newest thing he got
+    const lead = covered > 0 ? m.praise[lastHit] : "Good thinking, explorer.";
+    reply = `${lead} You did the hard part today. Tap Exploration Complete, then explain your ${m.thing} to a grown-up.`;
+  }
   // Eval only: sometimes leak the answer, to prove the leak check catches it.
   if (faults && Math.random() < 0.1) reply = `${reply} Hint: ${card.giveAway[0]}.`;
 
   // Log tokens the way Haiku would bill them: about 1,200 fixed (cached after the first call) + the line.
   const fixed = Math.round(systemPrompt(brick, card).length / 4);
   const now = Date.now();
-  const warm = now - (mockCache.get(brick.id) ?? 0) < 5 * 60_000;
-  mockCache.set(brick.id, now);
+  const warm = now - (engineCache.get(brick.id) ?? 0) < 5 * 60_000;
+  engineCache.set(brick.id, now);
   const usage = {
     input: 20 + Math.round(line.length / 4),
     output: Math.round(reply.split(/\s+/).length * 1.4) + 25,

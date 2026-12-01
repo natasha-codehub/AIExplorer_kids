@@ -113,7 +113,8 @@ const cartoonPicker: Brick = {
       { kid: "i dont know", verdict: "not_yet", reply: "That's a fine place to start. Think back to your family's stars. Whose stars looked most like yours?" },
     ],
     fallback: "Nice work, explorer. You built a picker today. Say your line to a grown-up, too.",
-    mock: {
+    rules: {
+      thing: "picker",
       keywords: [
         ["rating", "ratings", "rate", "rated", "stars", "star", "compare", "compares", "gave", "what i like", "what i watch", "learns"],
         ["same", "similar", "like me", "like mine", "match", "taste", "someone who", "person who", "people who", "cousin", "sister", "brother", "family"],
