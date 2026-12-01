@@ -70,7 +70,10 @@ export default function FeedbackCard({ brickId, onDone }: { brickId: string; onD
     });
     setSaving(false);
     if (!r.ok) {
-      setErr("Something went wrong. Please tap again.");
+      // A failed save (no signal, sign-in expired) must never trap the kid on this screen.
+      // He can tap again, or leave: Back to the map unlocks right away.
+      setErr("Something went wrong. Tap again, or go back to the map.");
+      onDone?.();
       return false;
     }
     log("feedback_submitted", { brickId, choice: final.wantsMore, target: final.priceBand });
