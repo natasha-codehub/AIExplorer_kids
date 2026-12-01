@@ -6,7 +6,7 @@
 <title>AI Investigator: hands-on AI for young curious minds</title>
 <meta name="description" content="For kids aged 9 to 13. Bite-sized case files where your child discovers the AI hiding in everyday life, build it, break it and explain it. Free pilot, no sign-up.">
 <meta property="og:title" content="AI Investigator: for young curious minds">
-<meta property="og:description" content="Discover. Experiment. Create. A free, hands-on way for kids to understand AI.">
+<meta property="og:description" content="Your child learns AI by doing it. Hands-on case files for kids aged 9 to 13. Free pilot.">
 <meta property="og:image" content="https://ai-explorer-kids-three.vercel.app/welcome/assets/app-casefile.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
@@ -127,6 +127,27 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion:reduce){.lpc .chip{animation:none!important}}
 </style>
 <style>details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}details summary::-webkit-details-marker{display:none}details summary::after{content:'+';color:#80C4E9;font-size:22px;line-height:1}details[open] summary::after{content:'–'}</style>
+<style>
+.moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mv{background:#17171C;border:1px solid #26262E;border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.mvn{width:24px;height:24px;border-radius:7px;font-family:Nunito,sans-serif;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.mvw{font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(15px,1.8vw,19px)}
+.mvl{font-weight:700;font-size:clamp(11px,1.3vw,14px);line-height:1.3;color:#A1A1AA}
+.cmp{border:1px solid #26262E;border-radius:18px;overflow:hidden;font-size:clamp(13px,1.4vw,15px);font-weight:700}
+.cr{display:grid;grid-template-columns:minmax(70px,.9fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.25fr);border-top:1px solid #26262E;color:#D4D4D8}
+.cr>div{padding:10px 8px}
+@media (max-width:420px){.cr>div{padding:10px 6px}.okp{font-size:10px;padding:3px 7px}}
+.cr.ch{border-top:0;background:#17171C;color:#A1A1AA;font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(12px,1.3vw,14px)}
+.cl{color:#A1A1AA;font-weight:800}
+.cr .us{background:#1C1410;color:#F5F5F7;font-weight:900}
+.okp{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:900;font-size:11px;color:#0B1F14;background:#7EE2A8;border-radius:999px;padding:3px 8px}
+@keyframes ctaPulse{0%,100%{box-shadow:0 5px 0 #B9521F,0 0 0 0 rgba(255,127,62,.55)}50%{box-shadow:0 5px 0 #B9521F,0 0 0 12px rgba(255,127,62,0)}}
+.cta-pulse{animation:ctaPulse 1.8s ease-in-out infinite}
+@keyframes pillGlow{0%,100%{box-shadow:0 0 0 0 rgba(126,226,168,0);background:rgba(126,226,168,.06)}50%{box-shadow:0 0 14px 2px rgba(126,226,168,.45);background:rgba(126,226,168,.16)}}
+.glow-pill{display:inline-flex;align-items:center;gap:6px;font-family:Nunito,sans-serif;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7EE2A8;border:1px solid #7EE2A8;border-radius:999px;padding:6px 12px;text-decoration:none;animation:pillGlow 2.4s ease-in-out infinite}
+.glow-pill:hover{color:#B6F2CF}
+@media (prefers-reduced-motion:reduce){.cta-pulse,.glow-pill{animation:none}}
+</style>
 </head>
 <body>
 <div style="font-family:'Nunito Sans',system-ui,sans-serif;color:#F5F5F7;background:#0A0A0C;width:100%;overflow:hidden">
@@ -168,390 +189,59 @@ h1,h2,h3,p{margin:0}
 </div>
 </div>
 
-<!-- 2 PROBLEM -->
-<div data-section="problem" class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-direction:column;gap:32px">
-<div style="text-align:center;display:flex;flex-direction:column;gap:20px;align-items:center">
-<h2 style="font-family:Nunito,sans-serif;font-weight:900;letter-spacing:-.025em;font-size:clamp(32px,4.6vw,60px);line-height:1.04;max-width:960px">Children are already using AI every day.</h2>
-<p style="font-family:Nunito,sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,30px);line-height:1.2;color:#8B8B95;max-width:800px">But do they understand what's happening <span style="color:#80C4E9">behind the screen?</span></p>
+<!-- 2 WHAT THEY DO: one block for every case file -->
+<div data-section="what_they_do" id="discover" class="wrap" style="padding-top:56px;padding-bottom:56px">
+<div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<span class="eyebrow" style="color:#80C4E9">How every case file works</span>
+<h2 style="font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(30px,4.2vw,48px);line-height:1.06;letter-spacing:-.025em">Most apps let AI think for your child. <span style="color:#C79BFF">Here, your child thinks&nbsp;first.</span></h2>
+<p style="font-family:Nunito,sans-serif;font-weight:700;font-size:clamp(15px,1.6vw,18px);line-height:1.45;color:#A1A1AA">Each case file starts with an app they already use. Same four moves, every time.</p>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,44%),1fr));gap:12px">
-<figure style="margin:0;background:#17171C;border:1px solid #26262E;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
-<svg viewBox="0 0 400 300" role="img" aria-label="A child on a sofa asking a smart speaker why the sky is blue" style="display:block;width:100%;height:auto">
-<rect width="400" height="300" fill="#FFF6E9"/>
-<rect x="28" y="34" width="74" height="58" rx="6" fill="#80C4E9" stroke="#1F1530" stroke-width="4"/><path d="M36 84l20-22 14 14 10-10 16 18z" fill="#FFFFFF"/>
-<rect x="56" y="128" width="222" height="70" rx="26" fill="#FF9A63"/><rect x="42" y="170" width="250" height="82" rx="24" fill="#FF7F3E"/>
-<rect x="60" y="246" width="14" height="22" fill="#1F1530"/><rect x="262" y="246" width="14" height="22" fill="#1F1530"/>
-<path d="M122 236v-62a28 28 0 0156 0v62z" fill="#7F00FF"/>
-<rect x="104" y="214" width="36" height="16" rx="8" fill="#7F00FF"/><rect x="160" y="214" width="56" height="16" rx="8" fill="#5A00B3"/>
-<circle cx="150" cy="128" r="30" fill="#C68642"/><path d="M118 124c0-24 16-34 34-34 20 0 32 12 32 30-10-8-22-12-36-10-12 2-22 8-30 14z" fill="#1F1530"/>
-<circle cx="140" cy="132" r="3.6" fill="#1F1530"/><circle cx="162" cy="132" r="3.6" fill="#1F1530"/><path d="M142 144q9 8 18 0" stroke="#1F1530" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-<rect x="300" y="206" width="66" height="62" rx="8" fill="#8B5A2B"/>
-<rect x="314" y="164" width="38" height="42" rx="12" fill="#2A2A33"/><ellipse cx="333" cy="168" rx="17" ry="5" fill="#80C4E9"/>
-<path d="M300 150q8-8 0-16M310 156q14-14 0-28" stroke="#80C4E9" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-<rect x="166" y="28" width="218" height="68" rx="22" fill="#FFFFFF" stroke="#1F1530" stroke-width="4"/><path d="M196 94l-12 22 30-20" fill="#FFFFFF" stroke="#1F1530" stroke-width="4" stroke-linejoin="round"/>
-<text x="275" y="69" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="18" fill="#1F1530">Why is the sky blue?</text>
-</svg>
-<figcaption style="padding:12px 14px 14px"><p style="font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(14px,1.5vw,18px);line-height:1.25">AI answers their questions</p><p style="font-size:clamp(12px,1.2vw,14px);color:#A1A1AA;margin-top:3px">Voice assistants and chat apps</p></figcaption>
-</figure>
-<figure style="margin:0;background:#17171C;border:1px solid #26262E;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
-<svg viewBox="0 0 400 300" role="img" aria-label="A child at a desk at night watching videos on a tablet with an up next list" style="display:block;width:100%;height:auto">
-<rect width="400" height="300" fill="#1C0C3A"/>
-<rect x="28" y="30" width="92" height="84" rx="6" fill="#2C1858"/><circle cx="92" cy="60" r="15" fill="#FFF6E9"/><circle cx="50" cy="90" r="2.5" fill="#FFF6E9"/><circle cx="70" cy="48" r="2" fill="#FFF6E9"/>
-<ellipse cx="180" cy="200" rx="160" ry="90" fill="#FFF6E9" opacity=".08"/>
-<path d="M150 210l20-80h26" stroke="#4B3A6B" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M188 120l40 8-12 22z" fill="#FFF6E9"/>
-<rect x="30" y="214" width="340" height="14" rx="4" fill="#5B3A22"/><rect x="50" y="228" width="12" height="60" fill="#3E2716"/><rect x="338" y="228" width="12" height="60" fill="#3E2716"/>
-<rect x="208" y="148" width="118" height="68" rx="9" fill="#0E0E12"/><rect x="214" y="154" width="106" height="56" rx="5" fill="#80C4E9"/><path d="M258 168l20 13-20 13z" fill="#FF7F3E"/>
-<path d="M92 300v-46c0-26 22-42 50-42s50 16 50 42v46z" fill="#FF7F3E"/>
-<circle cx="142" cy="178" r="34" fill="#2A1A0A"/><path d="M114 168c4-20 22-28 38-26" stroke="#3E2A18" stroke-width="5" fill="none" stroke-linecap="round"/>
-<rect x="250" y="40" width="124" height="88" rx="14" fill="#FFFFFF"/>
-<text x="266" y="64" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="#1F1530">Up next</text>
-<rect x="266" y="74" width="30" height="18" rx="4" fill="#7F00FF"/><rect x="302" y="78" width="56" height="9" rx="4.5" fill="#D9D3E6"/>
-<rect x="266" y="100" width="30" height="18" rx="4" fill="#FF7F3E"/><rect x="302" y="104" width="44" height="9" rx="4.5" fill="#D9D3E6"/>
-</svg>
-<figcaption style="padding:12px 14px 14px"><p style="font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(14px,1.5vw,18px);line-height:1.25">AI picks what they watch next</p><p style="font-size:clamp(12px,1.2vw,14px);color:#A1A1AA;margin-top:3px">Videos, shows and games</p></figcaption>
-</figure>
-<figure style="margin:0;background:#17171C;border:1px solid #26262E;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
-<svg viewBox="0 0 400 300" role="img" aria-label="A child taking a selfie while the phone draws a box around their face" style="display:block;width:100%;height:auto">
-<rect width="400" height="300" fill="#80C4E9"/><circle cx="214" cy="170" r="124" fill="#A6D6F0"/>
-<path d="M130 300c0-48 36-78 84-78s84 30 84 78z" fill="#7F00FF"/>
-<path d="M150 250c-30-20-50-60-60-110" stroke="#B27A4A" stroke-width="26" fill="none" stroke-linecap="round"/>
-<rect x="62" y="70" width="48" height="88" rx="10" fill="#2A2A33" transform="rotate(-10 86 114)"/><rect x="68" y="78" width="36" height="66" rx="6" fill="#4B4B58" transform="rotate(-10 86 114)"/>
-<circle cx="214" cy="142" r="50" fill="#B27A4A"/><path d="M162 134c0-34 24-52 54-52 28 0 48 18 48 46-14-12-32-20-52-18-20 2-36 12-50 24z" fill="#1F1530"/>
-<circle cx="198" cy="148" r="5" fill="#1F1530"/><circle cx="232" cy="148" r="5" fill="#1F1530"/><path d="M198 166q16 14 32 0" stroke="#1F1530" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-<g stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"><path d="M150 106V82h24M254 82h24v24M150 182v24h24M254 206h24v-24"/></g>
-<rect x="250" y="40" width="128" height="34" rx="17" fill="#FF7F3E"/><text x="314" y="63" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="#1F0C02">Face found</text>
-</svg>
-<figcaption style="padding:12px 14px 14px"><p style="font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(14px,1.5vw,18px);line-height:1.25">AI recognises faces and photos</p><p style="font-size:clamp(12px,1.2vw,14px);color:#A1A1AA;margin-top:3px">Phone cameras and photo apps</p></figcaption>
-</figure>
-<figure style="margin:0;background:#17171C;border:1px solid #26262E;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
-<svg viewBox="0 0 400 300" role="img" aria-label="A phone map showing a route with a turn left direction" style="display:block;width:100%;height:auto">
-<rect width="400" height="300" fill="#EADCFF"/>
-<rect x="26" y="28" width="250" height="244" rx="22" fill="#FFF6E9"/>
-<g stroke="#E3D6F5" stroke-width="16" stroke-linecap="round"><path d="M26 110h250M26 210h250M110 28v244M200 28v244"/></g>
-<path d="M60 240h50V110h90V64" stroke="#7F00FF" stroke-width="7" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/>
-<circle cx="60" cy="240" r="11" fill="#80C4E9" stroke="#FFFFFF" stroke-width="4"/>
-<path d="M200 70s-22-20-22-38a22 22 0 0144 0c0 18-22 38-22 38z" fill="#FF7F3E"/><circle cx="200" cy="32" r="8" fill="#FFFFFF"/>
-<ellipse cx="318" cy="276" rx="54" ry="34" fill="#8D5524"/>
-<rect x="262" y="96" width="112" height="186" rx="18" fill="#2A2A33"/><rect x="270" y="106" width="96" height="164" rx="12" fill="#80C4E9"/>
-<path d="M330 186h-26v-26l-12 12m12-12l12 12" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-90 318 172)"/>
-<text x="318" y="232" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="17" fill="#071A26">Turn left</text>
-<text x="318" y="252" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="13" fill="#071A26">in 200 m</text>
-</svg>
-<figcaption style="padding:12px 14px 14px"><p style="font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(14px,1.5vw,18px);line-height:1.25">AI helps them find their way</p><p style="font-size:clamp(12px,1.2vw,14px);color:#A1A1AA;margin-top:3px">Maps and directions</p></figcaption>
-</figure>
+<div class="moves">
+<div class="mv"><span class="mvn" style="background:#80C4E9;color:#0B0B0E">1</span><span class="mvw">Guess</span><span class="mvl">how the app decides</span></div>
+<div class="mv"><span class="mvn" style="background:#FF7F3E;color:#1F0C02">2</span><span class="mvw">Build</span><span class="mvl">a mini version of it</span></div>
+<div class="mv"><span class="mvn" style="background:#C79BFF;color:#1A0B33">3</span><span class="mvw">Break</span><span class="mvl">find where it fails</span></div>
+<div class="mv"><span class="mvn" style="background:#FFF6E9;color:#1F0C02">4</span><span class="mvw">Explain</span><span class="mvl">it to Spark, in their words</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<h3 style="font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(20px,2.2vw,26px)">Why not just ChatGPT?</h3>
+<div class="cmp">
+<div class="cr ch"><div></div><div>ChatGPT</div><div>Video course</div><div style="color:#FF7F3E">AI Investigator</div></div>
+<div class="cr"><div class="cl">Who does the thinking</div><div>The AI</div><div>The teacher</div><div class="us">Your child</div></div>
+<div class="cr"><div class="cl">They leave with</div><div>An answer</div><div>Notes</div><div class="us">Something they built and can explain</div></div>
+<div class="cr"><div class="cl">Safe</div><div>Open chat about anything</div><div>Depends on the course</div><div class="us" style="display:flex;flex-direction:column;gap:4px;align-items:flex-start"><span class="okp"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0B1F14" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>No open chat</span><span class="okp"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0B1F14" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>No camera</span><span class="okp"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0B1F14" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>No ads</span></div></div>
 </div>
 </div>
-
-<!-- 2B WHAT THEY MISS -->
-<div data-section="cost_of_waiting" class="wrap" style="padding-top:16px;padding-bottom:72px;display:flex;flex-direction:column;gap:28px;max-width:1000px">
-<div style="text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center">
-<span class="eyebrow" style="color:#C79BFF">The quiet gap</span>
-<h2 style="font-family:Nunito,sans-serif;font-weight:900;letter-spacing:-.025em;font-size:clamp(30px,4.2vw,52px);line-height:1.05;max-width:900px">Some kids are learning how AI thinks. <span style="color:#C79BFF">Others just let it think for them.</span></h2>
-<p style="font-family:Nunito,sans-serif;font-weight:800;font-size:clamp(17px,2vw,22px);line-height:1.4;color:#D4D4D8;max-width:700px">The difference isn't the app. It's whether someone showed them how it works.</p>
+<a class="btn cta-pulse" href="/?src=how" style="display:block;background:#FF7F3E;color:#1F0C02;box-shadow:0 5px 0 #B9521F;max-width:420px;width:100%;box-sizing:border-box;margin:4px auto 0">Try case file 01 free</a>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+<p style="text-align:center;font-family:Nunito,sans-serif;font-weight:800;font-size:15px;color:#80C4E9">Made for Grade 5 to Grade 9</p>
+<a href="/parents" class="glow-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7EE2A8" stroke-width="2.6" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>Thoughtful by design</a>
 </div>
-<div style="display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-weight:800;font-size:14px" aria-hidden="true"><span style="color:#8B8B95">&times; Lets AI think for them</span><span style="color:#80C4E9">&#10003; Learns how AI thinks</span></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
-<div style="background:#17171C;border:1px solid #26262E;border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
-<p style="font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#FF7F3E">Homework</p>
-<p style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.45;color:#8B8B95"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#2A2A33;color:#A1A1AA;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px">&times;</span><span><span style="position:absolute;left:-9999px">Lets AI think for them: </span>Copies the AI answer and hands it in.</span></p>
-<p style="display:flex;gap:10px;align-items:flex-start;font-family:Nunito,sans-serif;font-weight:800;font-size:17px;line-height:1.4;color:#F5F5F7"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#80C4E9;color:#071A26;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px">&#10003;</span><span><span style="position:absolute;left:-9999px">Learns how AI thinks: </span>Checks the answer before trusting it.</span></p>
-</div>
-<div style="background:#17171C;border:1px solid #26262E;border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
-<p style="font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#FF7F3E">Real or fake</p>
-<p style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.45;color:#8B8B95"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#2A2A33;color:#A1A1AA;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px">&times;</span><span><span style="position:absolute;left:-9999px">Lets AI think for them: </span>Can't tell a real photo from an AI one.</span></p>
-<p style="display:flex;gap:10px;align-items:flex-start;font-family:Nunito,sans-serif;font-weight:800;font-size:17px;line-height:1.4;color:#F5F5F7"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#80C4E9;color:#071A26;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px">&#10003;</span><span><span style="position:absolute;left:-9999px">Learns how AI thinks: </span>Knows the clues that give AI away.</span></p>
-</div>
-<div style="background:#17171C;border:1px solid #26262E;border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
-<p style="font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#FF7F3E">Thinking first</p>
-<p style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.45;color:#8B8B95"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#2A2A33;color:#A1A1AA;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px">&times;</span><span><span style="position:absolute;left:-9999px">Lets AI think for them: </span>Asks AI before trying to think.</span></p>
-<p style="display:flex;gap:10px;align-items:flex-start;font-family:Nunito,sans-serif;font-weight:800;font-size:17px;line-height:1.4;color:#F5F5F7"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#80C4E9;color:#071A26;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px">&#10003;</span><span><span style="position:absolute;left:-9999px">Learns how AI thinks: </span>Makes a guess first, then checks.</span></p>
-</div>
-<div style="background:#17171C;border:1px solid #26262E;border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
-<p style="font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#FF7F3E">Their feed</p>
-<p style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.45;color:#8B8B95"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#2A2A33;color:#A1A1AA;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px">&times;</span><span><span style="position:absolute;left:-9999px">Lets AI think for them: </span>Thinks the app “just knows” them.</span></p>
-<p style="display:flex;gap:10px;align-items:flex-start;font-family:Nunito,sans-serif;font-weight:800;font-size:17px;line-height:1.4;color:#F5F5F7"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#80C4E9;color:#071A26;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px">&#10003;</span><span><span style="position:absolute;left:-9999px">Learns how AI thinks: </span>Knows the app is guessing from what they tapped.</span></p>
-</div>
-</div>
-<div style="background:#FFF6E9;color:#1F1530;border-radius:24px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 #FF7F3E;max-width:720px;margin:0 auto;width:100%;box-sizing:border-box">
-<p style="font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#B9521F">Try this tonight</p>
-<p style="font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(19px,2.2vw,24px);line-height:1.3">Ask your child: &ldquo;How does YouTube pick your next video?&rdquo;</p>
-<p style="font-size:16px;line-height:1.55;color:#4A3D5C">If they say &ldquo;it just knows,&rdquo; Case 01 is for them. They'll find out by building it themselves.</p>
-</div>
-<div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
-<p style="font-size:17px;line-height:1.55;color:#D4D4D8;max-width:640px">AI Investigator turns young users into investigators who can see how AI works, question it and shape it.</p>
-<a class="btn" href="/?src=gap" style="background:#FF7F3E;color:#1F0C02;box-shadow:0 5px 0 #B9521F;width:100%;max-width:340px;box-sizing:border-box">Start your first case</a>
-<p style="font-size:14px;color:#A1A1AA">About 5 minutes · free · no sign-up · no adult needed</p>
-</div>
-</div>
-
-<!-- 3 PILLARS -->
-<div data-section="pillars" id="discover" style="border-top:1px solid #22222A">
-<div class="wrap" style="padding-top:72px;padding-bottom:8px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center">
-<span class="eyebrow" style="color:#FF7F3E">How AI Investigator works</span>
-<h2 style="font-family:Nunito,sans-serif;font-weight:900;letter-spacing:-.025em;font-size:clamp(30px,4.2vw,52px);line-height:1.05;max-width:900px">Not a library of videos. A lab where kids find out for themselves.</h2>
-</div>
-<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;padding-top:24px;max-width:900px">
-<div style="background:#121216;border:1px dashed #33333D;border-radius:22px;padding:18px 22px;display:flex;flex-direction:column;gap:8px">
-<p style="font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#71717A">Most AI lessons</p>
-<p style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:Nunito,sans-serif;font-weight:900;font-size:20px;color:#71717A">Watch <span aria-hidden="true" style="color:#5B5B66;font-weight:900">→</span> Listen <span aria-hidden="true" style="color:#5B5B66;font-weight:900">→</span> Quiz</p>
-<p style="font-size:16px;color:#71717A">Kids sit back while someone explains.</p>
-</div>
-<div style="background:#FFF6E9;color:#1F1530;border-radius:22px;padding:18px 22px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 #FF7F3E">
-<p style="font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#B9521F">AI Investigator</p>
-<p style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:Nunito,sans-serif;font-weight:900;font-size:20px">Guess <span aria-hidden="true" style="color:#FF7F3E">→</span> Build <span aria-hidden="true" style="color:#FF7F3E">→</span> Break <span aria-hidden="true" style="color:#FF7F3E">→</span> Explain</p>
-<p style="font-size:16px;color:#4A3D5C">Kids do the thinking. The app only steps in to help.</p>
-</div>
-</div>
-<div class="wrap" style="display:flex;flex-direction:column;gap:56px;padding-top:48px;padding-bottom:72px;max-width:1080px">
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:36px">
-<div style="flex:1 1 360px;max-width:460px;min-width:0;background:#0F2433;border-radius:22px;padding:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px" class="lp">
-
-<svg viewBox="112 10 256 300" class="lp-svg" role="img" aria-label="A phone map: a car moves up the road, a red traffic jam appears ahead, and a question mark pops up: how did it know?" style="flex:0 1 128px;width:min(128px,34vw);max-width:100%;height:auto">
-<rect x="128" y="22" width="144" height="278" rx="26" fill="#0E0E12"/>
-<rect x="136" y="34" width="128" height="254" rx="18" fill="#FFF6E9"/>
-<g stroke="#EADFCB" stroke-width="12" stroke-linecap="round"><path d="M136 96h128M136 200h128M172 34v254"/></g>
-<path d="M228 288V34" stroke="#D9CCB4" stroke-width="22"/>
-<path d="M228 280V40" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 10"/>
-<rect class="a" x="217" y="70" width="22" height="70" rx="6" fill="#E5484D" style="animation-name:dJam;transform-origin:center bottom"/>
-<g class="a" style="animation-name:dCar"><circle cx="228" cy="246" r="13" fill="#80C4E9" stroke="#FFFFFF" stroke-width="4"/><path d="M228 236l6 12h-12z" fill="#071A26"/></g>
-<g class="a" style="animation-name:dPill"><rect x="140" y="42" width="120" height="30" rx="15" fill="#1F1530"/><circle cx="155" cy="57" r="5" fill="#E5484D"/><text x="207" y="62" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="12" fill="#FFF6E9">Jam ahead +6 min</text></g>
-<g class="a" style="animation-name:dQ;transform-origin:center"><circle cx="318" cy="96" r="38" fill="#FF7F3E"/><text x="318" y="114" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="52" fill="#1F0C02">?</text></g>
-<g class="a" style="animation-name:dQ;transform-origin:center;animation-delay:.25s"><rect x="150" y="250" width="78" height="34" rx="17" fill="#7F00FF"/><text x="189" y="272" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#FFFFFF">How?!</text></g>
-</svg>
-
-</div>
-<div style="flex:1 1 340px;max-width:480px;min-width:0;display:flex;flex-direction:column;gap:12px">
-<span style="font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(36px,4vw,52px);color:#80C4E9;letter-spacing:-.03em">Discover.</span>
-<h3 style="font-family:Nunito,sans-serif;font-weight:800;font-size:22px;line-height:1.25">Spot the AI hiding in everyday life.</h3>
-<p style="font-size:17px;line-height:1.55;color:#A1A1AA">Each case file starts with something kids already use, like the app that picks their next video. Before anything is explained, they make their own guess: how did it decide?</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span style="background:#80C4E9;color:#071A26;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px">Their guess comes first</span></div>
-</div>
-</div>
-<div style="display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:center;gap:36px" class="lp lpx">
-<div style="flex:1 1 340px;max-width:480px;min-width:0;display:flex;flex-direction:column;gap:12px">
-<span style="font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(36px,4vw,52px);color:#FF7F3E;letter-spacing:-.03em">Experiment.</span>
-<h3 style="font-family:Nunito,sans-serif;font-weight:800;font-size:22px;line-height:1.25">Build it. Break it. Work out why.</h3>
-<p style="font-size:17px;line-height:1.55;color:#A1A1AA">Kids test their guess by building a small version of the AI, then finding what breaks it. Seeing what went wrong is where the idea clicks. They learn by doing, not by being told.</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span class="a chip" style="border:1px solid #2E2E38;background:#17171C;color:#F5F5F7;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;animation-name:xc1">1 · Guess</span><span class="a chip" style="border:1px solid #2E2E38;background:#17171C;color:#F5F5F7;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;animation-name:xc2">2 · Build</span><span class="a chip" style="border:1px solid #2E2E38;background:#17171C;color:#F5F5F7;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;animation-name:xc3">3 · Break</span><span class="a chip" style="border:1px solid #2E2E38;background:#17171C;color:#F5F5F7;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;animation-name:xc4">4 · Explain</span></div>
-</div>
-<div style="flex:1 1 300px;max-width:380px;min-width:0;border-radius:22px;overflow:hidden;box-shadow:0 7px 0 #FF7F3E">
-<svg viewBox="0 0 400 320" class="lp-svg" role="img" aria-label="A four-step story. Guess: a child wonders if Spark learns from what they like. Build: the child teaches Spark with three dinosaur shows and Spark suggests another dinosaur show. Break: a new friend loves cooking, but Spark still suggests dinosaurs. Oops. Why: Spark only knows what it was shown." style="width:100%;height:auto;display:block;border-radius:28px">
-<defs><radialGradient id="xSpark" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E3D9FF"/><stop offset=".78" stop-color="#B8A6F2"/><stop offset="1" stop-color="#FF8B75"/></radialGradient></defs>
-<rect width="400" height="320" fill="#FFF6E9"/>
-
-<g class="a sc sc1" style="animation-name:xs1">
-<rect x="18" y="16" width="117" height="34" rx="17" fill="#80C4E9"/><text x="34" y="39" font-family="Nunito,sans-serif" font-weight="900" font-size="16" letter-spacing="1" fill="#071A26">1 · GUESS</text>
-<g><path d="M52 262c0-46 26-72 66-72s66 26 66 72z" fill="#7F00FF"/>
-<circle cx="118" cy="150" r="46" fill="#C68642"/><path d="M70 146c0-34 22-50 50-50 30 0 48 18 48 44-14-12-30-18-50-16-18 2-34 10-48 22z" fill="#1F1530"/>
-<circle cx="102" cy="154" r="5" fill="#1F1530"/><circle cx="134" cy="154" r="5" fill="#1F1530"/><path d="M108 174q10 6 20 0" stroke="#1F1530" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-<g class="a" style="animation-name:xq;transform-origin:center">
-<circle cx="182" cy="112" r="7" fill="#FFFFFF" stroke="#1F1530" stroke-width="2.5"/><circle cx="198" cy="94" r="10" fill="#FFFFFF" stroke="#1F1530" stroke-width="2.5"/>
-<rect x="206" y="44" width="180" height="92" rx="40" fill="#FFFFFF" stroke="#1F1530" stroke-width="3"/>
-<text x="296" y="82" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="17" fill="#1F1530">Does Spark learn</text>
-<text x="296" y="106" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="17" fill="#1F1530">from what I like?</text>
-</g>
-<g ><g transform="translate(268 150) scale(0.9)">
-<ellipse cx="50" cy="94" rx="24" ry="4" fill="#1F1530" opacity=".15"/>
-<path d="M53 16 C72 14 86 28 85 48 C84 68 71 82 51 82 C31 82 16 70 16 50 C16 30 33 18 53 16 Z" fill="url(#xSpark)" stroke="#B8A6F2" stroke-width="1.5"/>
-<ellipse cx="34" cy="30" rx="9" ry="5" fill="#FFFFFF" opacity=".85" transform="rotate(-25 34 30)"/>
-<circle cx="41" cy="46" r="3.6" fill="#222"/><circle cx="59" cy="46" r="3.6" fill="#222"/>
-<path d="M43 56 Q50 62 57 56" stroke="#222" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-</g></g>
-<rect x="0" y="262" width="400" height="58" fill="#1F1530"/><text x="200" y="298" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#FFF6E9">First, make a guess</text>
-</g>
-
-<g class="a sc sc2" style="animation-name:xs2">
-<rect x="18" y="16" width="117" height="34" rx="17" fill="#2BB673"/><text x="34" y="39" font-family="Nunito,sans-serif" font-weight="900" font-size="16" letter-spacing="1" fill="#062B18">2 · BUILD</text>
-<g class="a" style="animation-name:xk1"><rect x="12" y="66" width="134" height="46" rx="12" fill="#FFFFFF" stroke="#1F1530" stroke-width="2.5"/>
-<text x="22" y="97" font-size="22">🦖</text><text x="50" y="95" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#1F1530">Dino Run</text>
-<path d="M132 83c-3-5-10-3-9 2 1 4 9 9 9 9s8-5 9-9c1-5-6-7-9-2z" fill="#E5484D"/></g><g class="a" style="animation-name:xk2"><rect x="12" y="122" width="134" height="46" rx="12" fill="#FFFFFF" stroke="#1F1530" stroke-width="2.5"/>
-<text x="22" y="153" font-size="22">🦖</text><text x="50" y="151" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#1F1530">T-Rex Talk</text>
-<path d="M132 139c-3-5-10-3-9 2 1 4 9 9 9 9s8-5 9-9c1-5-6-7-9-2z" fill="#E5484D"/></g><g class="a" style="animation-name:xk3"><rect x="12" y="178" width="134" height="46" rx="12" fill="#FFFFFF" stroke="#1F1530" stroke-width="2.5"/>
-<text x="22" y="209" font-size="22">🦖</text><text x="50" y="207" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#1F1530">Dino Pals</text>
-<path d="M132 195c-3-5-10-3-9 2 1 4 9 9 9 9s8-5 9-9c1-5-6-7-9-2z" fill="#E5484D"/></g>
-<path d="M150 145h20" stroke="#1F1530" stroke-width="4" stroke-linecap="round"/><path d="M164 136l10 9-10 9" stroke="#1F1530" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<g ><g transform="translate(170 96) scale(1.05)">
-<ellipse cx="50" cy="94" rx="24" ry="4" fill="#1F1530" opacity=".15"/>
-<path d="M53 16 C72 14 86 28 85 48 C84 68 71 82 51 82 C31 82 16 70 16 50 C16 30 33 18 53 16 Z" fill="url(#xSpark)" stroke="#B8A6F2" stroke-width="1.5"/>
-<ellipse cx="34" cy="30" rx="9" ry="5" fill="#FFFFFF" opacity=".85" transform="rotate(-25 34 30)"/>
-<circle cx="41" cy="46" r="3.6" fill="#222"/><circle cx="59" cy="46" r="3.6" fill="#222"/>
-<path d="M43 56 Q50 62 57 56" stroke="#222" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-</g></g>
-<g class="a" style="animation-name:xok;transform-origin:center"><rect x="272" y="60" width="118" height="104" rx="18" fill="#FFFFFF" stroke="#2BB673" stroke-width="3.5"/>
-<text x="331" y="86" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#6B5B82">Try this next:</text>
-<text x="331" y="118" text-anchor="middle" font-size="26">🦖</text><text x="331" y="146" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="#1F1530">Dino Land</text>
-<circle cx="386" cy="62" r="15" fill="#2BB673"/><path d="M379 62l5 5 9-10" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-<rect x="0" y="262" width="400" height="58" fill="#1F1530"/><text x="200" y="298" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#FFF6E9">Teach Spark with examples</text>
-</g>
-
-<g class="a sc sc3" style="animation-name:xs3">
-<rect x="18" y="16" width="117" height="34" rx="17" fill="#FF7F3E"/><text x="34" y="39" font-family="Nunito,sans-serif" font-weight="900" font-size="16" letter-spacing="1" fill="#1F0C02">3 · BREAK</text>
-<rect x="16" y="78" width="126" height="120" rx="18" fill="#FFFFFF" stroke="#1F1530" stroke-width="2.5"/>
-<text x="79" y="104" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#6B5B82">New friend loves</text>
-<text x="79" y="146" text-anchor="middle" font-size="36">🍳</text><text x="79" y="180" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="#1F1530">Cooking</text>
-<path d="M150 140h20" stroke="#1F1530" stroke-width="4" stroke-linecap="round"/><path d="M164 131l10 9-10 9" stroke="#1F1530" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<g class="a" style="animation-name:xshake;transform-origin:center"><g transform="translate(170 96) scale(1.05)">
-<ellipse cx="50" cy="94" rx="24" ry="4" fill="#1F1530" opacity=".15"/>
-<path d="M53 16 C72 14 86 28 85 48 C84 68 71 82 51 82 C31 82 16 70 16 50 C16 30 33 18 53 16 Z" fill="url(#xSpark)" stroke="#B8A6F2" stroke-width="1.5"/>
-<ellipse cx="34" cy="30" rx="9" ry="5" fill="#FFFFFF" opacity=".85" transform="rotate(-25 34 30)"/>
-<circle cx="41" cy="46" r="3.6" fill="#222"/><circle cx="59" cy="46" r="3.6" fill="#222"/>
-<path d="M43 56 Q50 62 57 56" stroke="#222" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-</g></g>
-<g class="a" style="animation-name:xbad;transform-origin:center"><rect x="272" y="74" width="118" height="104" rx="18" fill="#FFFFFF" stroke="#E5484D" stroke-width="3.5"/>
-<text x="331" y="100" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#6B5B82">Try this next:</text>
-<text x="331" y="132" text-anchor="middle" font-size="26">🦖</text><text x="331" y="160" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="#1F1530">Dino Land</text>
-<circle cx="386" cy="76" r="15" fill="#E5484D"/><path d="M380 70l12 12M392 70l-12 12" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></g>
-<g class="a" style="animation-name:xoops;transform-origin:center"><rect x="262" y="16" width="112" height="44" rx="22" fill="#E5484D"/><text x="318" y="45" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="22" fill="#FFFFFF">Oops!</text></g>
-<rect x="0" y="262" width="400" height="58" fill="#1F1530"/><text x="200" y="298" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#FFF6E9">Try something new. It breaks!</text>
-</g>
-
-<g class="a sc sc4" style="animation-name:xs4">
-<rect x="18" y="16" width="91" height="34" rx="17" fill="#7F00FF"/><text x="34" y="39" font-family="Nunito,sans-serif" font-weight="900" font-size="16" letter-spacing="1" fill="#FFFFFF">4 · WHY</text>
-<g ><g transform="translate(36 100) scale(1.15)">
-<ellipse cx="50" cy="94" rx="24" ry="4" fill="#1F1530" opacity=".15"/>
-<path d="M53 16 C72 14 86 28 85 48 C84 68 71 82 51 82 C31 82 16 70 16 50 C16 30 33 18 53 16 Z" fill="url(#xSpark)" stroke="#B8A6F2" stroke-width="1.5"/>
-<ellipse cx="34" cy="30" rx="9" ry="5" fill="#FFFFFF" opacity=".85" transform="rotate(-25 34 30)"/>
-<circle cx="41" cy="46" r="3.6" fill="#222"/><circle cx="59" cy="46" r="3.6" fill="#222"/>
-<path d="M43 56 Q50 62 57 56" stroke="#222" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-</g></g>
-<g class="a" style="animation-name:xbulb;transform-origin:center"><circle cx="96" cy="82" r="24" fill="#FFD84D"/><path d="M96 66a12 12 0 0 0-7 22v5h14v-5a12 12 0 0 0-7-22z" fill="#FF7F3E"/><rect x="89" y="95" width="14" height="5" rx="2" fill="#1F1530"/></g>
-<text x="182" y="120" font-family="Nunito,sans-serif" font-weight="900" font-size="24" fill="#1F1530">Spark only</text>
-<text x="182" y="150" font-family="Nunito,sans-serif" font-weight="900" font-size="24" fill="#1F1530">knows what it</text>
-<text x="182" y="180" font-family="Nunito,sans-serif" font-weight="900" font-size="24" fill="#7F00FF">was shown.</text>
-<text x="182" y="222" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#6B5B82">Only 🦖 examples. No 🍳.</text>
-<rect x="0" y="262" width="400" height="58" fill="#1F1530"/><text x="200" y="298" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#FFF6E9">Now work out why</text>
-</g>
-</svg>
-</div>
-</div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:36px" class="lp lpc">
-<div style="flex:1 1 300px;max-width:380px;min-width:0;border-radius:22px;overflow:hidden;box-shadow:0 7px 0 #7F00FF">
-<svg viewBox="0 0 400 320" class="lp-svg" role="img" aria-label="A four-step story. Explain: a child tells Spark in their own words how the app picks videos, and Spark listens. Make: those words fly onto a case card, signed with the child's nickname. Solved: a SOLVED stamp lands, Spark bounces and the card can be shared. Theirs: two children's cards side by side, each in different words." style="width:100%;height:auto;display:block">
-<defs><radialGradient id="cSparkG" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E3D9FF"/><stop offset=".78" stop-color="#B8A6F2"/><stop offset="1" stop-color="#FF8B75"/></radialGradient></defs>
-<rect width="400" height="320" fill="#80C4E9"/>
-<circle cx="340" cy="40" r="70" fill="#A6D6F0"/><circle cx="40" cy="250" r="60" fill="#A6D6F0"/>
-
-<g class="a sc sc1" style="animation-name:cs1">
-<rect x="18" y="16" width="143" height="34" rx="17" fill="#7F00FF"/><text x="34" y="39" font-family="Nunito,sans-serif" font-weight="900" font-size="16" letter-spacing="1" fill="#FFFFFF">1 · EXPLAIN</text>
-<rect x="20" y="70" width="236" height="100" rx="24" fill="#FFFFFF" stroke="#1F1530" stroke-width="3"/><path d="M60 168l-6 26 30-26" fill="#FFFFFF" stroke="#1F1530" stroke-width="3" stroke-linejoin="round"/><path d="M58 166h28" stroke="#FFFFFF" stroke-width="5"/>
-<text x="38" y="112" font-family="Caveat,cursive" font-weight="700" font-size="25" fill="#2A1F3D">"It finds kids who like</text>
-<rect class="a wcover" x="34" y="90" width="216" height="30" fill="#FFFFFF" style="animation-name:cw1"/>
-<text x="38" y="146" font-family="Caveat,cursive" font-weight="700" font-size="25" fill="#2A1F3D">the same shows as me!"</text>
-<rect class="a wcover" x="34" y="124" width="216" height="30" fill="#FFFFFF" style="animation-name:cw2"/>
-<g transform="translate(22 192)"><circle cx="26" cy="26" r="26" fill="#8D5524"/><path d="M0 24c0-18 12-26 26-26 16 0 26 10 26 24-8-7-17-10-28-9-10 1-18 5-24 11z" fill="#1F1530"/><circle cx="18" cy="30" r="3" fill="#1F1530"/><circle cx="34" cy="30" r="3" fill="#1F1530"/><path d="M20 40q6 5 12 0" stroke="#1F1530" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-<g class="a" style="animation-name:cNod"><g transform="translate(268 110) scale(1.15)">
-<ellipse cx="50" cy="94" rx="24" ry="4" fill="#1F1530" opacity=".18"/>
-<path d="M53 16 C72 14 86 28 85 48 C84 68 71 82 51 82 C31 82 16 70 16 50 C16 30 33 18 53 16 Z" fill="url(#cSparkG)" stroke="#B8A6F2" stroke-width="1.5"/>
-<ellipse cx="34" cy="30" rx="9" ry="5" fill="#FFFFFF" opacity=".85" transform="rotate(-25 34 30)"/>
-<path d="M37 46 Q41 42 45 46M55 46 Q59 42 63 46" stroke="#222" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-<path d="M42 55 Q50 63 58 55" stroke="#222" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-</g></g>
-<g class="a" style="animation-name:cHeart;transform-origin:center"><path d="M330 92c-5-9-18-6-16 4 2 7 16 15 16 15s14-8 16-15c2-10-11-13-16-4z" fill="#E5484D"/></g>
-<text x="326" y="250" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#1F1530">Spark is listening</text>
-<rect x="0" y="262" width="400" height="58" fill="#1F1530"/><text x="200" y="298" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#FFF6E9">Explain it in your own words</text>
-</g>
-
-<g class="a sc sc2" style="animation-name:cs2">
-<rect x="18" y="16" width="104" height="34" rx="17" fill="#FF7F3E"/><text x="34" y="39" font-family="Nunito,sans-serif" font-weight="900" font-size="16" letter-spacing="1" fill="#1F0C02">2 · MAKE</text>
-<g class="a" style="animation-name:cFly"><rect x="150" y="18" width="232" height="48" rx="18" fill="#FFFFFF" stroke="#1F1530" stroke-width="2.5"/><text x="166" y="49" font-family="Caveat,cursive" font-weight="700" font-size="20" fill="#2A1F3D">"It finds kids who like...</text></g>
-<g transform="rotate(-3 200 165)"><rect x="70" y="64" width="260" height="186" rx="20" fill="#FFFFFF" stroke="#1F1530" stroke-width="3"/>
-<text x="92" y="94" font-family="Nunito,sans-serif" font-weight="900" font-size="12" letter-spacing="1.5" fill="#7F00FF">CASE FILE 01</text>
-<text x="92" y="120" font-family="Nunito,sans-serif" font-weight="900" font-size="18" fill="#1F1530">How does the app pick?</text>
-<rect x="86" y="132" width="228" height="76" rx="14" fill="#FFF6E9"/>
-<g class="a" style="animation-name:cLand"><text x="100" y="164" font-family="Caveat,cursive" font-weight="700" font-size="23" fill="#2A1F3D">"It finds kids who like</text><text x="100" y="192" font-family="Caveat,cursive" font-weight="700" font-size="23" fill="#2A1F3D">the same shows as me!"</text></g>
-<text x="92" y="234" font-family="Caveat,cursive" font-weight="700" font-size="22" fill="#7F00FF">By Rocket_11</text>
-<rect class="a wcover" x="88" y="214" width="140" height="28" fill="#FFFFFF" style="animation-name:cSign"/></g>
-<rect x="0" y="262" width="400" height="58" fill="#1F1530"/><text x="200" y="298" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#FFF6E9">Turn it into your case card</text>
-</g>
-
-<g class="a sc sc3" style="animation-name:cs3">
-<rect x="18" y="16" width="130" height="34" rx="17" fill="#2BB673"/><text x="34" y="39" font-family="Nunito,sans-serif" font-weight="900" font-size="16" letter-spacing="1" fill="#062B18">3 · SOLVED</text>
-<g transform="rotate(-3 170 165)"><rect x="24" y="64" width="250" height="186" rx="20" fill="#FFFFFF" stroke="#1F1530" stroke-width="3"/>
-<text x="44" y="94" font-family="Nunito,sans-serif" font-weight="900" font-size="12" letter-spacing="1.5" fill="#7F00FF">CASE FILE 01</text>
-<text x="44" y="120" font-family="Nunito,sans-serif" font-weight="900" font-size="17" fill="#1F1530">How does the app pick?</text>
-<rect x="38" y="132" width="222" height="76" rx="14" fill="#FFF6E9"/>
-<text x="50" y="164" font-family="Caveat,cursive" font-weight="700" font-size="22" fill="#2A1F3D">"It finds kids who like</text><text x="50" y="192" font-family="Caveat,cursive" font-weight="700" font-size="22" fill="#2A1F3D">the same shows as me!"</text>
-<text x="44" y="234" font-family="Caveat,cursive" font-weight="700" font-size="22" fill="#7F00FF">By Rocket_11</text></g>
-<g class="a" style="animation-name:cStamp2;transform-origin:center"><rect x="170" y="206" width="106" height="42" rx="10" fill="#FFFFFF" fill-opacity=".92" stroke="#2BB673" stroke-width="5"/><text x="223" y="235" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" letter-spacing="2" fill="#178A52">SOLVED</text></g>
-<circle class="a" cx="300" cy="160" r="6" fill="#FF7F3E" style="animation-name:cBurst;--x:-70px;--y:-70px"/><circle class="a" cx="300" cy="160" r="5" fill="#7F00FF" style="animation-name:cBurst;--x:50px;--y:-80px"/><circle class="a" cx="300" cy="160" r="6" fill="#FFF6E9" style="animation-name:cBurst;--x:80px;--y:-20px"/><circle class="a" cx="300" cy="160" r="5" fill="#FF7F3E" style="animation-name:cBurst;--x:-90px;--y:-10px"/><circle class="a" cx="300" cy="160" r="6" fill="#7F00FF" style="animation-name:cBurst;--x:-30px;--y:-100px"/><circle class="a" cx="300" cy="160" r="5" fill="#FFF6E9" style="animation-name:cBurst;--x:70px;--y:-90px"/>
-<g class="a" style="animation-name:cBoing"><g transform="translate(268 112) scale(1.1)">
-<ellipse cx="50" cy="94" rx="24" ry="4" fill="#1F1530" opacity=".18"/>
-<path d="M53 16 C72 14 86 28 85 48 C84 68 71 82 51 82 C31 82 16 70 16 50 C16 30 33 18 53 16 Z" fill="url(#cSparkG)" stroke="#B8A6F2" stroke-width="1.5"/>
-<ellipse cx="34" cy="30" rx="9" ry="5" fill="#FFFFFF" opacity=".85" transform="rotate(-25 34 30)"/>
-<path d="M37 46 Q41 42 45 46M55 46 Q59 42 63 46" stroke="#222" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-<path d="M42 55 Q50 63 58 55" stroke="#222" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-</g></g>
-<g class="a" style="animation-name:cShare"><rect x="286" y="70" width="100" height="36" rx="18" fill="#7F00FF"/><path d="M302 92l8-8m0 0h-6m6 0v6" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="93" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#FFFFFF">Share</text></g>
-<rect x="0" y="262" width="400" height="58" fill="#1F1530"/><text x="200" y="298" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#FFF6E9">Proof they figured it out</text>
-</g>
-
-<g class="a sc sc4" style="animation-name:cs4">
-<rect x="18" y="16" width="130" height="34" rx="17" fill="#FFF6E9"/><text x="34" y="39" font-family="Nunito,sans-serif" font-weight="900" font-size="16" letter-spacing="1" fill="#1F1530">4 · THEIRS</text>
-<g class="a" style="animation-name:cCardL;transform-origin:center"><rect x="18" y="72" width="178" height="162" rx="16" fill="#FFFFFF" stroke="#1F1530" stroke-width="2.5"/>
-<text x="32" y="96" font-family="Nunito,sans-serif" font-weight="900" font-size="11" letter-spacing="1.2" fill="#7F00FF">CASE FILE 01</text>
-<text x="32" y="124" font-family="Caveat,cursive" font-weight="700" font-size="20" fill="#2A1F3D">"It finds kids who</text>
-<text x="32" y="146" font-family="Caveat,cursive" font-weight="700" font-size="20" fill="#2A1F3D">like the same shows!"</text>
-<text x="32" y="222" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#8A7DA0">By Rocket_11</text></g>
-<g class="a" style="animation-name:cCardR;transform-origin:center"><rect x="204" y="72" width="178" height="162" rx="16" fill="#FFFFFF" stroke="#1F1530" stroke-width="2.5"/>
-<text x="218" y="96" font-family="Nunito,sans-serif" font-weight="900" font-size="11" letter-spacing="1.2" fill="#7F00FF">CASE FILE 01</text>
-<text x="218" y="124" font-family="Caveat,cursive" font-weight="700" font-size="20" fill="#2A1F3D">"It remembers what</text>
-<text x="218" y="146" font-family="Caveat,cursive" font-weight="700" font-size="20" fill="#2A1F3D">I watched before"</text>
-<text x="218" y="222" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#8A7DA0">By Mira_10</text></g>
-<rect x="0" y="262" width="400" height="58" fill="#1F1530"/><text x="200" y="298" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#FFF6E9">Same case. Their own words.</text>
-</g>
-</svg>
-</div>
-<div style="flex:1 1 340px;max-width:480px;min-width:0;display:flex;flex-direction:column;gap:12px">
-<span style="font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(36px,4vw,52px);color:#C79BFF;letter-spacing:-.03em">Create.</span>
-<h3 style="font-family:Nunito,sans-serif;font-weight:800;font-size:22px;line-height:1.25">Make something that's theirs.</h3>
-<p style="font-size:17px;line-height:1.55;color:#A1A1AA">They explain what they found to Spark in their own words, then turn it into a case card they can keep and share. Every child's card is different. Proof they didn't just watch. They figured it out.</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span class="a chip" style="border:1px solid #2E2E38;background:#17171C;color:#F5F5F7;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;animation-name:cc1">1 · Explain</span><span class="a chip" style="border:1px solid #2E2E38;background:#17171C;color:#F5F5F7;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;animation-name:cc2">2 · Make</span><span class="a chip" style="border:1px solid #2E2E38;background:#17171C;color:#F5F5F7;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;animation-name:cc3">3 · Solved</span><span class="a chip" style="border:1px solid #2E2E38;background:#17171C;color:#F5F5F7;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;animation-name:cc4">4 · Theirs</span></div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- 7 PARENTS AND SCHOOLS -->
-<div data-section="parents_schools" id="parents" class="wrap" style="padding-top:56px;padding-bottom:56px">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
-<a href="/parents" style="text-decoration:none;color:#F5F5F7;background:#17171C;border:1px solid #26262E;border-radius:24px;padding:22px 24px;display:flex;flex-direction:column;gap:6px">
-<span class="eyebrow" style="color:#80C4E9">For parents</span>
-<span style="font-family:Nunito,sans-serif;font-weight:900;font-size:21px;line-height:1.25">Safe by design. No chatbot, no camera, no ads.</span>
-<span style="font-size:15px;color:#A1A1AA;line-height:1.5">See how we keep kids safe, and what you get as a parent.</span>
-<span style="font-weight:800;font-size:15px;color:#80C4E9;margin-top:4px">For parents →</span>
-</a>
-<a href="/schools" id="schools" style="text-decoration:none;color:#1F1530;background:#FFF6E9;border-radius:24px;padding:22px 24px;display:flex;flex-direction:column;gap:6px">
-<span class="eyebrow" style="color:#7F00FF">For schools and teachers</span>
-<span style="font-family:Nunito,sans-serif;font-weight:900;font-size:21px;line-height:1.25">A free classroom pilot for young curious minds.</span>
-<span style="font-size:15px;color:#4A3D5C;line-height:1.5">Bite-sized case files, a teacher guide, no student logins.</span>
-<span style="font-weight:800;font-size:15px;color:#7F00FF;margin-top:4px">For schools →</span>
-</a>
 </div>
 </div>
 
 <!-- WHO'S BEHIND IT -->
-<div data-section="founder" class="wrap" style="padding-top:72px;padding-bottom:8px">
-<div style="display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center">
-<p class="eyebrow" style="color:#FF7F3E">Meet who's behind AI Investigator ❤️</p>
-<img src="/welcome/assets/natasha.jpg" alt="Natasha Agarwal, founder of AI Investigator" style="display:block;width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #80C4E9">
-<p style="font-size:16px;font-weight:700;color:#A1A1AA">Mother of two · Technology professional · AI product builder</p>
+<div data-section="founder" class="wrap" style="padding-top:40px;padding-bottom:8px">
+<div style="max-width:720px;margin:0 auto;background:#FFF6E9;color:#2A1F3D;border-radius:14px;padding:28px 28px 24px;transform:rotate(-1deg);box-shadow:0 24px 60px rgba(0,0,0,.45);position:relative;display:flex;flex-direction:column;gap:14px">
+<span aria-hidden="true" style="position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(2deg);width:110px;height:24px;background:rgba(128,196,233,.75);border-radius:3px"></span>
+<div style="display:flex;align-items:center;gap:14px">
+<img src="/welcome/assets/natasha.jpg" alt="Natasha Agarwal, founder of AI Investigator" style="display:block;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #80C4E9;flex:none">
+<div style="display:flex;flex-direction:column;gap:2px;text-align:left">
+<span style="font-family:Nunito,sans-serif;font-weight:900;font-size:18px">Natasha Agarwal</span>
+<span style="font-size:14px;font-weight:700;color:#6B4A2E">Founder · Mother of two · AI product builder</span>
 </div>
-<div style="max-width:820px;margin:32px auto 0;background:#FFF6E9;color:#2A1F3D;border-radius:10px;padding:48px 48px 40px;transform:rotate(-1deg);box-shadow:0 24px 60px rgba(0,0,0,.45);position:relative;background-image:repeating-linear-gradient(transparent,transparent 45px,#EADFCB 45px,#EADFCB 46px);background-position:0 30px">
-<span aria-hidden="true" style="position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(2deg);width:120px;height:28px;background:rgba(128,196,233,.75);border-radius:3px"></span>
-<p style="font-family:Caveat,cursive;font-weight:600;font-size:clamp(25px,2.7vw,32px);line-height:1.42">As I watched my children grow up in a world where AI was becoming part of everyday life, I found myself wishing the next generation doesn't just grow up using AI, but grows up <span style="color:#7F00FF">curious enough to question it</span>, <span style="color:#D9601F">creative enough to experiment with it</span> and <span style="color:#2B7FAE">confident enough to shape what comes next.</span></p>
-<p style="font-family:Caveat,cursive;font-weight:600;font-size:clamp(25px,2.7vw,32px);line-height:1.42;margin-top:18px">When I couldn't find quite the right place, I decided to build one!!</p>
-<p style="font-family:Caveat,cursive;font-weight:700;font-size:38px;margin-top:20px;text-align:right">Natasha</p>
 </div>
-<p style="text-align:center;font-size:16px;font-weight:700;margin-top:28px">Natasha Agarwal <span style="font-weight:600;color:#A1A1AA">· Founder · India</span></p>
+<p style="font-family:Caveat,cursive;font-weight:600;font-size:clamp(23px,2.6vw,30px);line-height:1.25">"I wanted my kids to grow up <span style="color:#7F00FF">curious enough to question AI</span>, <span style="color:#D9601F">creative enough to experiment with it</span> and <span style="color:#1F7A4D">confident enough to shape what comes next</span>.</p>
+<p style="font-family:Caveat,cursive;font-weight:600;font-size:clamp(23px,2.6vw,30px);line-height:1.25">When I couldn't find quite the right place, I decided to build one!!"</p>
+</div>
 </div>
 
 <!-- 8 FINAL CTA -->
-<div data-section="final_cta" class="wrap" style="padding-top:56px;padding-bottom:72px">
-<div style="background:linear-gradient(#17171C,#17171C);border:1px solid #26262E;border-radius:32px;padding:52px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px">
+<div data-section="final_cta" class="wrap" style="padding-top:44px;padding-bottom:56px">
+<div style="background:linear-gradient(#17171C,#17171C);border:1px solid #26262E;border-radius:32px;padding:36px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
 
 <h2 style="font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.03em;max-width:920px">Don't just grow up with AI. <span style="color:#80C4E9">Understand it.</span></h2>
-<p style="font-size:20px;line-height:1.55;color:#A1A1AA;max-width:600px">Give them the chance to discover, experiment and understand the world of AI.</p>
-<a class="btn" href="/?src=final" style="background:#FF7F3E;color:#1F0C02;box-shadow:0 5px 0 #B9521F;font-size:18px;padding:18px 36px;margin-top:8px">Start Your Journey Today</a>
+<a class="btn" href="/?src=final" style="background:#FF7F3E;color:#1F0C02;box-shadow:0 5px 0 #B9521F;font-size:18px;padding:18px 36px;margin-top:8px">Let my child try it free</a>
 <p class="neon"><span class="d"></span>Free pilot · no sign-up</p>
 <p style="font-size:15px;color:#A1A1AA;margin-top:-4px">Parents get a short weekly email on what their child discovered.</p>
 </div>
