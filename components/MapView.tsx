@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Aibit, Contours, Doodle, MODULE_DOODLES, PinkDoodle, Spark, type DoodleKind, type PinkKind } from "./art";
 import { BRICKS } from "@/lib/bricks";
-import { doneMissions, markWelcomed } from "@/lib/progress";
+import { doneMissions, markWelcomed, resetProgress } from "@/lib/progress";
 import { deviceId, log } from "@/lib/log";
 import { gateEnabled, isUnlocked } from "@/lib/grownup";
 
@@ -58,6 +58,13 @@ export default function MapView() {
   const shuffled = (set: PinkKind[], n: number) => set.map((k, i) => set[(i + seed + n) % set.length]);
 
   useEffect(() => {
+    // /map?fresh=1: start over from case file 01 (for demos on a used phone or window).
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("fresh") === "1") {
+      resetProgress();
+      url.searchParams.delete("fresh");
+      window.history.replaceState(null, "", url.pathname + url.search);
+    }
     markWelcomed();
     deviceId();
     const d = doneMissions();

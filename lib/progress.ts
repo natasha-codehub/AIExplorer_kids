@@ -32,6 +32,16 @@ export function doneMissions(): string[] {
     return [];
   }
 }
+// Demo helper: /map?fresh=1 forgets this phone's solved cases and the welcome.
+export function resetProgress() {
+  try {
+    window.localStorage.removeItem(DONE);
+    window.localStorage.removeItem(WELCOMED);
+  } catch {
+    /* private mode */
+  }
+}
+
 export function markDone(id: string) {
   const d = new Set(doneMissions());
   d.add(id);
