@@ -10,7 +10,30 @@ import { gateEnabled, isUnlocked } from "@/lib/grownup";
 
 type MState = "done" | "current" | "open" | "soon" | "locked" | "hidden";
 type Mission = { kind: string; title: string; brickId?: string; state: MState; grownUp?: boolean };
-type World = { n: number; name: string; sub: string; doodle: DoodleKind; accent: string; open: boolean; veiled: boolean; reward: string; missions: Mission[]; sprinkle?: PinkKind[] };
+type World = { n: number; name: string; sub: string; doodle: DoodleKind; accent: string; open: boolean; veiled: boolean; reward: string; missions: Mission[]; sprinkle?: PinkKind[]; clue: boolean; focus: boolean };
+
+// The big mystery: every chapter's milestone is one clue. After a case is solved,
+// the map leaves a short case note and a cliffhanger for the next one.
+const CASE_NOTES: Record<string, { label: string; note: string; next: string }> = {
+  "cartoon-picker": {
+    label: "CASE 01 SOLVED",
+    note: "You worked out how the app picks your next video: it copies people who rate like you.",
+    next: "But who decides what the app learns from? A new suspect has entered Case 02.",
+  },
+  "air-quality": {
+    label: "CASE 02 SOLVED · CLUE 1 FOUND",
+    note: "You built a guesser that looks back at old days to predict tomorrow.",
+    next: "Your next case has just arrived. It's classified.",
+  },
+};
+
+function Piece({ fill, stroke, size = 14 }: { fill: string; stroke: string; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z" fill={fill} stroke={stroke} strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 const ICON: Record<string, DoodleKind> = { LEARN: "sparkle", "CASE FILE": "magnifier", EXPLORE: "telescope", "FIND THE HIDDEN AI": "compass" };
 const POS = [
@@ -52,6 +75,10 @@ export default function MapView() {
   const built = BRICKS.filter((b) => b.week === 1);
   const nextBrick = built.find((b) => !done.includes(b.id));
   const doneCount = built.filter((b) => done.includes(b.id)).length;
+  const chapter1Clue = built.length > 0 && doneCount === built.length;
+  // The newest solved case that has a note: shown at the top of the trail.
+  const lastSolved = [...built].reverse().find((b) => done.includes(b.id) && CASE_NOTES[b.id]);
+  const caseNote = lastSolved ? CASE_NOTES[lastSolved.id] : null;
 
   const w1: Mission[] = [
     ...built.map((b) => ({
@@ -66,9 +93,9 @@ export default function MapView() {
   ];
 
   const worlds: World[] = [
-    { n: 1, name: "AI Foundations", sub: "How AI learns from examples", doodle: "compass", accent: MARIGOLD, open: true, veiled: false, reward: "Spark gets its colours", missions: w1, sprinkle: shuffled(MODULE_DOODLES.foundations, 0) },
+    { n: 1, name: "AI Foundations", sub: "Investigate how AI learns", clue: chapter1Clue, focus: Boolean(nextBrick), doodle: "compass", accent: MARIGOLD, open: true, veiled: false, reward: "Spark gets its colours", missions: w1, sprinkle: shuffled(MODULE_DOODLES.foundations, 0) },
     {
-      n: 2, name: "Prompting", sub: "How to talk to AI", doodle: "magnifier", accent: VIOLET, open: false, veiled: false, reward: "Spark learns to change shape", sprinkle: shuffled(MODULE_DOODLES.prompting, 1),
+      n: 2, name: "Prompting", sub: "Crack how AI understands you", clue: false, focus: false, doodle: "magnifier", accent: VIOLET, open: false, veiled: false, reward: "Spark learns to change shape", sprinkle: shuffled(MODULE_DOODLES.prompting, 1),
       missions: [
         { kind: "LEARN", title: "What is a prompt?", state: "locked" },
         { kind: "CASE FILE", title: "Why did the chatbot get it wrong?", state: "locked" },
@@ -77,12 +104,12 @@ export default function MapView() {
       ],
     },
     {
-      n: 3, name: "Creative AI", sub: "How AI makes pictures and music", doodle: "star", accent: MARIGOLD, open: false, veiled: true, reward: "Spark gets new patterns", sprinkle: shuffled(MODULE_DOODLES.creative, 2),
-      missions: ["LEARN", "EXPLORE", "CASE FILE", "FIND THE HIDDEN AI"].map((k) => ({ kind: k, title: "Unlocks as you explore", state: "hidden" as MState })),
+      n: 3, name: "Creative AI", sub: "Catch AI-made fakes", clue: false, focus: false, doodle: "star", accent: MARIGOLD, open: false, veiled: true, reward: "Spark gets new patterns", sprinkle: shuffled(MODULE_DOODLES.creative, 2),
+      missions: ["LEARN", "EXPLORE", "CASE FILE", "FIND THE HIDDEN AI"].map((k) => ({ kind: k, title: "Revealed as you explore", state: "hidden" as MState })),
     },
     {
-      n: 4, name: "AI Agents", sub: "AI that does jobs for you", doodle: "telescope", accent: VIOLET, open: false, veiled: true, reward: "Spark is fully grown",
-      missions: ["LEARN", "CASE FILE", "EXPLORE", "FIND THE HIDDEN AI"].map((k) => ({ kind: k, title: "Unlocks as you explore", state: "hidden" as MState })),
+      n: 4, name: "AI Agents", sub: "Become a top AI detective", clue: false, focus: false, doodle: "telescope", accent: VIOLET, open: false, veiled: true, reward: "Spark is fully grown",
+      missions: ["LEARN", "CASE FILE", "EXPLORE", "FIND THE HIDDEN AI"].map((k) => ({ kind: k, title: "Revealed as you explore", state: "hidden" as MState })),
     },
   ];
 
@@ -111,7 +138,6 @@ export default function MapView() {
         </div>
         <div>
           <h1 style={{ fontSize: 34, lineHeight: 1.1 }}>Find the hidden AI</h1>
-          <p className="muted" style={{ margin: "8px 0 0", lineHeight: 1.45 }}>Four worlds to explore. Aibit walks the trail with you.</p>
         </div>
         <div className="row">
           <span className="serif" style={{ fontWeight: 500, fontSize: 17 }}>{doneCount >= 2 ? "Pattern Spotter" : "Rookie explorer"}</span>
@@ -124,10 +150,23 @@ export default function MapView() {
         </div>
 
 
-        <div className="row muted" style={{ justifyContent: "center", gap: 8, fontSize: 13 }}>
-          <svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><path d="M7 1 V17 M2 12 L7 18 L12 12" fill="none" stroke="#57534E" strokeWidth="1.5" strokeDasharray="1 4" strokeLinecap="round" /></svg>
-          {doneCount === 0 ? "Scroll down and tap a case file on the trail to start" : "Scroll down to find your next mission on the trail"}
+        <div className="row" style={{ gap: 10, borderTop: "1px dashed #D6D3D1", paddingTop: 10 }}>
+          <span className="spacer muted" style={{ fontSize: 13, lineHeight: 1.35 }}>
+            <b style={{ color: "#222222", fontWeight: 700 }}>The big mystery:</b> who is really pulling the strings inside your apps?
+          </span>
+          <span className="row" style={{ gap: 2, flex: "none" }} aria-label={`${chapter1Clue ? 1 : 0} of 4 clues found`} role="img">
+            {[0, 1, 2, 3].map((i) => (
+              <Piece key={i} fill={i === 0 && chapter1Clue ? MARIGOLD : "none"} stroke={i === 0 && chapter1Clue ? "#222222" : "#A8A29E"} size={13} />
+            ))}
+          </span>
         </div>
+        {caseNote && (
+          <div className="pop" style={{ background: "#FFFFFF", border: "1.5px solid #222222", borderRadius: 16, padding: "12px 14px", display: "flex", flexDirection: "column", gap: 6, boxShadow: "0 4px 0 #222222" }}>
+            <span style={{ fontWeight: 700, fontSize: 11, letterSpacing: "0.12em", color: PINK }}>{caseNote.label} · DETECTIVE NOTE</span>
+            <span style={{ fontSize: 14, lineHeight: 1.4 }}>{caseNote.note}</span>
+            <span className="serif" style={{ fontWeight: 600, fontSize: 15, lineHeight: 1.3 }}>{caseNote.next}</span>
+          </div>
+        )}
       </div>
 
       <Land w={worlds[0]} onTap={tap} />
@@ -208,6 +247,8 @@ const OFF = 14; // room for the world banner
 
 function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
   const on = inkOn(w.accent);
+  // Locked chapters: no text on the trail. Tapping a stop peeks at what's inside.
+  const [peek, setPeek] = useState<number | null>(null);
   return (
     <div className="land" style={{ height: 520 + OFF }}>
       <svg width="100%" height={520 + OFF} viewBox={`0 0 390 ${520 + OFF}`} preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", left: 0, top: 0 }} fill="none" stroke="#E9E9E5" strokeWidth="1.2">
@@ -221,10 +262,15 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
       <div className="banner" style={{ background: w.accent, color: on }}>
         <div className="num" style={{ background: "#FFFFFF", color: "#222222", borderColor: "#222222" }}>0{w.n}</div>
         <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", color: on, marginBottom: 2 }}>CHAPTER {w.n}</div>
           <h2 style={{ fontSize: 23, lineHeight: 1.1, color: on }}>{w.name}</h2>
           <span className="subchip">{w.sub}</span>
         </div>
-        <Doodle kind={w.doodle} ink={on} accent={w.accent === VIOLET ? MARIGOLD : VIOLET} size={30} />
+        {w.open ? (
+          <Doodle kind={w.doodle} ink={on} accent={w.accent === VIOLET ? MARIGOLD : VIOLET} size={30} />
+        ) : (
+          <span className="classified" style={{ color: on, borderColor: on }}>CLASSIFIED</span>
+        )}
       </div>
 
       <svg width="100%" height={520 + OFF} viewBox={`0 0 390 ${520 + OFF}`} preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", left: 0, top: 0 }}>
@@ -236,12 +282,15 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
         const size = cur ? 60 : 50;
         const dim = m.state === "locked" || m.state === "hidden";
         const playable = m.state === "current" || m.state === "open";
-        const icon: DoodleKind = m.state === "done" ? "check" : dim ? "lock" : ICON[m.kind];
+        const icon: DoodleKind = m.state === "done" ? "check" : ICON[m.kind];
+        // First visit focus: only the current case (and solved ones) at full strength.
+        const faded = w.focus && !cur && m.state !== "done";
+        const peeking = !w.open && peek === i;
         const bg = m.state === "done" ? PINK : playable ? CHARTREUSE : "#FFFFFF";
         const ink = m.state === "done" ? "#FFFFFF" : dim ? "#78716C" : "#222222";
         const clickable = !dim;
         return (
-          <div key={i}>
+          <div key={i} style={{ opacity: faded ? 0.35 : 1 }}>
             <button
               className={`node ${dim ? "locked" : ""} ${cur ? "current" : ""} ${m.state === "done" ? "done" : ""}`}
               style={{
@@ -253,12 +302,27 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
                 boxShadow: cur ? `0 0 0 10px ${CHARTREUSE}59` : m.state === "done" ? `0 0 0 6px ${PINK}2E` : undefined,
                 borderColor: m.state === "done" ? PINK : undefined,
               }}
-              disabled={!clickable}
-              aria-label={`${m.kind}: ${m.title}${m.state === "done" ? " (solved)" : m.state === "soon" ? " (coming soon)" : dim ? " (locked)" : m.grownUp ? " (a parent logs in first)" : ""}`}
-              onClick={() => onTap(m)}
+              aria-expanded={dim ? peeking : undefined}
+              aria-label={`${m.kind}: ${m.title}${m.state === "done" ? " (solved)" : m.state === "soon" ? " (coming soon)" : dim ? " (locked, tap to peek)" : m.grownUp ? " (a parent logs in first)" : ""}`}
+              onClick={() => (dim ? setPeek(peeking ? null : i) : onTap(m))}
             >
               <Doodle kind={icon} ink={ink} size={22} />
             </button>
+            {dim && (
+              <div aria-hidden="true" className="lockdot" style={{ left: `calc(${pct(p.x)} + ${size / 2 - 14}px)`, top: p.y + size / 2 - 14 }}>
+                <Doodle kind="lock" ink="#78716C" size={11} />
+              </div>
+            )}
+            {m.state === "soon" && (
+              <span className="soon-tag" style={{ left: `calc(${pct(p.x)} - 20px)`, top: p.y - size / 2 - 9 }}>SOON</span>
+            )}
+            {peeking && (
+              <div className="peek pop" role="status" style={{ left: `clamp(12px, calc(${pct(p.x)} - 110px), calc(100% - 232px))`, top: p.y + size / 2 + 8 }}>
+                <span className="pk">{m.kind}</span>
+                <span className="pt">{m.title}</span>
+                <span className="pn">Opens when a parent logs in</span>
+              </div>
+            )}
             {m.grownUp && (
               <div aria-hidden="true" style={{ position: "absolute", left: `calc(${pct(p.x)} + ${size / 2 - 16}px)`, top: p.y - size / 2 - 6, width: 24, height: 24, borderRadius: "50%", background: "#FFFFFF", border: "1.5px solid #222222", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 }}>
                 <Doodle kind="lock" size={13} />
@@ -288,6 +352,7 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
                 <Aibit size={40} />
               </div>
             )}
+            {w.open && (
             <div
               className="nlabel"
               style={{
@@ -299,7 +364,6 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
             >
               <div className="k" style={{ color: dim ? "#78716C" : undefined }}>
                 {m.kind}
-                {m.state === "soon" ? " · SOON" : ""}
               </div>
               {m.grownUp && <div className="k" style={{ color: "#6D28D9" }}>PARENT LOG-IN</div>}
               {clickable ? (
@@ -308,13 +372,18 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
                 <div className="t" style={{ color: m.state === "hidden" ? "#78716C" : "#222222" }}>{m.title}</div>
               )}
             </div>
+            )}
           </div>
         );
       })}
       <div style={{ position: "absolute", left: 0, right: 0, top: 462 + OFF, display: "flex", justifyContent: "center" }}>
-        <div className="milestone">
+        <div className={`milestone ${w.open ? "" : "ms-locked"}`} style={{ opacity: w.focus ? 0.55 : 1 }}>
           <Doodle kind="star" accent={w.open ? w.accent : "none"} size={22} />
-          <span><span style={{ letterSpacing: "0.06em", color: "#57534E" }}>MILESTONE </span>{w.reward}</span>
+          <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
+            <span style={{ fontSize: 10, letterSpacing: "0.1em", color: "#57534E" }}>MILESTONE · CLUE {w.n}</span>
+            <span style={{ color: w.open ? "#222222" : "#57534E" }}>{w.reward}</span>
+          </span>
+          <Piece fill={w.clue ? MARIGOLD : w.open ? "#FFF3C4" : "#EDE6FF"} stroke={w.clue || w.open ? "#222222" : VIOLET} size={18} />
         </div>
       </div>
       {w.sprinkle?.map((k, i) => {

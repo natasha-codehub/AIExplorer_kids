@@ -260,3 +260,16 @@ button.trow:hover { background: rgba(255,255,255,0.6); }
 @keyframes ctaGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, .45); } 50% { box-shadow: 0 0 0 10px rgba(139, 92, 246, 0); } }
 .cta.glow { animation: ctaGlow 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .typing i, .cta.glow { animation: none; } }
+
+/* Journey map: story layer and calmer trail */
+.classified { flex: none; transform: rotate(-8deg); border: 2px solid; border-radius: 6px; padding: 2px 5px; font-weight: 800; font-size: 10px; letter-spacing: 0.12em; opacity: 0.85; }
+.lockdot { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 1.5px solid #A8A29E; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 2; }
+.soon-tag { position: absolute; width: 40px; text-align: center; background: var(--ink); color: var(--white); font-weight: 700; font-size: 9px; letter-spacing: 0.08em; border-radius: 999px; padding: 2px 0; pointer-events: none; z-index: 2; }
+.peek { position: absolute; width: 220px; z-index: 4; background: var(--ink); color: var(--white); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+.peek .pk { font-weight: 700; font-size: 10px; letter-spacing: 0.1em; color: var(--chartreuse); }
+.peek .pt { font-family: var(--serif); font-weight: 600; font-size: 15px; line-height: 1.2; }
+.peek .pn { font-size: 12px; color: #D6D3D1; }
+.node.locked { cursor: pointer; }
+.milestone.ms-locked { border: 1.5px dashed #C9B8F5; animation: msGlow 3s ease-in-out infinite; }
+@keyframes msGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(139,92,246,0); } 50% { box-shadow: 0 0 16px 3px rgba(139,92,246,.35); } }
+@media (prefers-reduced-motion: reduce) { .milestone.ms-locked { animation: none; } }
