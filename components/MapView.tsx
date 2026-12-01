@@ -88,7 +88,7 @@ export default function MapView() {
       state: (done.includes(b.id) ? "done" : b.id === nextBrick?.id ? "current" : "open") as MState,
       grownUp: Boolean(b.gated) && needsParent && !done.includes(b.id),
     })),
-    { kind: "EXPLORE", title: "How does your keyboard guess words?", state: "soon" },
+    { kind: "EXPLORE", title: "How keyboards guess words?", state: "soon" },
     { kind: "FIND THE HIDDEN AI", title: "Find 5 AIs hiding at home", state: "soon" },
   ];
 

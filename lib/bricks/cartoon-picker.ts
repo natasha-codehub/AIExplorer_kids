@@ -6,7 +6,7 @@ const cartoonPicker: Brick = {
   shelf: "everyday",
   caseNo: "01",
   mapKind: "CASE FILE",
-  mapTitle: "How does YouTube pick your next video?",
+  mapTitle: "How YouTube picks videos?",
   toolWord: "picker",
 
   caseFile: {

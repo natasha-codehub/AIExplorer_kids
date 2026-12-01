@@ -6,7 +6,7 @@ const airQuality: Brick = {
   shelf: "school",
   caseNo: "02",
   mapKind: "CASE FILE",
-  mapTitle: "Will it be safe to play outside tomorrow?",
+  mapTitle: "Is tomorrow safe to play?",
   toolWord: "guesser",
   gated: true,
 
