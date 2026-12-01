@@ -346,23 +346,29 @@ function Land({ w, onTap }: { w: World; onTap: (m: Mission) => void }) {
                 className="start-here"
                 aria-label={`Start here: ${m.title}`}
                 onClick={() => onTap(m)}
-                style={{ left: `calc(${pct(p.x)} - 52px)`, top: p.y + size / 2 + 2 }}
+                style={{ left: `calc(${pct(p.x)} - 60px)`, top: p.y + size / 2 - 4 }}
               >
+                {/* Only the picture bounces. The button itself stays still, so a tap never misses. */}
+                <span className="start-bob">
                 <svg className="start-arrow" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true">
                   <path d="M11 1 L21 15 L1 15 Z" fill="#E83E8C" stroke="#222222" strokeWidth="1.5" strokeLinejoin="round" />
                 </svg>
                 <span className="start-pill">START HERE</span>
+                </span>
               </button>
             )}
             {cur && (
-              <div className="float" style={{ position: "absolute", left: p.s === "R" ? `calc(${pct(p.x)} - ${size / 2 + 34}px)` : `calc(${pct(p.x)} + ${size / 2 - 6}px)`, top: p.y - size / 2 - 30 }}>
+              <div className="float" style={{ position: "absolute", left: p.s === "R" ? `calc(${pct(p.x)} - ${size / 2 + 34}px)` : `calc(${pct(p.x)} + ${size / 2 - 6}px)`, top: p.y - size / 2 - 44 }}>
                 <Aibit size={40} />
               </div>
             )}
             {w.open && (
             <div
               className="nlabel"
+              // The title opens the stop too: kids tap the words as often as the circle.
+              onClick={clickable ? () => onTap(m) : undefined}
               style={{
+                cursor: clickable ? "pointer" : undefined,
                 top: p.y - 20,
                 left: p.s === "R" ? `calc(${pct(p.x)} + ${size / 2 + 12}px)` : 18,
                 right: p.s === "L" ? `calc(${pct(390 - p.x)} + ${size / 2 + 12}px)` : 18,
